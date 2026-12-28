@@ -1,8 +1,8 @@
 # The Aspirant | Source material for the Software Requirements Specification
 
-**Project baseline** · CSS Compass AI at [1fd586d](https://github.com/moeezzafar000/CSS-Compass-Local/tree/1fd586d) · 29 December 2026 · BS Artificial Intelligence final-year project · Pakistan CSS competitive examination preparation.
+**The Aspirant · Version 1.0 technical reference** · 29 December 2026 · BS Artificial Intelligence final-year project · Pakistan CSS competitive examination preparation · Local application revision `cf73bb2`
 
-The Aspirant is the requested product name for the next release. This is a technical reference for drafting the university SRS. The requirements below describe the observed implementation or identified acceptance criteria. Reconcile them with the approved proposal, university format, existing FR identifiers and the final merged source. The local identifiers here are drafting aids. The exact team roster, registration numbers, supervisor, sponsor, ownership split, approval signatures and institutional template require the team's authoritative records.
+This is a technical reference for drafting the university SRS. The requirements below describe the observed implementation or identified acceptance criteria. Reconcile them with the approved proposal, university format, existing FR identifiers and the source revision being submitted. The local identifiers here are drafting aids. The exact team roster, registration numbers, supervisor, sponsor, ownership split, approval signatures and institutional template require the team's authoritative records.
 
 ## 1. Problem, objectives and boundary
 
@@ -31,7 +31,7 @@ Verify guards in `backend/app/api/deps.py`, `services/auth_service.py` and `sche
 | Persistence | Local MongoDB, versioned documents, saved attempts and evaluations, activity, search chunks and worker state. Uploaded files and local PDF files have separate storage |
 | Assessment and retrieval | spaCy, NumPy and optional sentence-transformers with all-MiniLM-L6-v2, producing 384-dimensional embeddings. Model cache and worker readiness matter |
 | Other sources | Local FPSC syllabus, paper files with pinned hashes, external book catalogues, article and lecture links, optional configured news source. Record resource provenance and availability |
-| Operations | Windows launcher, separate API, worker, MongoDB and web processes. Review launcher/start.py and docs/runbooks/backup-restore.md. Verify actual ports, dependencies and backup procedure on target installation |
+| Operations | Windows launcher, separate API, worker, MongoDB and web processes. Review launcher/start.py and docs/runbooks/backup-restore.md. Verify actual ports, dependencies and backup procedure on target installation The isolated preview binds web 5196, API 8036 and MongoDB 27196 with separate storage. The original installation uses 5189, 8029 and 27129. |
 
 Follow one request from the route component to the TypeScript API client, FastAPI dependency, schema, service and repository, then back through the student-safe response. For asynchronous evaluation, add the submitted attempt, worker, evaluation revision, client refresh and updated analytics. Use the running OpenAPI schema and Python route definitions to complete the interface appendix. Avoid copying credentials or private payloads.
 
@@ -52,9 +52,13 @@ Each row gives a candidate requirement, the main source and an observable accept
 | PRA-02 | Save answers, resume, submit and inspect attempt history | api/attempts.py, api/results.py | Saved response survives refresh. Submission enters evaluation. Another learner cannot open it |
 | PRA-03 | Evaluate MCQ, short, descriptive, analytical, comprehension, essay and précis tasks using applicable methods | schemas/questions.py, services/assessment_engine.py, services/writing_practice.py | Show appropriate scoring method, available marks, pending states and feedback per item |
 | PRA-04 | Preview a revision using the frozen basis of assessment | services/revision_preview.py, services/learner_view.py | Preview leaves original mark, attempt count and saved evidence unchanged |
+| PRA-05 | State the maximum requested practice size and retain active quiz flags on same-tab refresh | frontend features/practice/PracticeSetupPage.tsx, Quiz.tsx, AttemptPage.tsx | A smaller approved pool is explained. A refreshed attempt retains its flags and another attempt does not inherit them. |
 | REV-01 | Request answer review and support authorized claim, release, response and appeal workflows | api/student_reviews.py, services/student_reviews.py | Verify role, ownership, revision conflicts and visibility of returned feedback |
 | AST-01 | Explain a topic, structure an outline or give draft suggestions with traceable sources | api/assistant.py, schemas/assistant.py, services/retrieval.py, services/assistant.py | Check relevant lead, distinct outline points, supported draft suggestion and refusal with no evidence |
+| AST-02 | Allow the learner to select or clear a previous reading for follow-up questions | schemas/assistant.py, services/retrieval.py, frontend features/assistant | The same short question requests clarification without context and returns cited support with a matching reading. No cross-topic or withdrawn evidence. |
+| AST-03 | Open a cited passage in the reading and handle changed text | frontend features/assistant/GuidanceResult.tsx, features/materials/MaterialPage.tsx | Only show an exact quote if it occurs in the current body. Provide a warning if unavailable. |
 | ANA-01 | Report attempts, scored answers, methods, subject comparisons, time trends and evidence-backed topic indicators | api/analytics.py, services/analytics_metrics.py, frontend features/progress | Filter by time, subject and type. Separate missing, pending, zero and advisory scores |
+| ANA-02 | Display meaningful comparisons only and handle sparse histories | services/analytics_metrics.py, frontend features/progress/TrendLine.tsx | A single week has a summary. A gap has no fabricated value. The last two recorded weeks of the same method show a percentage-point change unless a rubric warning applies. |
 | REC-01 | Prioritize the next topic, explain evidence and offer a valid reading, practice or revision action | api/learning.py, services/recommendations.py, services/evidence.py | Correct topic opens, insufficient evidence is explicit and saved recommendation records remain accessible |
 | ADM-01 | Manage catalogue, material files, paper inventory, question drafts, question versions and rubrics | api/admin_*.py, frontend features/admin | Check publish, review and withdrawal on disposable records. Existing attempts retain their snapshots |
 | ADM-02 | Manage user access, review platform analytics and observe service readiness | api/admin_users.py, api/analytics.py, api/health.py | Student cannot access privileged data. Distinguish API health from model and search readiness |
@@ -70,15 +74,21 @@ Each row gives a candidate requirement, the main source and an observable accept
 
 ### Assistant and retrieval
 
-`POST /api/v1/assistant/guidance` takes topic_id, query, mode and draft_text only for IMPROVE. EXPLAIN is the default. Query limit is 1,000 characters. IMPROVE requires a draft up to 600 words and 8,000 characters. Check validation and rate limits. Successful output can contain a lead, its citation, support, excerpts, suggestions and outline points. Insufficient evidence returns NO_CONTEXT.
+`POST /api/v1/assistant/guidance` accepts topic_id, query, mode, optional context_resource_id and, for IMPROVE only, draft_text. EXPLAIN is the default. Limit queries to 1,000 characters and drafts to 600 words and 8,000 characters. The service enforces 20 requests per student per hour. Return 422 for invalid input, 429 when limited and 503 MODEL_UNAVAILABLE on model failure. Insufficient evidence returns NO_CONTEXT with no invented citations. A successful result can include a lead, support, cited excerpts, outline sections and draft suggestions.
 
-Eligible published text is chunked and embedded. Only current published revisions are eligible. Paper and video records and PDF-only content are outside this text corpus. The default similarity threshold is 0.45 at the recorded baseline. Intent and section relevance affect evidence selection. Cite the actual reading for each claim. There is no conversation-history field in this request schema. Verify any new follow-up behavior independently.
+Search only readable chunks matching the current published revision and embedding configuration. Videos, papers and PDF-only records do not contribute automatic text. Restrict a contextual search to the selected reading within the topic. Resolve short references with the server-side title. No transcript is sent. Changing topic or clearing the selection removes that context.
+
+Use normalized MiniLM embeddings with a default similarity threshold of 0.45. At the default setting an exact normalized title or multiple verified numbered references can qualify a passage. All specified provisions must occur in the same chunk. During chunk selection within a reading, add 0.09 per shared focus term up to five. Across readings, prioritize an exact title and use similarity plus 0.04 times the query-word overlap fraction with the title. When there are no ordinary matches and no numbered references, the opening chunk can qualify if all focus terms (at least two) occur in both title and introduction and title similarity meets the default threshold. Use intent, section relevance and distinct supporting evidence when choosing excerpts. Ground factual points in the cited reading. These heuristics need evaluation on unseen questions.
 
 ### Personal analytics and recommendations
 
 Use the latest evaluation of a completed attempt. Compute each score family as 100 × sum of earned marks / sum of available marks across valid scored rows. Missing marks are excluded. Split objective, reviewer, guided semantic estimates and prompt estimates. Use Pakistan time for weekly boundaries. A blank week has no observation.
 
+Only DESCRIPTIVE, ANALYTICAL and COMPREHENSION accept guided or prompt estimates in analytics. Exclude such estimates on ESSAY and PRECIS, while keeping valid human marks. Show active methods, the number of scored answers, marks and weekly values. Reject reversed date ranges before requesting analytics. Compare subjects only when at least two are present. The next-action card uses overall history independently of the reporting filters.
+
 For topic indicators, use objective and human review evidence separately. Keep up to five recent distinct questions per topic and method group. With normalized scores x and count n, the smoothed score is (1 + sum of x) / (2 + n). Require three distinct items for a label. Below 0.50 needs practice and at least 0.75 is strong. Insufficient evidence uses a neutral ranking input, never a displayed student score. Advisory AI estimates do not establish mastery. Inspect services/evidence.py for the exact grouping and tie handling.
+
+Exclude strong topics from recommendation candidates. A topic without sufficient history gets a neutral internal starting value. Rank resources by 0.6 × need + 0.3 × question-type match + 0.1 × unopened status. Present the reason, an appropriate reading, and practice when approved questions exist. Keep saved recommendation records distinct from live rankings.
 
 ### Historical trends
 
@@ -108,7 +118,7 @@ All paths below follow /api/v1. Confirm any changes in the final integration bra
 | POST /attempts/{attempt_id}/submit | Queue evaluation, HTTP 202 |
 | GET /me/attempts and GET /me/analytics | Learner history and performance |
 | GET /me/recommendations, /me/recommendations/records and /me/next-action | Study plan, saved records and next step |
-| POST /assistant/guidance | Topic-scoped assistance |
+| POST /assistant/guidance | Topic-scoped assistance with optional reading context. See AST-01 to AST-03 |
 | GET /topics/trends and GET /lectures | Historical topic analysis and lecture discovery |
 | GET /admin/analytics | Administrative reporting |
 
@@ -120,11 +130,13 @@ All paths below follow /api/v1. Confirm any changes in the final integration bra
 - **Performance.** Measure cold start, warmed Assistant response, evaluation latency, dashboard latency and memory with recorded hardware, corpus size, sample count and concurrency. Establish target values with the team. No unmeasured service guarantee belongs in the SRS.
 - **Maintainability and provenance.** Trace each requirement to a module, interface and test. Pin dependencies and model versions, retain source and licensing metadata, document migrations and keep private data out of Git.
 
-## 9. Data coverage at the prior local checkpoint
+## 9. Observed coverage and limits
 
-The recorded catalogue across the main and alternative lists contained 72 past-paper entries, 126 book references, 18 articles, 60 notes and 23 videos. The syllabus index contained 53 sections. The local PDF check covered 26 supplied papers and one syllabus. Counts represent entries, including links. The isolated Assistant index had 51 resources and 101 chunks at that time. Recount after integration. Syllabus coverage is broader than enabled practice and retrieval coverage.
+At cf73bb2 the isolated portal exposed 279 unique published materials (116 books, 62 papers, 60 notes, 23 videos, 18 articles), 264 questions in the admin listing and 13 rubrics. The earlier catalogue total counted entries across main and alternative lists, which can refer to the same material. Do not add those totals to the portal count. The syllabus index contains 53 sections. Local checks covered 23 mapped PDFs, three additional papers and one syllabus. External links may require internet access.
 
-## 10. End-to-end verification matrix for Astra
+The isolated search index contained 51 distinct resources and 101 chunks. The six mock configurations exercised were Essay, English Précis and Composition, General Science and Ability, Current Affairs, Pakistan Affairs and Islamic Studies. Listing a syllabus section does not imply searchable prose or a complete question bank. The OpenAPI inventory showed 78 paths with 91 operations. These counts describe one installation and are not contractual minima.
+
+## 10. End-to-end verification matrix
 
 Run against disposable accounts, files and a dedicated database. Capture actor, precondition, input, expected behavior, actual result, evidence, build SHA and status. Never label an unexecuted case as passing.
 
@@ -135,7 +147,7 @@ Run against disposable accounts, files and a dedicated database. Capture actor, 
 | E03 | Search, filter, bookmark, open PDF, syllabus section, lecture and article | Correct resource and provenance, graceful unavailable link handling |
 | E04 | Save, refresh, resume and submit objective and written practice | Persistent responses, one submission, correct method and explanation |
 | E05 | Compare revision and request review | Original result survives. Authorized reviewer can act. Unauthorized accounts cannot |
-| E06 | Test Assistant modes and missing evidence using NEXT-ACCOUNT.md | Relevant citations open the claimed source, validation is useful |
+| E06 | Test Assistant modes and missing evidence using [the Assistant cases](ASSISTANT-CHECKS.md) | Relevant citations open the claimed source, validation is useful |
 | E07 | Inspect Progress on empty, sparse and mixed histories | Reconciled totals, time boundaries, separate methods and honest gaps |
 | E08 | Follow Study Next and reopen a recommendation record | Explanation matches evidence and selected topic opens correctly |
 | E09 | Check trends, admin editing, content review, withdrawal and search refresh | Historical counts reconcile and withdrawn text stops appearing |
@@ -145,8 +157,10 @@ Run against disposable accounts, files and a dedicated database. Capture actor, 
 
 Frontend checks from frontend are `npm run lint`, `npm run build` and `npm test`. From backend use the prepared Python 3.12 environment with `python -m pytest` after confirming the test-only URI and file locations. Inspect backend/tests/conftest.py first. The fixture drops the test database. Record skips, real-model coverage, browser results and unverified workflows separately.
 
+At cf73bb2 Codex exercised the isolated installation through the browser, API, simulated DOM, database and model. See [the run record](WORK-SINCE-ASTRA.md#5-verification-on-the-isolated-installation). The matrix specifies acceptance coverage. It does not certify every control. Official dump/restore, POSIX permissions, exhaustive keyboard and external service checks, separate Astra review and any combined-repository build remain unverified.
+
 ## 11. Preparing the university SRS
 
 Use the university template and final source. Include purpose, scope, definitions, stakeholders, operating environment, dependencies, use cases, preconditions, normal and exception flows, numbered requirements, external interfaces, data dictionary, business rules, quality criteria, traceability, assumptions, exclusions, bibliography and revision history. Draw a system context diagram, role-based use cases, component diagram, logical data diagram and sequence diagrams for practice, Assistant and recommendation generation. Use screenshots from the final running build, anonymized test evidence and verified citations.
 
-Before submission reconcile [the handover](NEXT-ACCOUNT.md), [work log](WORK-SINCE-ASTRA.md), [design decisions](decisions.md), [module notes](modules/), [assessment notes](AI-Assessment.md) and final code. Keep planned merge, naming, Assistant and Progress improvements marked pending until demonstrated. Never invent team contributions, dates, performance metrics or AI capabilities.
+Reconcile [the handover](NEXT-ACCOUNT.md), [work report](WORK-SINCE-ASTRA.md), [design decisions](decisions.md), [module notes](modules/), [assessment notes](AI-Assessment.md) and the exact release revision. This reference covers the local application. Record any later repository integration, schema or contract changes and test results before using it for a combined release.

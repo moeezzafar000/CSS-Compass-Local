@@ -1,75 +1,46 @@
-# The Aspirant | Handover for the next account
+# The Aspirant | Local handover
 
-**29 December 2026 · BS Artificial Intelligence · CSS exam preparation FYP**
+29 December 2026 · Application commit `cf73bb2` on `integration/the-aspirant` · Original main at `d134a49`
 
-Current product name in code is CSS Compass AI. The requested new name is **The Aspirant**. Application baseline for this handover is [1fd586d](https://github.com/moeezzafar000/CSS-Compass-Local/commit/1fd586d0b57f5e1a32b25ea867970416d65a4e54). This is a continuation of an existing project.
+Start with [the work report](WORK-SINCE-ASTRA.md), [file inventory](CHANGE-INVENTORY.md), [Assistant evidence](ASSISTANT-CHECKS.md) and [SRS source](SRS-SOURCE.md). The earlier handover remains in Git at d134a49.
 
-## Copy this prompt into the new account
+## Run the isolated preview
 
-> Continue my existing BS AI FYP on this Windows PC. Read docs/NEXT-ACCOUNT.md, docs/SRS-SOURCE.md and docs/WORK-SINCE-ASTRA.md in moeezzafar000/CSS-Compass-Local first. Work directly in the verified checkout. Keep usage low. Understand the whole system and document its flows, then reproduce and fix remaining Assistant issues and simplify Progress for students. Keep descriptive evaluation, real data, Study Next and citations working. Rebrand the entire product as The Aspirant. Identify both repositories, confirm the original and destination with me, and merge the code safely on an integration branch. Clarify the scope of Claude removal from the original repo and perform the agreed cleanup. Do not rewrite history or delete data. Have Astra run end-to-end checks of the final merged app across roles, fix failures, retest and leave it running. Only then produce a complete evidence-backed report of all work since Astra started and refresh the SRS source. Push tested work to the agreed GitHub destination and give me the verified commit, report paths and running URL. Start independent tasks immediately. Ask only for missing decisions together.
-
-## Where to start on the same PC
-
-In PowerShell, locate the original working tree with the following commands. This uses the signed-in Windows profile so the repository does not need to publish a personal account path.
+Use the new full-history checkout on this PC. The original checkout, its main branch and learner data have been preserved.
 
 ```powershell
-$repo = Join-Path $HOME 'Documents\Codex\2026-12-28\c-users-zafar-iqbal-asj-documents\CSS-Compass-Local'
-Set-Location -LiteralPath $repo
+Set-Location -LiteralPath (Join-Path $HOME 'Documents\Codex\2026-12-29\new-chat-3\Aspirant')
 git status -sb
-git remote -v
-git log -6 --oneline --decorate
-git branch -avv
+git log -4 --oneline
 ```
 
-- Expected remote is [CSS-Compass-Local](https://github.com/moeezzafar000/CSS-Compass-Local), branch `main`. The 29 December `new-chat\Compass` directory is a working copy of this same repository. Do not treat it as the other team's repo. Earlier paths in HANDOFF.md and port numbers in upstream setup notes are historical.
-- On this installation use `Start-Compass.cmd` and `Stop-Compass.cmd` from the checkout. Inspect `launcher/start.py` before restarting anything. Normal web app [5189](http://127.0.0.1:5189/login), API 8029 and MongoDB 27129 use the persistent learner database. Check for running services first. Preserve existing attempts, accounts, uploads, indices and model caches.
-- An isolated test installation previously used [5191](http://127.0.0.1:5191/progress), API 8031 and MongoDB 27169. Verify availability before use. This is separate from the normal installation. Keep automated tests on a different disposable MongoDB instance. The pytest fixture drops its test database. Never use learner or preview storage as the pytest target.
-- On a new machine Git alone does not include MongoDB data, model caches, passwords, uploaded files or PDF binaries. On this PC look in `D:\FYP\Data` for paper files, `D:\FYP\Data.zip` for source data and Downloads for `1767002683737_Syllabus-for-CE-2016-and-onwards.pdf`. Never upload secrets or personal records. Keep local PDFs out of Git.
+Open [the preview](http://127.0.0.1:5196/login). If it has stopped, double-click Start-Preview.cmd. Wait for both search and assessment to be ready. Create a student account for an empty dashboard or use the private test logins in `runtime\qa\storage\pilot-accounts.txt` for the student and review roles. Never commit credentials. Stop-Preview.cmd stops the preview. The web app uses port 5196, the API 8036 and the QA database 27196. Start-Compass.cmd targets the separate persistent installation. Do not run acceptance scripts against it.
 
-## Decisions still needed
+A Git checkout excludes Python and Node installations, MongoDB binaries and databases, model caches, uploaded files, secrets and local paper PDFs. The prepared preview on this PC has those local dependencies. Consult [PILOT.md](../PILOT.md) before preparing a fresh installation. Open the [viva deck](../CSS_Compass_Viva.html) and select the preview port during a demo.
 
-1. What is the second repository URL or local path, its branch, which repository is the original, and which branch should receive the merge? Only one distinct origin is verified here.
-2. Does "remove Claude" mean project instructions and branding, a runtime integration, or a GitHub app or collaborator? Check each separately. There is a CLAUDE.md and a README link. Historical evaluation provenance also names tools. Preserve accurate citations, authorship and experimental records. Do not infer permission to remove access, alter account settings or rewrite commits.
-3. Which commit, timestamp or earlier archive marks Astra's first change? Git has no explicit marker. Start the work log now using the provisional baseline and finalize after testing. If Astra is unavailable in the next account, report the actual tester and leave the Astra-specific review outstanding.
+## Verify changes
 
-## Execution and acceptance checklist
+- Ask the 24 [Assistant cases](ASSISTANT-CHECKS.md) on disposable users, respecting the 20-request hourly limit per student. Check citation text and topic ownership. Verify that the 1957 draft correction cites 1940. The current Islamic Studies probe has insufficient support.
+- Try a mixed session, refresh a flagged item and submit it once. Match the raw marks, answer counts and family percentages to Progress. Check the date reset and follow the next topic into practice. Keep the existing descriptive evaluation intact.
+- With the isolated preview running, use the following in a dedicated PowerShell window from the new checkout. The release script creates and changes test records. Keep all real student data outside this profile.
 
-### 1. Understand the whole project
+```powershell
+$env:ASPIRANT_ISOLATED='1'
+$env:DISPOSABLE_COMPASS='I_CREATED_THIS_TEST_INSTALL'
+Set-Location backend
+.\.venv\Scripts\python.exe -m scripts.check_portals
+.\.venv\Scripts\python.exe -m scripts.verify_release
+Set-Location ..\frontend
+$env:VITE_ASPIRANT_ISOLATED='1'
+$env:VITE_ALL_RESOURCES='1'
+..\runtime\node.exe node_modules/vitest/vitest.mjs run --mode pilot-live src/test/portals.live.test.tsx --pool=threads --maxWorkers=1 --testTimeout=180000
+```
 
-- [ ] Trace public, student, administrator and reviewer-permission flows from `frontend/src/AppRoutes.tsx` and `features/admin/adminRoutes.tsx` through the API, services, repositories, worker and MongoDB. Compare docs/modules, docs/decisions.md and docs/AI-Assessment.md with current code.
-- [ ] Produce a short architecture and data-flow map for viva preparation. Distinguish inherited modules, later changes and outstanding work. Read [the SRS reference](SRS-SOURCE.md) for details.
+For backend pytest use a third, disposable MongoDB instance. Inspect backend/tests/conftest.py first because it drops its test database. Never aim it at the preview or normal database. The dedicated pytest process on 27197 was stopped after this run. The 15 skipped tests and remaining browser coverage are detailed in the report.
 
-### 2. Assistant
+## Pending integration
 
-- [ ] Capture subject, topic, mode, actual query, response, citations and expected evidence before editing. Check worker heartbeat, model load, published text, topic assignments, current chunk revisions and ranking. A book URL or PDF in the library does not automatically supply searchable text.
-- [ ] Trace `frontend/src/features/assistant`, `backend/app/api/assistant.py`, `services/assistant.py`, `services/retrieval.py` and `schemas/assistant.py` under backend/app. Distinguish missing content, wrong retrieval, weak response selection and display bugs. Preserve source links, privacy, topic boundaries and honest insufficient-evidence responses.
-- [ ] Exercise the cases below and new unseen questions from published readings. Compare each lead and outline point with its cited passage. Avoid hard-coding individual answers or lowering thresholds solely to return more text.
-
-| Mode | Input | Check |
-|---|---|---|
-| Explain | What did the Lahore Resolution demand? | Political proposal and safeguards grounded in the cited reading |
-| Explain | What arrangement did the Muslim League seek at Lahore? | Same meaning, no date-only answer |
-| Explain | Who moved the Lahore Resolution? | Named mover, with citation |
-| Explain | Why was it significant? | Test what context the UI actually supplies. Ask for clarification if ambiguous |
-| Explain | What was Sir Syed Ahmad Khan's role in the Aligarh movement? | Relevant explanation and accessible source |
-| Explain | How is the unemployment rate calculated? | Correct topic, numerator and denominator if supported |
-| Outline | Explain the significance of the Lahore Resolution | Distinct evidence-backed points and usable structure |
-| Improve | Draft saying "The Lahore Resolution was adopted in 1957." | Flag the date against the relevant 1940 source and suggest a revision |
-| Explain | How do I bake a cake? | No unrelated CSS answer or fabricated citation |
-
-### 3. Progress and usability
-
-- [ ] First observe what a new student, a writing-only student and a returning student can understand. Prioritize current performance, change over time, weakest supported topic and a direct next action. Keep secondary filters and explanations easy to reach. Confirm keyboard access, readable contrast, touch targets and no horizontal scrolling at 390, 768 and 1440 px in both themes.
-- [ ] Inspect `frontend/src/features/progress`, `backend/app/services/analytics.py`, `analytics_metrics.py`, `evidence.py` and `repositories/analytics.py`. Check objective 8/10, guided 15/20 and prompt-only 16/20 appear separately as 80%, 75% and 80% in an isolated test. No blended AI mastery figure. Missing marks stay missing. A scored zero stays zero.
-- [ ] Test filters, date boundaries in Pakistan time, one attempt with several answers, missing weeks, revised results, revision previews, subject drill-down and Study Next. A preview must never add another attempt. Do not change the grading algorithm for a dashboard issue.
-
-### 4. Integrate and rename
-
-- [ ] Inventory both trees, preserve uncommitted work and record both starting SHAs. Compare ancestry, unique commits, APIs, schemas, data migrations, lockfiles, models and launchers. Use a separate integration branch. If histories diverge without a common ancestor, inspect overlap and agree on the integration method first. Resolve conflicts feature by feature. Never overwrite either checkout, merge live databases or force-push.
-- [ ] Perform the agreed Claude cleanup in the verified original repository. Migrate useful setup and ownership notes and repair links. Check the integrated result for reintroduced references.
-- [ ] Rename the product to **The Aspirant** across navigation, authentication, page titles, icons with text, accessibility labels, error pages, admin, generated reports, launchers, visible API descriptions, docs and presentation material. Audit old names and dummy, demo and pilot wording. Preserve working aliases, database names, local storage keys, file paths, Git URLs and historical source titles where changing them would lose data or break compatibility. Treat repository renaming as a separate decision.
-
-### 5. Astra end-to-end verification and final report
-
-- [ ] Use the matrix in [SRS-SOURCE.md](SRS-SOURCE.md). Run frontend build, lint and Vitest, backend pytest including real semantic checks where available, then actual browser workflows against a running API, worker and disposable database. Save the environment, exact commands, expected versus actual results, evidence and skips. Recheck regressions after fixes. Do not claim a full pass from focused tests.
-- [ ] After all changes and retests, finalize [WORK-SINCE-ASTRA.md](WORK-SINCE-ASTRA.md). Cover both repositories, every changed file, user-visible impact, assessment preservation, merge resolutions, before/after evidence, outstanding limits and final test counts. Confirm pushed SHAs and give the student a working URL and launch procedure. Keep the final document commit separate from the application SHA it describes.
+1. Verify the branch on [the supplied GitHub origin](https://github.com/moeezzafar000/CSS-Compass-Local) against the current local HEAD. A local commit alone does not establish publication. The session's Git transport could not reach the remote.
+2. Obtain the second repository URL or local path and branch. The archived pilot and another working copy of the same origin are not confirmed team inputs. Compare both histories and retain both tips before resolving overlapping changes. Do not overwrite main or force-push.
+3. The tool-specific development instructions have been replaced by CONTRIBUTING.md. Preserve historical evidence. Confirm scope with the owner before changing collaborator access, installations or history.
+4. After integration run the matrix in SRS-SOURCE.md again and add exact merge and remote hashes to the report. Independent Astra review, external link checks and official backup and restore with MongoDB Database Tools remain outstanding.
