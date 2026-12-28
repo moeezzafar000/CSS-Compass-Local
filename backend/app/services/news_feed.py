@@ -52,7 +52,7 @@ class _HttpsOnly(urllib.request.HTTPRedirectHandler):
 
 
 def _download(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "css-compass-feed-import"})
+    request = urllib.request.Request(url, headers={"User-Agent": "the-aspirant-feed-import"})
     opener = urllib.request.build_opener(_HttpsOnly)
     try:
         with opener.open(request, timeout=TIMEOUT_SECONDS) as response:

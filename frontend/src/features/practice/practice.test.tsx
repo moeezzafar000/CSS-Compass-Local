@@ -596,3 +596,14 @@ describe('outcome and history', () => {
     expect(screen.getByText(/Pakistan Affairs/)).toBeInTheDocument()
   })
 })
+
+it('keeps review flags for the same attempt on a tab reload', async () => {
+  mockApi({ 'GET /me': me, 'GET /subjects': subjects, [URL]: () => json(ATTEMPT) })
+  const path = '/practice/attempts/' + ATTEMPT.id
+  const view = renderApp(path)
+  await userEvent.click(await screen.findByRole('button', { name: 'Flag for review' }))
+  view.unmount()
+  renderApp(path)
+  await userEvent.click(await screen.findByRole('button', { name: 'Remove flag' }))
+  expect(sessionStorage.getItem('aspirant:flags:' + ATTEMPT.id)).toBeNull()
+})

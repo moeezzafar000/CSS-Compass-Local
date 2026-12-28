@@ -239,3 +239,23 @@ it('keeps guided writing, prompt estimates and objective marks separate even at 
   ]
   expect(trendRows(marks)).toEqual([{ week: point.week, SEMANTIC: 75, PROMPT: 80, OBJECTIVE: 0 }])
 })
+
+it('shows only observed writing and does not label a zero as missing', () => {
+  render(
+    <MethodCards
+      data={{ ...EMPTY_METHODS, guided: { earned: 0, possible: 20, count: 1, pct: 0 } }}
+    />,
+  )
+  expect(screen.getByText('0%')).toBeInTheDocument()
+  expect(screen.queryByText('Objective marks')).not.toBeInTheDocument()
+})
+
+it('shows a single week as a value, then compares like methods across different recorded weeks', () => {
+  const { container, rerender } = render(<TrendLine points={[POINTS[0]]} />)
+  expect(container.querySelector('.recharts-line')).toBeNull()
+  expect(screen.getByText('50%')).toBeInTheDocument()
+  rerender(<TrendLine points={[POINTS[0], POINTS[1], { ...POINTS[2], config_note: null }]} />)
+  expect(screen.getByText(/\+50 percentage points since/)).toBeInTheDocument()
+  rerender(<TrendLine points={POINTS} />)
+  expect(screen.queryByText(/percentage points since/)).not.toBeInTheDocument()
+})

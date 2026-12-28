@@ -95,7 +95,7 @@ Daily example, macOS or Linux crontab (`crontab -e`), 02:30:
 Windows Task Scheduler (PowerShell), same time:
 
 ```powershell
-schtasks /Create /SC DAILY /ST 02:30 /TN "CSS Compass backup" /TR "cmd /c cd /d C:\path\to\CSS-Compass-AI\backend && uv run python -m scripts.backup create"
+schtasks /Create /SC DAILY /ST 02:30 /TN "The Aspirant backup" /TR "cmd /c cd /d C:\path\to\CSS-Compass-AI\backend && uv run python -m scripts.backup create"
 ```
 
 ## Restore

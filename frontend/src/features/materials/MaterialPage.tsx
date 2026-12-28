@@ -146,7 +146,7 @@ function Contents({ markdown }: { markdown: string }) {
 /** LIB-06: the reading page. Lectures open in the lecture player instead. */
 export function MaterialPage() {
   const { materialId = '' } = useParams()
-  const from = useLocation().state?.from
+  const { from, citedText } = useLocation().state ?? {}
   const query = useMaterial(materialId)
   const material = query.data
 
@@ -206,6 +206,16 @@ export function MaterialPage() {
               <h1>{material.title}</h1>
               <Actions material={material} />
               <BookDetails material={material} />
+              {typeof citedText === 'string' && citedText && (
+                <aside className="rounded-lg border-l-4 border-action bg-sage p-4">
+                  <p className="eyebrow">Assistant citation</p>
+                  {material.body_markdown?.includes(citedText) ? (
+                    <blockquote className="mt-2 whitespace-pre-line">{citedText}</blockquote>
+                  ) : (
+                    <p>The reading has changed. Ask again to check the latest wording.</p>
+                  )}
+                </aside>
+              )}
               <SourceAttribution material={material} />
               {material.body_markdown && <Markdown source={material.body_markdown} />}
 

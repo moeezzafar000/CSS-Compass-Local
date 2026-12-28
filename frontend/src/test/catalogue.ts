@@ -7,7 +7,7 @@ import { json } from './renderApp'
 
 export const SUBJECT_NAME = 'Pakistan Affairs'
 export const TOPIC_NAME = 'Indus system'
-export const SOURCE_NAME = 'Team notes (CSS Compass AI team)'
+export const SOURCE_NAME = 'Team notes (The Aspirant team)'
 
 const topics = () =>
   json({ items: [{ id: TOPIC, subject_id: SUBJECT, code: 'IND', name: TOPIC_NAME }] })
@@ -17,7 +17,7 @@ export const CATALOGUE = {
   'GET /topics': topics,
   [`GET /topics?subject_id=${SUBJECT}`]: topics,
   'GET /admin/sources': () =>
-    json([{ id: SOURCE, title: 'Team notes', publisher: 'CSS Compass AI team' }]),
+    json([{ id: SOURCE, title: 'Team notes', publisher: 'The Aspirant team' }]),
 }
 
 /** Choose an option once its list has arrived. */

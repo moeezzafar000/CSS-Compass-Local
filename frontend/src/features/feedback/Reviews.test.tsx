@@ -42,7 +42,7 @@ it('shows feedback mode and separates missing years before a pilot starts', asyn
   })
   renderApp('/practice/pilot')
   expect(await screen.findByText('Water stress')).toBeInTheDocument()
-  expect(screen.getByText(/AI passage matching/)).toBeInTheDocument()
+  expect(screen.getByText(/AI practice marks · Evidence highlights/)).toBeInTheDocument()
   expect(screen.getByText('Missing · 2022')).toBeInTheDocument()
 })
 it('uses a blind queue and displays the answer only after claim', async () => {

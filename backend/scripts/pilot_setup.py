@@ -1,5 +1,6 @@
 """Create an isolated local rehearsal from the published catalogue. No user data is imported."""
 
+import os
 import secrets
 from pathlib import Path
 
@@ -13,7 +14,11 @@ from app.services import passwords, rubric_admin_service
 from app.services.clock import utc_now
 from scripts.pilot_content import COACHING, LESSONS, WRITING
 
-URI = "mongodb://127.0.0.1:27129/css_compass_fyp_local"
+ISOLATED = os.getenv("ASPIRANT_ISOLATED") == "1"
+URI = ("mongodb://127.0.0.1:27196/compass_test" if ISOLATED
+       else "mongodb://127.0.0.1:27129/css_compass_fyp_local")
+ROOT = Path(__file__).resolve().parents[2]
+STORAGE = ROOT / "runtime/qa/storage" if ISOLATED else ROOT / "backend/storage"
 READING_PREFIXES = {
     "Nationhood and the Lahore Resolution": "The Lahore Resolution of 1940",
     "Aligarh and political organisation": "Sir Syed Ahmad Khan",
@@ -62,7 +67,7 @@ def main() -> None:
             _id=sample,
             title="Guided exercises • AI-assisted material awaiting subject review",
             source_kind="TEAM_AUTHORED",
-            publisher="CSS Compass",
+            publisher="The Aspirant",
             access_date=now,
             url=None,
             permission_basis="Educational practice only",
@@ -202,7 +207,7 @@ def main() -> None:
         print(name, len(rows))
     for sub in subjects:
         refresh(sub["_id"], [t["_id"] for t in topics.values() if t["subject_id"] == sub["_id"]])
-    private = Path(__file__).resolve().parents[1] / "storage" / "pilot-accounts.txt"
+    private = STORAGE / "pilot-accounts.txt"
     private.parent.mkdir(parents=True, exist_ok=True)
     with private.open("x", encoding="utf-8") as out:
         for role in ["student", "reviewer"]:

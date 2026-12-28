@@ -2,7 +2,7 @@
 import os
 import secrets
 import time
-if os.environ.get("DISPOSABLE_COMPASS") != "I_CREATED_THIS_TEST_INSTALL":
+if os.environ.get("DISPOSABLE_COMPASS") != "I_CREATED_THIS_TEST_INSTALL" or os.getenv("ASPIRANT_ISOLATED") != "1":
     raise SystemExit("Explicit opt-in required. Do not use a learner database.")
 
 import http.cookiejar
@@ -11,7 +11,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-origin = "http://127.0.0.1:5189"
+accounts = Path("../runtime/qa/storage/pilot-accounts.txt")
+origin = "http://127.0.0.1:5196"
 
 
 class Session:
@@ -44,7 +45,7 @@ class Session:
             raise RuntimeError(f"{path} returned {e.code}") from None
 
 
-a,b=Path("storage/pilot-accounts.txt").read_text().splitlines()
+a,b=accounts.read_text().splitlines()
 s,r=Session(a),Session(b)
 
 
@@ -104,7 +105,7 @@ def reviews():
         save(s,url,attempt["questions"][0],text)
         result=finish(s,url)
         row=result["items"][0]
-        assert row["mark"] is None and row["answer_text"]==text and row["resource_links"]
+        assert 0 <= row["mark"] <= row["max_mark"] and row["answer_text"]==text and row["resource_links"]
         print("Date check",text[56:64],row["next_step"],flush=True)
         assert ("Recheck" in row["next_step"]) == ("1957" in text)
     other=learner()
@@ -114,16 +115,20 @@ def reviews():
     denied(lambda:r.call(endpoint,"POST",correction))
     for draft in (" ", original, "word " * 601):
         denied(lambda:s.call(endpoint, "POST", {"draft":draft}), (422,))
+    before = s.call("/me/analytics")
     preview = s.call(endpoint, "POST", correction)
     private(preview)
     assert "did not recur" in preview["change"] and "Recheck" not in preview["next_step"], preview["change"]
-    assert preview["resource_links"] and "mark" not in preview
+    assert preview["resource_links"] and 0 <= preview["mark"] <= row["max_mark"]
     both = correction["draft"] + " Yet the Lahore Resolution was passed in 1957."
     conflict = s.call(endpoint, "POST", {"draft":both})
     private(conflict)
     assert "1957" in conflict["passages"][0]["quote"]
     assert all(both[x["start"]:x["end"]] == x["quote"] for x in conflict["passages"])
     assert s.call(url + "/results") == result
+    after = s.call("/me/analytics")
+    for key in ("answers", "attempts", "by_method", "by_topic", "over_time"):
+        assert after[key] == before[key], key
     print("Revision preview, private fields, mixed-date highlight and immutable original passed")
     denied(lambda:other.call(url))
     denied(lambda:other.call(url+"/results"))
@@ -180,7 +185,11 @@ def mocks():
                 save(u,url,questions[identifier],"This is a disposable written answer for a timed practice check.")
         result=finish(u,url)
         summary=u.call(url+"/paper-results")
-        assert result["overall_mark"] is None and summary["total_mark"] is None
+        assert result["overall_mark"] == summary["total_mark"]
+        if summary["subtotal"]["unmarked_questions"]:
+            assert summary["total_mark"] is None
+        elif summary["total_mark"] is not None:
+            assert 0 <= summary["total_mark"] <= layout["total_marks"]
         print("Completed",subject["code"],summary["subtotal"],flush=True)
 
 
@@ -209,6 +218,46 @@ def assistant():
         denied(lambda:s.call("/assistant/guidance","POST",dict(topic_id=tid,query=query,mode="EXPLAIN" if draft is None else "IMPROVE",draft_text=draft)),(422,))
 
 
+def evidence():
+    """Regression examples for the supplied catalogue, not a measure of general accuracy."""
+    account = learner()
+    topics = {row["code"]: row["id"] for row in account.call("/topics")["items"]}
+    cases = [
+        ("PA-01", "What arrangement did the Muslim League seek at Lahore?", ["independent", "minorities"]),
+        ("PA-01", "Who moved the Lahore Resolution?", ["Fazlul Huq"]),
+        ("CA-01", "How is the unemployment rate calculated?", ["labour force"]),
+        ("GSA-01", "Why are the seasons opposite in the northern and southern hemispheres?", ["tilt"]),
+        ("PC-01", "How do I write a précis?", ["passage"]),
+        ("CA-04", "What happens to import costs when the rupee depreciates?", ["invoice"]),
+        ("PA-03", "Compare Articles 141 and 142.", ["territorial", "subject matter"]),
+        ("CA-05", "What is the Paris Agreement temperature goal?", ["1.5", "2°C"]),
+        ("PA-06", "Why is the timing of water supply important for farming?", ["timing", "irrigation"]),
+        ("PA-03", "Compare Article 141 and Article 998.", []),
+        ("PA-01", "How do I bake a cake?", []),
+    ]
+    first = None
+    for code, query, terms in cases:
+        response = account.call("/assistant/guidance", "POST", dict(topic_id=topics[code], query=query))
+        private(response)
+        if not terms:
+            assert response["status"] == "NO_CONTEXT" and not response["citations"]
+            continue
+        lead = {"text": response["lead"], "citation": response["lead_citation"]}
+        points = [lead, *response["support"]]
+        text = " ".join(point["text"] for point in points).casefold()
+        assert all(term.casefold() in text for term in terms), (code, query)
+        for point in points:
+            material = account.call("/materials/" + point["citation"]["resource_id"])
+            assert point["text"] in material["body_markdown"]
+        first = first or lead["citation"]["resource_id"]
+    for question, expected in (("Why was it significant?", "OK"), ("How do I bake a cake?", "NO_CONTEXT")):
+        response = account.call("/assistant/guidance", "POST", dict(
+            topic_id=topics["PA-01"], query=question, context_resource_id=first))
+        assert response["status"] == expected
+        assert all(c["resource_id"] == first for c in response["citations"])
+    print("Catalogue evidence and follow-up checks passed", len(cases) + 2)
+
+
 def lifecycle():
     source=r.call("/admin/materials?type=NOTE&status=PUBLISHED")["items"][0]
     payload={key:source[key] for key in ["subject_id","topic_ids","source_id","type"]}
@@ -226,7 +275,7 @@ def lifecycle():
 
 if __name__=="__main__":
     import sys
-    checks={"reviews":reviews,"mocks":mocks,"assistant":assistant,"lifecycle":lifecycle}
+    checks={"reviews":reviews,"mocks":mocks,"assistant":assistant,"lifecycle":lifecycle,"evidence":evidence}
     for name in sys.argv[1:] or checks:
         checks[name]()
     for endpoint in ["/me/analytics","/me/recommendations","/me/next-action","/me/recommendations/records"]:

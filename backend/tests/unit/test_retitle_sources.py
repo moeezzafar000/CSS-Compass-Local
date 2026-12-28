@@ -8,7 +8,7 @@ HEADER = "key,publisher,title,url,access_date,permission_basis,source_kind\n"
 
 def _csv(*keys: str, title: str = OLD) -> str:
     rows = [
-        f'{key},CSS Compass AI,"{title}",,2026-12-27,Own summaries; not official.,TEAM_AUTHORED\n'
+        f'{key},The Aspirant,"{title}",,2026-12-27,Own summaries; not official.,TEAM_AUTHORED\n'
         for key in keys
     ]
     return HEADER + "".join(rows)

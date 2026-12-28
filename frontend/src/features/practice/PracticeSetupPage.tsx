@@ -181,6 +181,7 @@ export function PracticeSetupPage() {
                 <div className="max-w-xs">
                   <SelectField
                     label="Number of questions"
+                    hint="You may get fewer questions if this topic has a smaller question bank."
                     value={count}
                     options={COUNTS}
                     onChange={(e) => setCount(e.target.value)}
@@ -210,7 +211,7 @@ export function PracticeSetupPage() {
                 term="Topics"
                 value={mock ? 'Mixed' : topicIds.length ? `${topicIds.length} selected` : 'Mixed'}
               />
-              <Row term="Questions" value={mock ? 'As the paper sets' : count} />
+              <Row term="Questions" value={mock ? 'As the paper sets' : 'Up to ' + count} />
               <Row term="Time" value={mock ? 'Paper time' : timed ? 'Timed' : 'Untimed'} />
             </dl>
             <Button

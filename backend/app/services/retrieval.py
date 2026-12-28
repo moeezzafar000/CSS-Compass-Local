@@ -10,7 +10,7 @@
   with character offsets into the original `body_markdown`.
 - Search: filter by subject/topic first, then NumPy cosine similarity over the chunk vectors
   (vectors are L2-normalized, so a dot product). At most five distinct resources; below the
-  threshold the result is INSUFFICIENT_EVIDENCE, never a weak guess.
+  threshold only explicit title or paired provision lookups and verified title matches qualify.
 
 No score is invented when the model is missing: `ModelUnavailableError` reaches the caller.
 """
@@ -230,16 +230,46 @@ def title_key(text: str) -> str:
     )
 
 
+def focus_terms(text: str) -> set[str]:
+    """Small lexical tie-breaker for short questions and inflected title words."""
+    skip = {"what", "when", "where", "which", "with", "that", "from", "about", "this",
+            "does", "explain", "would", "should", "have", "were", "into", "their"}
+    return {re.sub(r"(?:ing|ed|s|e)$", "", word) if len(word) > 4 else word
+            for word in title_key(text).split() if len(word) >= 4 and word not in skip}
+
+
+def numbered_references(text: str) -> set[str]:
+    normalized = re.sub(
+        r"\b(article|section|clause|rule)s? (\d+[a-z]?) (?:and|vs|versus) (\d+[a-z]?)\b",
+        r"\1 \2 and \1 \3",
+        title_key(text),
+    )
+    return set(re.findall(r"\b(?:article|section|clause|rule)\s+\d+[a-z]?\b", normalized))
+
+
+def _needs_antecedent(query: str) -> bool:
+    """Expand short references only. A new question must match on its own."""
+    words = set(title_key(query).split())
+    return bool(words & {"it", "its", "this", "that", "they", "their", "he", "she"}) and words <= {
+        "it", "its", "this", "that", "they", "their", "he", "she", "why", "when", "where", "how",
+        "who", "what", "was", "is", "are", "were", "did", "does", "do", "the", "a", "of", "for",
+        "matter", "important", "significant", "significance", "impact", "effects", "causes",
+        "happen", "happened", "mean", "demand", "moved", "adopted", "passed", "proposed",
+        "explain", "role", "consequences", "change", "achieve", "calculated",
+    }
+
+
 def search(
     query: str,
     *,
     subject_id: ObjectId | None = None,
     topic_id: ObjectId | None = None,
+    context_resource_id: ObjectId | None = None,
     limit: int = MAX_RESULTS,
     threshold: float = DEFAULT_THRESHOLD,
     encoder: SentenceEncoder | None = None,
 ) -> RetrievalResult:
-    """Rank published chunks by similarity and title. Exact titles qualify at the default gate.
+    """Rank eligible chunks with query coverage. Resolve explicit references and title searches.
 
     The caller (API-25) validates the topic and the 1,000-character limit and maps
     `ModelUnavailableError` to 503 or a retrieval-unavailable state.
@@ -251,6 +281,10 @@ def search(
     candidates = {
         row["_id"]: row for row in resources.find_searchable(_filters(subject_id, topic_id))
     }
+    if context_resource_id is not None:
+        # Filter inside the existing publication and topic boundary. Re-read the
+        # title on the server so a client cannot inject text into the evidence.
+        candidates = {rid: row for rid, row in candidates.items() if rid == context_resource_id}
     versions = {rid: row["revision"] for rid, row in candidates.items()}
     chunks = _readable(resource_chunks.find_for_resources(versions, current_hash), candidates)
     empty = RetrievalResult(
@@ -259,15 +293,46 @@ def search(
     if not chunks:
         return empty
     matrix = np.asarray([c["vector"] for c in chunks], dtype=np.float32)
-    scores = (matrix @ _query_vectors(query, encoder).T).max(axis=1)
-    best: dict[ObjectId, int] = {}  # resource -> index of its best chunk
-    for i, chunk in enumerate(chunks):
-        rid = chunk["resource_id"]
-        if rid not in best or scores[i] > scores[best[rid]]:
-            best[rid] = i
-    # Keep reported cosine scores intact. Exact title lookups are navigational.
+    search_text = query
+    if context_resource_id is not None and _needs_antecedent(query):
+        search_text += " " + candidates[context_resource_id]["title"]
+    vectors = _query_vectors(search_text, encoder)
+    scores = (matrix @ vectors.T).max(axis=1)
     key = title_key(query)
     words = set(key.split())
+    terms = focus_terms(query)
+    refs = numbered_references(query)
+    best: dict[ObjectId, int] = {}
+    weights: dict[ObjectId, float] = {}
+    for i, chunk in enumerate(chunks):
+        rid = chunk["resource_id"]
+        title = title_key(candidates[rid]["title"])
+        # A comparison must actually contain both provisions. Do not substitute a
+        # semantically similar but different provision, even from the same note.
+        if refs and not refs <= numbered_references(chunk["text"]):
+            continue
+        exact = (key and title == key) or len(refs) >= 2
+        if scores[i] < threshold and not (threshold == DEFAULT_THRESHOLD and exact):
+            continue
+        coverage = len(terms & focus_terms(chunk["text"]))
+        weight = float(scores[i]) + 0.09 * min(coverage, 5)
+        if rid not in best or weight > weights[rid]:
+            best[rid], weights[rid] = i, weight
+
+    # A long worked example can dilute a short how-to question. Require both a
+    # full lexical title match and a MiniLM title match before using the intro.
+    if not best and not refs and len(terms) >= 2 and threshold == DEFAULT_THRESHOLD:
+        for i, chunk in enumerate(chunks):
+            rid = chunk["resource_id"]
+            name = candidates[rid]["title"]
+            if chunk["chunk_no"] or not terms <= focus_terms(name) or not terms <= focus_terms(chunk["text"]):
+                continue
+            if encoder.count_tokens(name) <= _chunk_tokens(encoder):
+                similarity = float(_encode(encoder, [name])[0] @ vectors[0])
+                if similarity >= threshold:
+                    best[rid] = i
+            if len(best) == limit:
+                break
 
     def rank(i: int) -> tuple[bool, float]:
         title = title_key(candidates[chunks[i]["resource_id"]]["title"])
@@ -279,7 +344,6 @@ def search(
     hits = [
         _hit(chunks[i], candidates, float(scores[i]))
         for i in ranked
-        if scores[i] >= threshold or (threshold == DEFAULT_THRESHOLD and rank(i)[0])
     ]
     if not hits:
         return RetrievalResult(empty.status, [], threshold, current_hash, top_score)

@@ -1,7 +1,7 @@
 [project]
-name = "css-compass-backend"
+name = "the-aspirant-backend"
 version = "0.1.0"
-description = "CSS Compass AI backend (FastAPI)"
+description = "The Aspirant backend (FastAPI)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",

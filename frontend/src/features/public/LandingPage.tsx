@@ -58,7 +58,7 @@ export function LandingPage() {
     <PublicLayout>
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl space-y-6 px-6 py-12 md:px-10">
-          <p className="eyebrow">CSS Compass AI</p>
+          <p className="eyebrow">The Aspirant</p>
           <h1 className="max-w-3xl text-5xl">Prepare for all six CSS compulsory papers.</h1>
           <p className="max-w-2xl text-lg text-muted">
             Read a past paper, practise under time and use feedback on your own words to plan your

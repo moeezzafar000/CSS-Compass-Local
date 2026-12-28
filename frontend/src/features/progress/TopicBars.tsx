@@ -5,7 +5,15 @@ import { HATCH_ID, topicBars } from './topicBarData'
 
 export function TopicBars({ rows }: { rows: TopicRow[] }) {
   const [view, setView] = useState('')
-  const bars = topicBars(rows.filter((r) => !view || r.label === view))
+  const bars = topicBars(
+    rows
+      .filter((r) => !view || r.label === view)
+      .sort(
+        (a, b) =>
+          Number(a.label === 'INSUFFICIENT_EVIDENCE') -
+            Number(b.label === 'INSUFFICIENT_EVIDENCE') || (a.pct ?? 0) - (b.pct ?? 0),
+      ),
+  )
   return (
     <ChartCard title="Strengths and weaknesses">
       <select

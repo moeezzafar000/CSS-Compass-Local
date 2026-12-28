@@ -47,6 +47,7 @@ class GuidanceRequest(BaseModel):
 
     topic_id: ObjectIdStr
     query: Query
+    context_resource_id: ObjectIdStr | None = None
     mode: GuidanceMode = GuidanceMode.EXPLAIN
     # validate_default: an IMPROVE request without draft_text still reaches the check below.
     draft_text: str | None = Field(default=None, max_length=MAX_DRAFT_CHARS, validate_default=True)

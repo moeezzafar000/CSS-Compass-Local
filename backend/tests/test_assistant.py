@@ -238,3 +238,40 @@ def test_explain_uses_the_selected_sentences_source(client, signed_in, corpus):
     assert public["lead_citation"]["resource_id"] == str(corpus["lahore"])
     assert public["lead"] in public["passages"][0]["excerpt"]
     assert all(point["text"] != public["lead"] for point in public["support"])
+
+
+def test_numbered_comparison_requires_both_references(client, signed_in, corpus, db, encoder):
+    text = "Article 120 sets the duration. Article 151 specifies the procedure."
+    resource(db, 3, text, title="Two provisions")
+    retrieval.sync(encoder)
+    result = ask(client, signed_in, query="Compare Articles 120 and 151.").json()
+    assert result["lead"] == "Article 120 sets the duration."
+    assert result["support"][0]["text"] == "Article 151 specifies the procedure."
+    missing = ask(client, signed_in, query="Compare Article 120 and Article 152.").json()
+    assert missing["status"] == "NO_CONTEXT" and not missing["citations"]
+
+
+def test_how_to_title_requires_indexed_evidence(client, signed_in, corpus, db, encoder):
+    text = "# Writing a summary guide\n\nRead the entire passage carefully. Identify the main idea first. " + "Details and examples. " * 26
+    note = resource(db, 3, text, title="Writing a summary guide for students")
+    retrieval.sync(encoder)
+    answer = ask(client, signed_in, query="Writing a summary guide?").json()
+    assert answer["lead_citation"]["resource_id"] == str(note)
+    assert answer["lead"] in text
+    db.resources.update_one({"_id": note}, {"$inc": {"revision": 1}})
+    assert ask(client, signed_in, query="Writing a summary guide?").json()["status"] == "NO_CONTEXT"
+
+
+def test_follow_up_scoped_to_current_published_source(client, signed_in, corpus, db, encoder):
+    # Keep lexical overlap in the synthetic encoder. Real paraphrases run with MiniLM.
+    db.resources.update_one({"_id": corpus["lahore"]}, {"$set": {
+        "body_markdown": "The Lahore Resolution was significant because it changed policy.",
+        "revision": 2,
+    }})
+    retrieval.sync(encoder)
+    body = dict(query="Why was it significant?", context_resource_id=str(corpus["lahore"]))
+    result = ask(client, signed_in, **body).json()
+    assert result["lead_citation"]["resource_id"] == body["context_resource_id"]
+    assert ask(client, signed_in, **dict(body, query="How do I bake a cake?")).json()["status"] == "NO_CONTEXT"
+    db.resources.update_one({"_id": corpus["lahore"]}, {"$set": {"topic_ids": [OTHER_TOPIC]}})
+    assert not ask(client, signed_in, **body).json()["citations"]

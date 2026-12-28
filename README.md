@@ -1,6 +1,8 @@
-# CSS Compass AI
+# The Aspirant
 
-Use **[PILOT.md](PILOT.md)** for this Windows installation and the five-minute viva. **[HANDOFF.md](HANDOFF.md)** records the 28 December release and remaining checks. Start with Start-Pilot.cmd on port 5189. Login details are generated locally.
+A CSS preparation workspace for students, content administrators and authorized reviewers. Read the [Windows guide](PILOT.md), [work report](docs/WORK-SINCE-ASTRA.md), [SRS source](docs/SRS-SOURCE.md) and [handover](docs/NEXT-ACCOUNT.md).
+
+For a separate Windows preview, run Start-Preview.cmd and open [The Aspirant](http://127.0.0.1:5196/login). The normal learner installation uses Start-Compass.cmd and port 5189. Never run release checks against learner storage. See [assessment rules](docs/AI-Assessment.md) for the distinction between practice estimates and examiner feedback.
 
 ## Upstream development reference
 
@@ -12,7 +14,7 @@ CSS exam preparation web app (Final Year Project).
 - **Backend:** Python 3.12 + FastAPI + PyMongo, managed with uv (`backend/`)
 - **Database:** MongoDB, installed natively (no Docker). **Minimum supported version: 6.0.**
 
-See [CLAUDE.md](CLAUDE.md) for conventions and module ownership, and
+See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions and module ownership, and
 [docs/decisions.md](docs/decisions.md) for deviations from the SRS.
 
 ## Repository layout

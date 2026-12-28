@@ -90,6 +90,16 @@ def test_a_semantic_mark_never_enters_a_percentage() -> None:
     assert weekly_trend(rows) == []
 
 
+@pytest.mark.parametrize("kind", ["ESSAY", "PRECIS"])
+@pytest.mark.parametrize("method", ["SEMANTIC_FEEDBACK", "PROMPT_ESTIMATE"])
+def test_reviewer_only_types_cannot_show_an_ai_estimate(kind, method) -> None:
+    rows = [row(method, 14, 20, question_type=kind)]
+    totals = method_totals(rows)
+    assert totals["guided"]["pct"] is None and totals["prompt"]["pct"] is None
+    assert type_breakdown(rows)[0]["pct"] is None
+    assert weekly_trend(rows) == []
+
+
 def test_awaiting_review_is_activity_not_zero() -> None:
     [essay] = type_breakdown([row("HUMAN_REVIEW", None, 20, question_type="ESSAY")])
     assert essay == {

@@ -17,7 +17,7 @@ def _source(title: str) -> dict:
     return {
         "_id": ObjectId(),
         "title": title,
-        "publisher": "CSS Compass AI team",
+        "publisher": "The Aspirant team",
         "source_kind": "TEAM_AUTHORED",
         "url": None,
     }
@@ -31,7 +31,7 @@ def test_lists_every_source_by_title_with_only_names(client, admin) -> None:
 
     assert response.status_code == 200
     assert response.json() == [
-        {"id": str(doc["_id"]), "title": doc["title"], "publisher": "CSS Compass AI team"}
+        {"id": str(doc["_id"]), "title": doc["title"], "publisher": "The Aspirant team"}
         for doc in (first, second)
     ]
 

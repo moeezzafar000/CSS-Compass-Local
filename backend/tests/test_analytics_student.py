@@ -270,7 +270,8 @@ def test_writing_marks_are_separate_from_coverage_and_topic_evidence(client, db,
     sunday = datetime(2026, 12, 6, 18, 59, tzinfo=UTC)
     make_marked_attempt(db, user_id, [item(10, 8, max_mark=10)], submitted_at=sunday)
     make_marked_attempt(db, user_id, [
-        essay(11, 15, "SEMANTIC_FEEDBACK"), essay(12, 16, "PROMPT_ESTIMATE")
+        item(11, 15, kind="DESCRIPTIVE", topic=T2, max_mark=20, method="SEMANTIC_FEEDBACK"),
+        item(12, 16, kind="ANALYTICAL", topic=T2, max_mark=20, method="PROMPT_ESTIMATE"),
     ], submitted_at=sunday + timedelta(minutes=1))
     body = client.get(URL).json()
     assert (body["attempts"], body["answers"]) == (2, 3)

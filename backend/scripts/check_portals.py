@@ -1,5 +1,7 @@
 """Read-only smoke test via the local Vite proxy. Does not submit attempts or edit content."""
 
+import os
+import hashlib
 import http.cookiejar
 import json
 import urllib.error
@@ -8,7 +10,9 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-origin = "http://127.0.0.1:5189"
+accounts = Path("../runtime/qa/storage/pilot-accounts.txt" if os.getenv("ASPIRANT_ISOLATED") == "1"
+                else "storage/pilot-accounts.txt")
+origin = "http://127.0.0.1:5196" if os.getenv("ASPIRANT_ISOLATED") == "1" else "http://127.0.0.1:5189"
 
 
 class Session:
@@ -36,12 +40,12 @@ class Session:
         )
         try:
             with self.opener.open(req, timeout=90) as r:
-                return r.read() if path.endswith("local-paper") else json.load(r)
+                return r.read() if path.endswith("local-paper") or path.startswith("/reading-files/") else json.load(r)
         except urllib.error.HTTPError as e:
             raise RuntimeError(f"{path} returned {e.code}") from None
 
 
-a, b = Path("storage/pilot-accounts.txt").read_text().splitlines()
+a, b = accounts.read_text().splitlines()
 s = Session(a)
 r = Session(b)
 
@@ -154,6 +158,13 @@ with ThreadPoolExecutor(max_workers=4) as pool:
                 records,
             )
         )
+manifest = json.loads(Path("../data/catalogue/reading-files.json").read_text(encoding="utf8"))
+keys = check(s, "/reading-files") or []
+for key in keys:
+    data = check(s, "/reading-files/" + key)
+    if not data or not data.startswith(b"%PDF-") or hashlib.sha256(data).hexdigest() != manifest[key]["sha256"]:
+        errors.append("Invalid reference file " + key)
+print("Reading files verified", len(keys), sorted(keys))
 print("PDFs opened", len(local), "Failures", len(errors), errors[:12])
 if errors:
     raise SystemExit(1)

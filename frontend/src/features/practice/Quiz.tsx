@@ -43,6 +43,27 @@ const NUMBER_HINT = 'Enter one number, such as 3.14, with no units or words.'
 const FINAL_SAVE_SECONDS = 10
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
+// Only positions are kept for this tab. Answers and grades remain server-owned.
+function readFlags(key: string, count: number): Set<number> {
+  try {
+    const values: unknown = JSON.parse(sessionStorage.getItem(key) ?? '[]')
+    if (Array.isArray(values))
+      return new Set(values.filter((n) => Number.isInteger(n) && n >= 0 && n < count))
+  } catch {
+    // Storage may be blocked. The quiz can still use in-memory flags.
+  }
+  return new Set()
+}
+
+function saveFlags(key: string, flags: Set<number>) {
+  try {
+    if (flags.size) sessionStorage.setItem(key, JSON.stringify([...flags]))
+    else sessionStorage.removeItem(key)
+  } catch {
+    // Never block autosave or submission on local storage.
+  }
+}
+
 function secondsLeft(attempt: AttemptDetail): number | null {
   if (!attempt.deadline) return null
   return Math.max(
@@ -65,7 +86,9 @@ export function Quiz({
   const navigate = useNavigate()
   const questions = attempt.questions
   const [index, setIndex] = useState(0)
-  const [flagged, setFlagged] = useState<Set<number>>(new Set())
+  const flagKey = 'aspirant:flags:' + attempt.id
+  const [flagged, setFlagged] = useState(() => readFlags(flagKey, questions.length))
+  useEffect(() => saveFlags(flagKey, flagged), [flagKey, flagged])
   const [problem, setProblem] = useState<unknown>(null)
   const [submitError, setSubmitError] = useState<unknown>(null)
   const [dialog, setDialog] = useState<
@@ -228,6 +251,7 @@ export function Quiz({
       // Never submit over answers the server does not hold: the dialog lists them instead.
       if (saver.unresolved().length > 0) return
       await submitAttempt(attempt.id)
+      saveFlags(flagKey, new Set())
       await client.invalidateQueries({ queryKey: ['attempt', attempt.id] })
       onFinished()
     } catch (error) {

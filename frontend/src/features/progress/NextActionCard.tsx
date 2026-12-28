@@ -94,6 +94,7 @@ export function NextActionCard() {
   })
   return (
     <Card className="space-y-2" aria-labelledby="next-action-title">
+      <p className="eyebrow">All subjects · Full history</p>
       <h2 id="next-action-title">Your next step</h2>
       {query.isPending && (
         <div role="status">

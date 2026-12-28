@@ -9,12 +9,14 @@ export const MAX_DRAFT_WORDS = 600
 export interface GuidanceRequest {
   topic_id: string
   query: string
+  context_resource_id?: string
   mode: GuidanceMode
   draft_text?: string
 }
 
 /** Points into a published resource's body: body_markdown[start:end]. */
 export interface Citation {
+  field?: 'body' | 'file'
   resource_id: string
   title: string
   revision?: number

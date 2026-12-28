@@ -216,3 +216,32 @@ describe('AssistantPage', () => {
     )
   })
 })
+
+it('scopes the search to a reading only on explicit follow-up and clears it on subject change', async () => {
+  const answer = {
+    ...OK,
+    mode: 'EXPLAIN',
+    lead: 'An excerpt',
+    lead_citation: CITATION,
+    outline: null,
+  }
+  const mock = mockApi({ ...base, 'POST /assistant/guidance': () => json(answer) })
+  const user = userEvent.setup()
+  renderApp('/assistant')
+  await chooseTopic(user)
+  const question = screen.getByLabelText('Your question')
+  await user.type(question, 'What happened at Lahore?')
+  await user.click(screen.getByRole('button', { name: 'Ask' }))
+  await user.click(await screen.findByRole('button', { name: /Ask a follow-up/ }))
+  expect(question).toHaveFocus()
+  await user.type(question, 'Why was it significant?')
+  await user.click(screen.getByRole('button', { name: 'Ask' }))
+  await screen.findByText('Retrieved guidance')
+  const calls = mock.mock.calls.filter(([url]) => String(url).endsWith('/assistant/guidance'))
+  expect(JSON.parse(String(calls[1][1]!.body))).toMatchObject({
+    query: 'Why was it significant?',
+    context_resource_id: 'r1',
+  })
+  await user.selectOptions(screen.getByLabelText('Subject'), '')
+  expect(screen.queryByText('Clear context')).not.toBeInTheDocument()
+})

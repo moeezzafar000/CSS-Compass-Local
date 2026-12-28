@@ -110,6 +110,7 @@ describe('names instead of ids', () => {
     })
     const user = userEvent.setup()
     renderApp('/recommendations')
+    await user.click(await screen.findByRole('button', { name: 'Filters' }))
 
     await choose(user, 'Subject', SUBJECT_NAME)
     await waitFor(() =>

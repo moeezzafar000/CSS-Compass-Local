@@ -5,16 +5,16 @@ never writes answer text:
 
 1. Validate the topic (422) and count the call against 20 per student per hour (429).
 2. `retrieval.search` within the topic: at most five PUBLISHED resources whose best chunk
-   reaches the threshold; below it the answer is NO_CONTEXT (insufficient evidence), never a
+   qualifies by similarity or explicit source lookup. Otherwise return NO_CONTEXT, never a
    weak guess. Status and revision are re-read at search time, so withdrawn sources and stale
    chunks are never shown (FR-045, IT-07).
 3. By mode:
    - EXPLAIN (FR-042): the matching passages with their sources.
    - OUTLINE (FR-043): a reviewed template (`outline_templates`) plus, under its points
-     section, the sentences of each passage closest to the query (the best one, plus up to two
-     more that reach the threshold), copied exactly with their offsets.
+     section, distinct sentences ranked by meaning, question intent, section and proximity,
+     copied exactly with their offsets.
    - IMPROVE (FR-044): the template, the `writing_checks` layout rules that advise a change,
-     and a link for each retrieved point that no part of the draft closely matches. Every
+     and a short selection of source-linked prompts for possible omissions or conflicts. Every
      suggestion names its rule. The draft is read only: never stored, logged or edited.
 
 Without the encoder or spaCy the call fails with 503 MODEL_UNAVAILABLE; there is no fallback.
@@ -62,7 +62,7 @@ METHOD = (
     "Passages are matched to your question by sentence similarity (all-MiniLM-L6-v2) within "
     "the chosen topic, using published study material only. Nothing is generated: outline "
     "points are sentences copied from those passages, and suggestions come from named "
-    "layout rules. A suggestion is not a mark and does not check facts or reasoning."
+    "rules. A suggestion is not a mark or a comprehensive fact check."
 )
 
 
@@ -108,8 +108,16 @@ def guidance(request: GuidanceRequest, user_id: ObjectId) -> GuidanceResponse:
     _check_rate(user_id)
     try:
         encoder = get_encoder()
-        result = retrieval.search(request.query, topic_id=topic["_id"], encoder=encoder)
-        return _respond(request, topic, subject, result, encoder)
+        result = retrieval.search(
+            request.query, topic_id=topic["_id"], encoder=encoder,
+            context_resource_id=ObjectId(request.context_resource_id) if request.context_resource_id else None,
+        )
+        response = _respond(request, topic, subject, result, encoder)
+        if not result.hits and request.context_resource_id:
+            response.guidance = "This reading does not have enough matching evidence. Clear context to search the whole topic."
+        elif not result.hits and re.search(r"\b(it|this|that|they|these|he|she)\b", request.query, re.I):
+            response.guidance = "Name the event, person or idea in your question, or select a previous reading for context."
+        return response
     except ModelUnavailableError as exc:
         raise _model_unavailable() from exc
 
@@ -133,7 +141,7 @@ def _respond(
         draft = request.draft_text or ""
         suggestions = _layout_suggestions(draft, subject_code, request.query)
         missing = _missing_points(draft, points, encoder)
-        suggestions = missing[:2] + suggestions[:max(1, 3 - len(missing[:2]))]
+        suggestions = missing[:1] + suggestions[:2] if suggestions else missing[:2]
         # Link only to live, topic-scoped text that actually contains the supporting fact.
         from app.services.claim_checks import ADVICE, lahore_checks, supported_checks
         for hit in hits:
@@ -143,7 +151,7 @@ def _respond(
                 flags.extend(lahore_checks(draft))
             if flags:
                 suggestions.insert(0, Suggestion(rule_id="review:event", title="Check this claim",
-                    message=ADVICE[flags[0]], resource=_citation(hit, hit.start, hit.end)))
+                    message=ADVICE[flags[0]] + " Revise the sentence and explain the correction in your own words.", resource=_citation(hit, hit.start, hit.end)))
                 break
         suggestions = suggestions[:3]
     ok = result.status is retrieval.RetrievalStatus.OK
@@ -207,6 +215,10 @@ def _encode(encoder: SentenceEncoder, texts: list[str]) -> np.ndarray:
     return encoder.encode([" ".join(t.split()) for t in texts])
 
 
+def _in_intro(excerpt: str, offset: int) -> bool:
+    return not re.search(r"^##+\s", excerpt[:offset], re.M)
+
+
 def _key_points(
     query: str, hits: list[retrieval.Hit], encoder: SentenceEncoder, *, ranked: bool = False
 ) -> list[OutlinePoint]:
@@ -226,6 +238,8 @@ def _key_points(
     # Sentence similarity alone misses pronouns in answers such as "It asked ...".
     # Use the passage score and nearest section heading for context, within eligible hits.
     words = set(retrieval.title_key(query).split())
+    references = retrieval.numbered_references(query)
+    focus = retrieval.focus_terms(query)
     wants_proposal = bool(words & {"demand", "demands", "demanded", "seek", "sought",
                                   "arrangement", "propose", "proposal", "requested", "ask"})
     wants_effect = bool(words & {"why", "matter", "significance", "impact", "important", "effects"})
@@ -239,6 +253,24 @@ def _key_points(
         headings = re.findall(r"^#+\s+(.+)$", hit.excerpt[:start], re.M)
         heading = headings[-1].casefold() if headings else ""
         weight = float(scores[i]) + 0.4 * hit.score + 0.05 * len(terms & tokens)
+        if references:
+            weight += 0.9 * len(references & retrieval.numbered_references(text))
+            if re.match(r"^(Article|Clause|Rule|Section) \d+ ", text):
+                weight += 0.25
+        # Opening paragraphs usually define the concept. Worked examples,
+        # exercises and later caveats need stronger evidence to displace them.
+        intro = not heading or retrieval.title_key(heading) == retrieval.title_key(hit.title)
+        if intro and hit.start == 0 and not (wants_date or wants_proposal or "who" in words):
+            weight += 0.19
+            if "how" in words and focus <= retrieval.focus_terms(hit.title):
+                weight += 0.45 if start < len(hit.title) + 10 else 0.22
+        if not (wants_date or wants_proposal or "who" in words):
+            weight += 0.09 * len(focus & retrieval.focus_terms(text))
+        if "happens" in words or "affect" in words:
+            if tokens & {"if", "when", "increases", "decreases", "requires", "changes"}:
+                weight += 0.28
+        if text.startswith(("Its ", "Their ", "These ")) and not (terms & tokens):
+            weight -= 0.20
         if wants_date or "who" in words:
             if tokens & terms & {"moved", "adopted", "passed", "founded", "established", "signed"}:
                 weight += 0.38
@@ -263,6 +295,10 @@ def _key_points(
                 weight += 0.25
         if "who" in words and re.search(r"\b[A-Z][a-z]+ [A-Z][a-z]+", text):
             weight += 0.12
+        if wants_date and not re.search(r"\b[12]\d{3}\b", text):
+            weight -= 0.4
+        if "worked example" in heading and not (words & {"example", "calculate", "illustrate"}):
+            weight -= 0.12
         if "practice" in heading or "try it" in heading:
             weight -= 0.35
         return weight
@@ -274,6 +310,7 @@ def _key_points(
     order = sorted(range(len(candidates)), key=weights.__getitem__, reverse=True)
     # Retain distinct supporting points from the same section for an outline.
     lead = candidates[order[0]]
+    lead_tokens = set(retrieval.title_key(lead[3]).split())
     for i in order:
         n, start, _, text = candidates[i]
         tokens = set(retrieval.title_key(text).split())
@@ -283,14 +320,28 @@ def _key_points(
             continue
         adjacent = (n == lead[0] and 0 <= start - lead[2] < 5
                     and text.startswith(("It also ", "This ", "They also ", "As a result", "Therefore")))
+        if picks and references:
+            if not ((retrieval.numbered_references(text) & references) - retrieval.numbered_references(lead[3])):
+                continue
+        same_intro = (n == lead[0] and 0 <= start - lead[2] < 5
+                      and _in_intro(hits[n].excerpt, start))
+        if same_intro and (lead_tokens & {"objectives", "goals", "steps", "types", "reasons"}
+                           or ("how" in words and focus <= retrieval.focus_terms(hits[n].title))):
+            adjacent = True
+        if picks and wants_effect and n != lead[0] and not (tokens & {"because", "led", "therefore", "result"}):
+            continue
+        if picks and wants_date and not (tokens & terms) and not adjacent:
+            continue
+        if picks and n != lead[0] and not references and weights[i] < weights[picks[0]] - 0.30:
+            continue
         if (wants_proposal and picks and not adjacent and n != lead[0]
                 and not (tokens & (terms - {"demand", "arrangement", "seek"}))):
             continue
         if wants_proposal and picks and "asked" in tokens and "asked" in seen[0] and len(tokens) < 12:
             continue
-        if picks and not adjacent and scores[i] < POINT_FOUND_AT and weights[i] < 0.85:
+        if picks and not adjacent and not references and scores[i] < POINT_FOUND_AT and weights[i] < 0.85:
             continue
-        if picks and not adjacent and weights[i] < weights[picks[0]] - 0.64:
+        if picks and not adjacent and not references and weights[i] < weights[picks[0]] - 0.64:
             continue
         seen.append(tokens)
         if adjacent:
@@ -302,7 +353,7 @@ def _key_points(
             break
 
     points = []
-    for i in picks if ranked else sorted(picks):
+    for i in picks if ranked and not references else sorted(picks):
         n, start, end, text = candidates[i]
         hit = hits[n]
         citation = _citation(hit, hit.start + start, hit.start + end)

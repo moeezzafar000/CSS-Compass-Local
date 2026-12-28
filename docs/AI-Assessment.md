@@ -1,4 +1,4 @@
-# CSS Compass AI assessment
+# The Aspirant assessment
 
 ## What to show in a viva
 

@@ -5,7 +5,9 @@ const ProgressPage = lazy(() =>
 import { Navigate, Route, Routes } from 'react-router'
 
 import { adminRoutes } from '@/features/admin/adminRoutes'
-import { AssistantPage } from '@/features/assistant/AssistantPage'
+const AssistantPage = lazy(() =>
+  import('@/features/assistant/AssistantPage').then((m) => ({ default: m.AssistantPage })),
+)
 import { accountRoutes } from '@/features/auth/accountRoutes'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { RegisterPage } from '@/features/auth/RegisterPage'
@@ -181,7 +183,9 @@ export function AppRoutes() {
         path="/assistant"
         element={
           <RequireStudent>
-            <AssistantPage />
+            <Suspense fallback={<p role="status">Loading assistant.</p>}>
+              <AssistantPage />
+            </Suspense>
           </RequireStudent>
         }
       />

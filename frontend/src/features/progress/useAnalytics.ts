@@ -22,9 +22,10 @@ export function useDebounced<T>(value: T, delay = FILTER_DELAY_MS): T {
   return settled
 }
 
-export function useMyAnalytics(filters: MyFilters) {
+export function useMyAnalytics(filters: MyFilters, enabled = true) {
   const settled = useDebounced(filters)
   return useQuery({
+    enabled: enabled && !(settled.from && settled.to && settled.from > settled.to),
     queryKey: ['me', 'analytics', settled],
     queryFn: ({ signal }) => getMyAnalytics(settled, signal),
   })

@@ -52,5 +52,5 @@ export function AttemptPage() {
 
   if (data.status !== 'IN_PROGRESS' || finished)
     return <AttemptOutcome attemptId={attemptId} title={title} paper={data.paper} />
-  return <Quiz attempt={data} title={title} onFinished={() => setFinished(true)} />
+  return <Quiz key={data.id} attempt={data} title={title} onFinished={() => setFinished(true)} />
 }

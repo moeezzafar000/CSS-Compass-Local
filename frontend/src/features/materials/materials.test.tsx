@@ -34,7 +34,7 @@ const SUBJECTS: Subject[] = [
 ]
 const SOURCE = {
   id: 's1',
-  publisher: 'CSS Compass AI team',
+  publisher: 'The Aspirant team',
   title: 'Team notes',
   url: null,
   access_date: '2026-12-06T00:00:00Z',
@@ -348,7 +348,7 @@ describe('MaterialPage', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Constitution notes' }),
     ).toBeVisible()
-    expect(screen.getByText(/Source: CSS Compass AI team, Team notes/)).toBeInTheDocument()
+    expect(screen.getByText(/Source: The Aspirant team, Team notes/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Drafting' })).toHaveAttribute('href', '#drafting')
     expect(screen.getByText(/not cleared for download/)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Download PDF' })).not.toBeInTheDocument()

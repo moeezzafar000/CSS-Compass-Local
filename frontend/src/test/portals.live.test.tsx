@@ -5,12 +5,14 @@ import { it, expect, vi } from 'vitest'
 import { setCsrfToken } from '@/api/client'
 import { renderApp } from './renderApp'
 
-const origin = 'http://127.0.0.1:5189'
+const origin =
+  import.meta.env.VITE_ASPIRANT_ISOLATED === '1' ? 'http://127.0.0.1:5196' : 'http://127.0.0.1:5189'
 const student = [
   '/',
   '/study',
   '/study/search',
   '/study/past-papers',
+  '/study/syllabus',
   '/study/books',
   '/study/bookmarks',
   '/current-affairs',
@@ -44,7 +46,12 @@ const nativeFetch = globalThis.fetch
 it.skipIf(import.meta.env.MODE !== 'pilot-live')(
   'opens the student and admin routes via the pilot proxy',
   async () => {
-    const accounts = readFileSync('../backend/storage/pilot-accounts.txt', 'utf8')
+    const accounts = readFileSync(
+      import.meta.env.VITE_ASPIRANT_ISOLATED === '1'
+        ? '../runtime/qa/storage/pilot-accounts.txt'
+        : '../backend/storage/pilot-accounts.txt',
+      'utf8',
+    )
       .trim()
       .split(/\r?\n/)
     const errors: string[] = []

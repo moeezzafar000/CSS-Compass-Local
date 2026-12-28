@@ -5,10 +5,13 @@ import { Alert } from '@/components/ui/Alert'
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 
-function SourceLink({ citation }: { citation: Citation }) {
+function SourceLink({ citation, quote }: { citation: Citation; quote?: string }) {
+  if (citation.field === 'file')
+    return <p className="text-sm text-muted">PDF source · {citation.title}</p>
   return (
     <Link
       to={`/study/materials/${citation.resource_id}`}
+      state={quote ? { citedText: quote } : undefined}
       className="text-[13px] font-medium text-action underline underline-offset-2"
     >
       Source: {citation.title}
@@ -22,7 +25,14 @@ function withoutMarkdownMarks(excerpt: string): string {
 }
 
 /** One API-25 answer. Labelled "Retrieved guidance" because nothing is generated (FR-042). */
-export function GuidanceResult({ guidance }: { guidance: Guidance }) {
+export function GuidanceResult({
+  guidance,
+  followUp,
+}: {
+  guidance: Guidance
+  followUp?: (source: Citation) => void
+}) {
+  const source = guidance.lead_citation ?? guidance.citations[0]
   const noContext = guidance.status === 'NO_CONTEXT'
   return (
     <section aria-label="Guidance" className="space-y-6">
@@ -56,15 +66,24 @@ export function GuidanceResult({ guidance }: { guidance: Guidance }) {
           <blockquote className="font-serif text-xl">
             {withoutMarkdownMarks(guidance.lead)}
           </blockquote>
-          <SourceLink citation={guidance.lead_citation} />
+          <SourceLink citation={guidance.lead_citation} quote={guidance.lead} />
           {guidance.support?.map((point) => (
             <div key={point.text} className="mt-4 space-y-2 border-t border-line pt-4">
               <p className="eyebrow">Supporting evidence</p>
               <blockquote>{withoutMarkdownMarks(point.text)}</blockquote>
-              <SourceLink citation={point.citation} />
+              <SourceLink citation={point.citation} quote={point.text} />
             </div>
           ))}
         </section>
+      )}
+      {source && followUp && guidance.mode === 'EXPLAIN' && (
+        <button
+          type="button"
+          className="rounded-lg border border-action px-4 py-3 text-left font-medium text-action hover:bg-sage"
+          onClick={() => followUp(source)}
+        >
+          Ask a follow-up about {source.title}
+        </button>
       )}
       {guidance.suggestions.length > 0 && (
         <div className="space-y-3">
@@ -102,7 +121,7 @@ export function GuidanceResult({ guidance }: { guidance: Guidance }) {
                     {section.points.map((point, index) => (
                       <li key={`${point.citation.resource_id}-${index}`}>
                         <p className="text-[15px] text-ink">“{point.text}”</p>
-                        <SourceLink citation={point.citation} />
+                        <SourceLink citation={point.citation} quote={point.text} />
                       </li>
                     ))}
                   </ul>
@@ -123,7 +142,7 @@ export function GuidanceResult({ guidance }: { guidance: Guidance }) {
               <blockquote className="whitespace-pre-line">
                 {withoutMarkdownMarks(p.excerpt)}
               </blockquote>
-              <SourceLink citation={p} />
+              <SourceLink citation={p} quote={p.excerpt} />
             </div>
           ))}
         </details>

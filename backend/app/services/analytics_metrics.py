@@ -11,6 +11,7 @@ from datetime import UTC, date, datetime, time, timedelta, timezone
 
 from app.schemas.recommendations import MethodGroup
 from app.services.evidence import METHOD_GROUPS
+from app.services.writing_rules import SEMANTIC_TYPES
 
 # Asia/Karachi has had no daylight saving since 2009, so a fixed offset is exact for every
 # attempt this app can hold, and Windows needs no extra time zone database.
@@ -52,6 +53,10 @@ class ResultRow:
     @property
     def scored(self) -> bool:
         """Has a numeric mark or practice estimate. A semantic index is never one."""
+        # Legacy records can carry a semantic field on a reviewer-only essay.
+        # The type must actually support practice estimates in the assessment rules.
+        if self.family in (SEMANTIC, PROMPT) and self.question_type not in SEMANTIC_TYPES:
+            return False
         return (
             self.family in (OBJECTIVE, REVIEWER, SEMANTIC, PROMPT)
             and self.mark is not None

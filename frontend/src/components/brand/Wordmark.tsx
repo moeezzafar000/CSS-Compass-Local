@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-/** "CSS Compass AI", the Cambridge Botanical wordmark (set in Libre Caslon Display, spaced caps). */
+/** "The Aspirant", the Cambridge Botanical wordmark (set in Libre Caslon Display, spaced caps). */
 export function Wordmark({ to = '/', subtitle }: { to?: string; subtitle?: string }) {
   return (
     <Link to={to} className="brand inline-flex items-center gap-2 leading-tight">
@@ -11,7 +11,7 @@ export function Wordmark({ to = '/', subtitle }: { to?: string; subtitle?: strin
       </svg>
       <span>
         <b className="block font-serif text-[18px] font-medium">
-          CSS Compass <em className="text-brass-text">AI</em>
+          The <em className="text-brass-text">Aspirant</em>
         </b>
         {subtitle && <span className="block text-[13px] text-muted">{subtitle}</span>}
       </span>

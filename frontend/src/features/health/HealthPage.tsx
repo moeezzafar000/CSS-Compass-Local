@@ -21,7 +21,7 @@ export function HealthPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
       <section className="w-full max-w-md rounded-lg border border-line bg-surface p-8">
-        <h1>CSS Compass AI</h1>
+        <h1>The Aspirant</h1>
         <p className="mt-1 text-sm text-muted">Development skeleton</p>
         <div className="mt-6 flex items-center gap-3" role="status">
           <span

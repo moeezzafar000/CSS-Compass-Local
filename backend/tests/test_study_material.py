@@ -23,7 +23,7 @@ def make_source(db, basis: str | None = "Team-written, free to share") -> None:
         {"_id": SOURCE},
         {
             "_id": SOURCE,
-            "publisher": "CSS Compass AI team",
+            "publisher": "The Aspirant team",
             "title": "Team notes",
             "url": None,
             "access_date": NOW,
@@ -101,7 +101,7 @@ def test_search_returns_only_published_with_source_and_no_secrets(client, signed
     body = client.get(f"{API}/materials").json()
     assert body["total"] == 1 and body["page"] == 1 and body["page_size"] == 20
     card = body["items"][0]
-    assert card["source"]["publisher"] == "CSS Compass AI team"
+    assert card["source"]["publisher"] == "The Aspirant team"
     assert card["source"]["source_kind"] == "TEAM_AUTHORED"
     assert card["has_file"] is True and card["bookmarked"] is False
     assert "file_key" not in card and "body_markdown" not in card

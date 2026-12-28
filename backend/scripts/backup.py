@@ -295,7 +295,7 @@ def _list() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Back up and restore CSS Compass AI data.")
+    parser = argparse.ArgumentParser(description="Back up and restore The Aspirant data.")
     commands = parser.add_subparsers(dest="command", required=True)
     create = commands.add_parser("create", help="back up now, then rotate old backups")
     create.add_argument("--no-rotate", action="store_true", help="do not remove old backups")

@@ -4,23 +4,32 @@ from pymongo import MongoClient, errors
 base = Path(__file__).resolve().parent.parent / 'runtime'
 root = base.parent
 back = root/'backend'
-store = back/'storage'
+isolated = '--isolated' in sys.argv
+runtime = base
+base = runtime/'qa' if isolated else runtime
+store = base/'storage' if isolated else back/'storage'
 stop = base/'stop.request'
-url = 'http://127.0.0.1:5189'
-uri = 'mongodb://127.0.0.1:27129/css_compass_fyp_local'
+web_port, api_port, db_port = (5196, 8036, 27196) if isolated else (5189, 8029, 27129)
+url = f'http://127.0.0.1:{web_port}'
+api = f'http://127.0.0.1:{api_port}'
+database = 'compass_test' if isolated else 'css_compass_fyp_local'
+uri = f'mongodb://127.0.0.1:{db_port}/{database}'
 env = dict(os.environ, COMPASS_REHEARSAL='1', MONGODB_URI=uri, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
     SEMANTIC_MODEL_ENABLED='true', OMP_NUM_THREADS='2', NEWS_FEED_URL=os.environ.get('NEWS_FEED_URL', ''), PYTHONUTF8='1',
-    PYTHONDONTWRITEBYTECODE='', COMPASS_PRELOAD='1', COMPASS_API='http://127.0.0.1:8029',
-    PYTHONPATH=str(back/'.venv/Lib/site-packages'), COMPASS_LOCAL_PAPERS=os.getenv('COMPASS_LOCAL_PAPERS', str(store/'papers' if (store/'papers').is_dir() else Path('D:/FYP/Data'))),
-    ALLOWED_ORIGINS=url+',http://127.0.0.1:8029', FILE_STORAGE_DIR=str(store/'files'),
+    PYTHONDONTWRITEBYTECODE='', COMPASS_PRELOAD='1', COMPASS_API=api, ASPIRANT_ISOLATED='1' if isolated else '0',
+    PYTHONPATH=str(Path(sys.executable).parents[1]/'Lib/site-packages' if isolated else back/'.venv/Lib/site-packages'), COMPASS_LOCAL_PAPERS=os.getenv('COMPASS_LOCAL_PAPERS', str(store/'papers' if (store/'papers').is_dir() else Path('D:/FYP/Data'))),
+    ALLOWED_ORIGINS=url+','+api, FILE_STORAGE_DIR=str(store/'files'),
     DELETION_LEDGER_COPY=str(store/'deletion-ledger.jsonl'))
 py = [sys._base_executable, '-u', '-m']
-node = str(base/'node.exe') if (base/'node.exe').is_file() else 'node'
+node = str(runtime/'node.exe') if (runtime/'node.exe').is_file() else 'node'
 children=[]
 quiet = '--quiet' in sys.argv
 def open_app():
     print('Ready. Open '+url+'/login')
-    print('Use Logins.cmd for the two passwords. Keep this window open. Use Stop-Compass.cmd to finish.')
+    if isolated:
+        print('Isolated preview. Logins are in runtime/qa/storage/pilot-accounts.txt. Use Stop-Preview.cmd to finish.')
+    else:
+        print('Use Logins.cmd for the two passwords. Keep this window open. Use Stop-Compass.cmd to finish.')
     if not quiet: webbrowser.open(url+'/login')
 def ready():
     try:
@@ -36,7 +45,7 @@ def start():
     syllabus = Path.home()/'Downloads'/'1767002683737_Syllabus-for-CE-2016-and-onwards.pdf'
     if syllabus.is_file():
         env.setdefault('COMPASS_SYLLABUS', str(syllabus))
-    if not (base/'mongod.exe').is_file():raise SystemExit('MongoDB is missing. Put mongod.exe in runtime and restart.')
+    if not (runtime/'mongod.exe').is_file():raise SystemExit('MongoDB is missing. Put mongod.exe in runtime and restart.')
     if not (root/'frontend/node_modules/vite/bin/vite.js').is_file():raise SystemExit('Run npm ci in frontend first.')
     if ready() and (base/'active').is_file() and (base/'active').read_text().strip().isdigit():
         with MongoClient(uri,serverSelectionTimeoutMS=4000) as existing:
@@ -45,7 +54,7 @@ def start():
                 raise SystemExit('Another installation owns the local ports. No processes changed.')
         open_app()
         return
-    for port in (27129,8029,5189):
+    for port in (db_port,api_port,web_port):
         try:
             with socket.socket() as test: test.bind(('127.0.0.1',port))
         except OSError:
@@ -53,15 +62,15 @@ def start():
     stop.unlink(missing_ok=True)
     (store/'files').mkdir(parents=True, exist_ok=True)
     (base/'db').mkdir(parents=True, exist_ok=True)
-    print('Starting CSS Compass. The first launch may take a few minutes.')
-    mongo=spawn([str(base/'mongod.exe'),'--bind_ip','127.0.0.1','--port','27129','--dbpath',str(base/'db'),'--logpath',str(base/'mongo.log'),'--logappend','--wiredTigerCacheSizeGB','0.25'],base,'startup.log')
+    print('Starting The Aspirant. The first launch may take a few minutes.')
+    mongo=spawn([str(runtime/'mongod.exe'),'--bind_ip','127.0.0.1','--port',str(db_port),'--dbpath',str(base/'db'),'--logpath',str(base/'mongo.log'),'--logappend','--wiredTigerCacheSizeGB','0.25'],base,'startup.log')
     # A first connection during mongod startup can hang on Windows. Wait for the
     # local listener before constructing the client. The PID check below is still required.
     for _ in range(100):
         if mongo.poll() is not None:
             raise SystemExit("MongoDB stopped during startup. See runtime/mongo.log.")
         try:
-            with socket.create_connection(("127.0.0.1", 27129), timeout=0.5):
+            with socket.create_connection(("127.0.0.1", db_port), timeout=0.5):
                 break
         except OSError:
             time.sleep(0.25)
@@ -79,9 +88,9 @@ def start():
         subprocess.run(py+['scripts.catalogue'],cwd=back,env=env,check=True)
         c.get_default_database().worker_state.delete_one({'_id':'worker'})
         print('Starting the API, the feedback worker and the web app...')
-        children.append(spawn(py+['uvicorn','app.main:app','--host','127.0.0.1','--port','8029'],back,'api.log'))
+        children.append(spawn(py+['uvicorn','app.main:app','--host','127.0.0.1','--port',str(api_port)],back,'api.log'))
         children.append(spawn(py+['app.worker'],back,'worker.log'))
-        children.append(spawn([node,'node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5189','--strictPort'],root/'frontend','web.log'))
+        children.append(spawn([node,'node_modules/vite/bin/vite.js','--host','127.0.0.1','--port',str(web_port),'--strictPort'],root/'frontend','web.log'))
         for _ in range(180):
             if stop.exists():return
             if any(p.poll() is not None for p in children):raise SystemExit('A service stopped. Check runtime logs.')
@@ -98,7 +107,7 @@ def start():
                     status = c.get_default_database().worker_state.find_one({'_id':'worker'}) or {}
                     state = (status.get('model'), status.get('search'))
                     if state == ('Ready', 'Ready') and status.get('heartbeat_at'):
-                        print('CSS Compass is ready. AI assessment and search are online.')
+                        print('The Aspirant is ready. AI assessment and search are online.')
                         announced = 'Ready'
                     elif state != announced:
                         print('Feedback:', state[0] or 'Starting', '| Search:', state[1] or 'Starting')

@@ -6,6 +6,7 @@ import {
   askForGuidance,
   MAX_DRAFT_WORDS,
   MAX_QUERY_CHARS,
+  type Citation,
   type GuidanceMode,
 } from '@/api/assistant'
 import { getSubjects, getTopics } from '@/api/materials'
@@ -45,9 +46,14 @@ export function AssistantPage() {
   const [subjectId, setSubjectId] = useState(params.get('subject') ?? '')
   const [topicId, setTopicId] = useState(params.get('topic') ?? '')
   const [mode, setMode] = useState<GuidanceMode>(
-    params.get('mode') === 'IMPROVE' ? 'IMPROVE' : 'EXPLAIN',
+    params.get('mode') === 'IMPROVE'
+      ? 'IMPROVE'
+      : params.get('mode') === 'OUTLINE'
+        ? 'OUTLINE'
+        : 'EXPLAIN',
   )
   const [query, setQuery] = useState('')
+  const [context, setContext] = useState<Citation | null>(null)
   const [draft, setDraft] = useState('')
 
   const subjects = useQuery({
@@ -62,8 +68,9 @@ export function AssistantPage() {
   const ask = useMutation({ mutationFn: askForGuidance, gcTime: 0 })
 
   const words = wordCount(draft)
-  const queryTooLong = query.length > MAX_QUERY_CHARS
-  const draftTooLong = words > MAX_DRAFT_WORDS
+  const question = query.trim()
+  const queryTooLong = question.length > MAX_QUERY_CHARS
+  const draftTooLong = words > MAX_DRAFT_WORDS || draft.length > 8000
   const needsDraft = mode === 'IMPROVE'
   const canAsk =
     Boolean(topics.data?.some((t) => t.id === topicId)) &&
@@ -77,7 +84,8 @@ export function AssistantPage() {
     if (!canAsk) return
     ask.mutate({
       topic_id: topicId,
-      query: query.trim(),
+      query: question,
+      ...(context ? { context_resource_id: context.resource_id } : {}),
       mode,
       ...(needsDraft ? { draft_text: draft } : {}),
     })
@@ -109,6 +117,7 @@ export function AssistantPage() {
               options={subjectOptions}
               onChange={(e) => {
                 ask.reset()
+                setContext(null)
                 setSubjectId(e.target.value)
                 setTopicId('')
               }}
@@ -120,6 +129,7 @@ export function AssistantPage() {
               disabled={!subjectId || topics.isPending}
               onChange={(e) => {
                 ask.reset()
+                setContext(null)
                 setTopicId(e.target.value)
               }}
             />
@@ -157,7 +167,25 @@ export function AssistantPage() {
               ))}
             </div>
           </fieldset>
+          {context && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sage p-3 text-sm">
+              <span>
+                Searching only <strong>{context.title}</strong>
+              </span>
+              <Button
+                variant="ghost"
+                type="button"
+                onClick={() => {
+                  setContext(null)
+                  ask.reset()
+                }}
+              >
+                Clear context
+              </Button>
+            </div>
+          )}
           <TextAreaField
+            id="assistant-question"
             label="Your question"
             rows={3}
             value={query}
@@ -175,7 +203,7 @@ export function AssistantPage() {
                   : 'Select a subject and topic, then ask a specific question.'
             }
             error={queryTooLong ? `Keep it to ${MAX_QUERY_CHARS} characters.` : undefined}
-            hint={`${query.length} of ${MAX_QUERY_CHARS} characters`}
+            hint={`${question.length} of ${MAX_QUERY_CHARS} characters`}
           />
           {needsDraft && (
             <TextAreaField
@@ -186,7 +214,13 @@ export function AssistantPage() {
                 ask.reset()
                 setDraft(e.target.value)
               }}
-              error={draftTooLong ? `Keep it to ${MAX_DRAFT_WORDS} words.` : undefined}
+              error={
+                draft.length > 8000
+                  ? 'Keep it to 8000 characters.'
+                  : draftTooLong
+                    ? `Keep it to ${MAX_DRAFT_WORDS} words.`
+                    : undefined
+              }
               hint={`${words} of ${MAX_DRAFT_WORDS} words. It is checked, never saved or changed.`}
             />
           )}
@@ -207,7 +241,18 @@ export function AssistantPage() {
           </Button>
         </Alert>
       )}
-      {ask.data && !ask.isPending && <GuidanceResult guidance={ask.data} />}
+      {ask.data && !ask.isPending && (
+        <GuidanceResult
+          guidance={ask.data}
+          followUp={(source) => {
+            setContext(source)
+            setQuery('')
+            setMode('EXPLAIN')
+            ask.reset()
+            document.getElementById('assistant-question')?.focus()
+          }}
+        />
+      )}
     </AppShell>
   )
 }

@@ -27,8 +27,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <footer className="bg-[#183d32] px-6 py-8 text-[13px] text-[#f4f1e8] md:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="font-display text-base tracking-[0.12em] uppercase">CSS Compass AI</span>
-          <span>CSS Compass AI. Academic project, not affiliated with or endorsed by FPSC.</span>
+          <span className="font-display text-base tracking-[0.12em] uppercase">The Aspirant</span>
+          <span>The Aspirant. Academic project, not affiliated with or endorsed by FPSC.</span>
         </div>
       </footer>
     </div>

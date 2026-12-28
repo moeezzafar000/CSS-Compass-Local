@@ -1,4 +1,7 @@
-# CSS Compass AI · continuation and verification
+# The Aspirant · continuation and verification
+
+> Historical handover from 28 December. For the current code, ports, marking policy and test status see [the latest handover](docs/NEXT-ACCOUNT.md) and [work report](docs/WORK-SINCE-ASTRA.md). Paths and earlier test results below describe that checkpoint only.
+
 
 **28 December 2026 · Air University Islamabad · BS AI**  
 **Current project** — `C:\Users\Zafar Iqbal ASJ\Documents\Codex\2026-12-28\new-chat-8\CSS-Compass-Local`  
@@ -12,7 +15,7 @@ Check whether http://127.0.0.1:5189/login is running. The launcher was restarted
 
 Continue in **new-chat-8**. Do not start over, modify new-chat-6, access D drive, change the team's repository or connect a remote. Do not copy or replace a learner database. The original new-chat-6 folder was read-only for this session. The handoff allowed one local copy, so implementation and testing used the independent working tree above. It is a source copy without the team's Git history. The pre-change archive is `..\work\source-before.zip` with 939 source files. Read PILOT.md, this file, the original CSS_Compass_Implementation_Handoff.md and CSS_Compass_Test_Report.html. The original handoff and the original 275-entry report are baseline evidence. The refreshed results below supersede them only where rerun.
 
-First preserve the current source again if making further changes. Use the current files as the baseline. Keep secrets, runtime, .venv, node_modules and storage out of any source checkpoint. Start the included installation with `.\Start-Pilot.cmd`, get the locally generated passwords with `.\Logins.cmd`, open [CSS Compass](http://127.0.0.1:5189/login), and stop with `.\Stop-Pilot.cmd`. See PILOT.md for ports, prerequisites, model pin, diagnostic logs and a five-minute walkthrough. The startup commands are unchanged. Keep exam data, test storage and model caches on this computer.
+First preserve the current source again if making further changes. Use the current files as the baseline. Keep secrets, runtime, .venv, node_modules and storage out of any source checkpoint. Start the included installation with `.\Start-Pilot.cmd`, get the locally generated passwords with `.\Logins.cmd`, open [The Aspirant](http://127.0.0.1:5189/login), and stop with `.\Stop-Pilot.cmd`. See PILOT.md for ports, prerequisites, model pin, diagnostic logs and a five-minute walkthrough. The startup commands are unchanged. Keep exam data, test storage and model caches on this computer.
 
 ## What changed
 

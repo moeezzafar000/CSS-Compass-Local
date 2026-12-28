@@ -1,4 +1,4 @@
-# Demo script: CSS Compass AI (about 8 minutes)
+# Demo script: The Aspirant (about 8 minutes)
 
 First rehearsed twice on 27 Dec 2026 with sample content (`docs/evidence/A3/`), then with the loaded content
 (`docs/evidence/A3-content/`). On 28 Dec 2026 **all of steps 1 to 16, including 11 to 14**, were run again in real
@@ -32,7 +32,7 @@ Close other heavy programs. Use a window at least 1366 px wide.
 
 ## Say this first (30 seconds)
 
-> "This is CSS Compass AI, a study app for the CSS exam. The notes and multiple-choice questions were **drafted with AI
+> "This is The Aspirant, a study app for the CSS exam. The notes and multiple-choice questions were **drafted with AI
 > from the sources they link to**, and approved as a batch for this demo. No subject expert has checked them item by
 > item. The written-answer feedback is **not validated yet**:
 > we have **no accuracy results**, because real student answers and human marks have not been collected. So the app

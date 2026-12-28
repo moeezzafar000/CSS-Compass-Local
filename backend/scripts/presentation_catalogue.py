@@ -23,9 +23,14 @@ def normalize(db):
                                  {"$set": {field: replacement + value[len(prefix):]}})
     db.sources.update_many(
         {"publisher": "CSS Compass local rehearsal", "title": "Pilot exercises • AI drafts awaiting subject review"},
-        {"$set": {"publisher": "CSS Compass",
+        {"$set": {"publisher": "The Aspirant",
                   "title": "Guided exercises • AI-assisted material awaiting subject review",
                   "permission_basis": "Educational practice only"}})
+    # Only this installation's team labels. Preserve external publishers and source IDs.
+    for old, new in (("CSS Compass", "The Aspirant"), ("CSS Compass AI", "The Aspirant"),
+                     ("CSS Compass AI team", "The Aspirant team")):
+        db.sources.update_many({"source_kind": "TEAM_AUTHORED", "publisher": old},
+                               {"$set": {"publisher": new}})
     for role in ("reviewer", "student"):
         db.users.update_one({"email_normalized": role + "@example.test", "name": "Demo " + role},
                             {"$set": {"name": role.title()}})

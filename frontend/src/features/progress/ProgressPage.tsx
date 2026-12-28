@@ -35,13 +35,40 @@ function Results({ data }: { data: MyAnalytics }) {
         No completed practice matches these filters. Widen the dates or reset the filters.
       </p>
     )
+  const focus = data.by_topic
+    .filter(
+      (row) => row.label === 'NEEDS_PRACTICE' && row.distinct_questions >= 3 && row.pct !== null,
+    )
+    .sort((a, b) => Number(a.pct) - Number(b.pct))[0]
   return (
     <>
       <MethodCards data={data.by_method} answers={data.answers} attempts={data.attempts} />
-      <TrendLine points={data.over_time} />
+      {focus && (
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-sage p-5">
+          <div>
+            <p className="eyebrow">Revisit first</p>
+            <h2 className="mt-1 text-xl">{focus.name}</h2>
+            <p className="text-sm">
+              {focus.pct}% across {focus.distinct_questions} distinct questions ·{' '}
+              {focus.method === 'OBJECTIVE' ? 'Objective' : 'Reviewer'} marks
+            </p>
+          </div>
+          <ButtonLink to={'/study/search?topic=' + focus.topic_id}>Review topic</ButtonLink>
+        </section>
+      )}
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <TrendLine points={data.over_time} />
+        <NextActionCard />
+      </div>
       <div className="grid gap-4 xl:grid-cols-2">
-        <Comparisons data={data} />
-        <TopicBars rows={data.by_topic} />
+        {data.by_topic.length > 0 && <TopicBars rows={data.by_topic} />}
+        {(data.by_subject?.length ?? 0) > 1 && <Comparisons data={data} />}
+        {data.by_topic.length === 0 && (
+          <p className="panel text-sm text-muted">
+            Topic strengths use objective and reviewer marks. Writing estimates stay separate.
+            Answer three different questions in a topic to build evidence.
+          </p>
+        )}
       </div>
       <details className="panel">
         <summary className="cursor-pointer font-semibold">
@@ -58,11 +85,18 @@ export function ProgressPage() {
   const [filters, setFilters] = useState<MyFilters>({})
   const [subject, setSubject] = useState('')
   const subjects = useSubjects()
-  const query = useMyAnalytics({ ...filters, subject_id: subject || undefined })
+  const invalid = Boolean(filters.from && filters.to && filters.from > filters.to)
+  const query = useMyAnalytics({ ...filters, subject_id: subject || undefined }, !invalid)
+  const [period, setPeriod] = useState(0)
 
   return (
     <AppShell>
-      <PageHeader overline="Practice analytics" title="My progress" />
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+        <PageHeader overline="Practice" title="My progress" />
+        <ButtonLink variant="secondary" to="/practice/history">
+          View attempts
+        </ButtonLink>
+      </div>
       <div className="space-y-4">
         <section className="rounded-xl border border-line bg-surface p-4">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -71,8 +105,10 @@ export function ProgressPage() {
               {[7, 30, 90].map((days) => (
                 <Button
                   key={days}
-                  variant="ghost"
+                  variant={period === days ? 'primary' : 'ghost'}
+                  aria-pressed={period === days}
                   onClick={() => {
+                    setPeriod(days)
                     const today = Date.now() + 5 * 3600000
                     setFilters({
                       ...filters,
@@ -87,6 +123,7 @@ export function ProgressPage() {
               <Button
                 variant="secondary"
                 onClick={() => {
+                  setPeriod(0)
                   setSubject('')
                   setFilters({})
                 }}
@@ -114,20 +151,29 @@ export function ProgressPage() {
             />
             <DateRangeFields
               value={filters}
-              onChange={(next) => setFilters({ ...filters, ...next })}
+              onChange={(next) => {
+                setPeriod(0)
+                setFilters({ ...filters, ...next })
+              }}
             />
           </div>
         </section>
-        {query.isPending && <Loading />}
-        {query.isError && <Failed error={query.error} onRetry={() => query.refetch()} />}
-        {query.isSuccess && <Results data={query.data} />}
-        <div className="pt-4">
-          <p className="eyebrow">All time · All subjects</p>
-          <p className="text-sm text-muted">
-            Your next step and library activity use your full history.
+        {invalid && (
+          <p role="alert" className="panel text-error">
+            Choose an end date on or after the start date.
           </p>
-        </div>
-        <NextActionCard />
+        )}
+        {!invalid && query.isPending && <Loading />}
+        {!invalid && query.isError && (
+          <Failed error={query.error} onRetry={() => query.refetch()} />
+        )}
+        {!invalid && query.isSuccess && (
+          <>
+            <Results data={query.data} />
+            {(query.data.empty || query.data.answers === 0) && <NextActionCard />}
+          </>
+        )}
+        <p className="eyebrow pt-4">Library and practice activity · All time</p>
         <SubjectProgress />
       </div>
     </AppShell>

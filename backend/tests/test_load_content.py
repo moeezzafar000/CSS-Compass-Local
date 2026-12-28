@@ -14,7 +14,7 @@ from scripts.seed_plan import make_plan
 
 SOURCES = (
     "key,publisher,title,url,access_date,permission_basis,source_kind\n"
-    "SRC-BATCH,CSS Compass AI,Synthetic drafts,,2026-12-26,Made up for a test,TEAM_AUTHORED\n"
+    "SRC-BATCH,The Aspirant,Synthetic drafts,,2026-12-26,Made up for a test,TEAM_AUTHORED\n"
 )
 
 

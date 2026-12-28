@@ -23,6 +23,14 @@ function Metric({
       <p className="score-value my-2 text-2xl font-semibold tracking-tight text-heading tabular-nums">
         {value === null ? 'No data yet' : value + '%'}
       </p>
+      {value !== null && (
+        <div aria-hidden="true" className="my-3 h-1.5 rounded-full bg-[var(--chart-track)]">
+          <div
+            className="h-full rounded-full"
+            style={{ width: value + '%', background: 'var(--chart-' + tone + ')' }}
+          />
+        </div>
+      )}
       <p className="text-[13px] text-muted">{detail}</p>
     </section>
   )
@@ -47,6 +55,8 @@ export function MethodCards({
   answers?: number
 }) {
   const { objective, reviewer, guided, prompt } = data
+  const writing = Boolean(guided?.count || prompt?.count)
+  const noScores = !writing && !objective.attempted && !reviewer.reviewed
   return (
     <div className="space-y-3">
       {attempts !== undefined && (
@@ -58,14 +68,16 @@ export function MethodCards({
           </p>
         </div>
       )}
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Metric
-          title="Objective marks"
-          tone={1}
-          value={objective.pct}
-          detail={objective.correct + ' of ' + objective.attempted + ' answers fully correct'}
-        />
-        {guided && (
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(145px,100%),1fr))] gap-3">
+        {(noScores || objective.attempted > 0) && (
+          <Metric
+            title="Objective marks"
+            tone={1}
+            value={objective.pct}
+            detail={objective.correct + ' of ' + objective.attempted + ' answers fully correct'}
+          />
+        )}
+        {guided && guided.count > 0 && (
           <Metric
             title="AI · Guided writing"
             tone={4}
@@ -73,20 +85,22 @@ export function MethodCards({
             detail={estimate(guided)}
           />
         )}
-        {prompt && (
+        {prompt && prompt.count > 0 && (
           <Metric title="AI · Prompt only" tone={5} value={prompt.pct} detail={estimate(prompt)} />
         )}
-        <Metric
-          title="Reviewer marks"
-          tone={3}
-          value={reviewer.mean_pct}
-          detail={reviewer.reviewed + ' reviewed · ' + reviewer.pending + ' pending'}
-        />
+        {(noScores || reviewer.reviewed > 0 || reviewer.pending > 0) && (
+          <Metric
+            title="Reviewer marks"
+            tone={3}
+            value={reviewer.mean_pct}
+            detail={reviewer.reviewed + ' reviewed · ' + reviewer.pending + ' pending'}
+          />
+        )}
       </div>
-      {guided && (
+      {writing && (
         <p className="text-[13px] text-muted">
-          Each percentage uses marks earned out of marks available for that method. Guided estimates
-          use a rubric. Prompt-only estimates are capped at 80%.
+          Writing scores are practice estimates. Guided writing uses a rubric. Prompt-only estimates
+          are capped at 80%.
         </p>
       )}
     </div>

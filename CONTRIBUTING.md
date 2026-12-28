@@ -1,13 +1,11 @@
-# CLAUDE.md: CSS Compass AI
+# Engineering guide for The Aspirant
 
 CSS exam prep web app (FYP). React 19 + Vite + TS + Tailwind + shadcn/ui + TanStack Query +
 Recharts (frontend); Python 3.12 + uv + FastAPI + Pydantic v2 + PyMongo **sync** (backend);
 native MongoDB (no Docker, min **6.0**); spaCy `en_core_web_sm`, sentence-transformers
 `all-MiniLM-L6-v2`, scikit-learn (AI). Tests: pytest, Vitest, Playwright. Lint: Ruff, ESLint, Prettier.
 Deviations from the SRS: `docs/decisions.md`.
-Routes, request/response shapes and collections: the API Contracts & Database Design doc,
-https://claude.ai/artifact/11HcpSSGRNAjMf8repRgjH. The SRS wins over the contracts
-doc; record any difference in `docs/decisions.md` and fix the doc to match.
+For interface contracts, check the running /openapi.json and the versioned schemas. Record differences from the SRS in docs/decisions.md.
 
 ## Module ownership
 
@@ -85,22 +83,10 @@ mongodb-community`; Windows `Start-Service MongoDB` (admin PowerShell).
 - Branch from `develop`; PRs target `develop`. CI must be green.
 - Ahmed is the only approver (CODEOWNERS). Squash and merge only.
 
-## Model guide (shared account, so keep usage low)
-
-| Model | Use for |
-|-------|---------|
-| **Sonnet** (default) | Everyday coding |
-| **Opus** | Schemas, API contracts, M05/M09 logic, bugs Sonnet failed twice |
-| **opusplan** | Planning a new feature |
-| **Haiku** | Seed data, docs, small edits |
-| **Fable** | Only for rare blockers Opus cannot solve |
-
-`/clear` between tasks. `/compact` in long sessions. Keep prompts scoped to one module.
-
 ## DO NOT
 
 - Add a new dependency or MongoDB collection without noting it in the PR description.
-- Edit `backend/app/schemas/` or `CLAUDE.md` without team agreement.
+- Edit `backend/app/schemas/` or `CONTRIBUTING.md` without team agreement.
 - Accept a score, mark or role from the client; the server computes them (SRS 5.3).
 - Commit real student answers or personal data; use synthetic fixtures in `data/fixtures`.
 - Put secrets in code. Config goes in `.env` (names listed in `.env.example`).

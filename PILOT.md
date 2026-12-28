@@ -1,27 +1,21 @@
-# CSS Compass AI · Windows demonstration
+# The Aspirant | Windows demonstration
 
-**Air University Islamabad · BS Artificial Intelligence · 28 December 2026**
-
-This is a local academic pilot. The working copy is in `C:\Users\Zafar Iqbal ASJ\Documents\Codex\2026-12-28\new-chat-8\CSS-Compass-Local`. This session could only write to new-chat-8. The original new-chat-6 installation, its learner database and the team repository were left alone. The two copies use different ports. Keep them in different browser profiles because localhost cookies may be shared across ports.
+**Air University Islamabad · BS Artificial Intelligence · 29 December 2026**
 
 ## Start, sign in and stop
 
-In VS Code choose File → Open Folder and select the exact path above. Run these commands in a PowerShell terminal.
+| Installation | Start and stop | Web / API / MongoDB | Local sign-in details |
+|---|---|---|---|
+| Separate preview | Start-Preview.cmd and Stop-Preview.cmd | 5196 / 8036 / 27196 | runtime/qa/storage/pilot-accounts.txt |
+| Existing learner installation | Start-Compass.cmd and Stop-Compass.cmd | 5189 / 8029 / 27129 | Logins.cmd |
 
-```powershell
-Set-Location -LiteralPath 'C:\Users\Zafar Iqbal ASJ\Documents\Codex\2026-12-28\new-chat-8\CSS-Compass-Local'
-.\Start-Pilot.cmd
-```
+Run the launcher in the intended checkout. Wait for the worker to report ready before demonstrating AI features. The preview creates its own MongoDB in runtime/qa/db. Keep test submissions there. Sign in with a separate browser profile for each role. Cookies at the same hostname can overlap across ports.
 
-Leave that terminal open. In another terminal in the same folder run `.\Logins.cmd`. Open [the login page](http://127.0.0.1:5189/login) in a clean profile. Use student@example.test and reviewer@example.test in separate profiles or regular and private windows. The two generated passwords stay in backend/storage/pilot-accounts.txt. Never put this file on a slide or in a source package. Sign out before switching roles.
-
-The launcher starts the included local MongoDB on 27129, FastAPI on 8029, the assessment worker and Vite on 5189. The database name is css_compass_fyp_local. No system MongoDB service is required. Use [live check](http://127.0.0.1:5189/api/v1/health/live) for the API. Wait for the worker and index in Administration before testing writing and search. Read runtime/worker.log if search is still warming up. Service availability alone does not establish model readiness.
-
-Run `.\Stop-Pilot.cmd` and wait for the first terminal to report that it stopped before starting again. Never delete runtime/db or backend/storage to repair a startup error. If the page will not load, inspect runtime/startup.log, api.log, web.log, worker.log and mongo.log. Check for conflicts on the three ports. Do not stop unrelated services.
+Open [the preview](http://127.0.0.1:5196/login) or [the existing installation](http://127.0.0.1:5189/login). Use the instance selector in [the viva presentation](CSS_Compass_Viva.html) for live links. Earlier screenshots document previous releases. The normal installation needs the new source before it displays the new interface.
 
 ## Rebuild prerequisites on another computer
 
-This machine already has the local dependencies. For an authorized clean transfer, install Node 22 as declared in frontend/package.json, Python 3.12 and uv. The tested machine used Node 26.15.1 and Python 3.12.16. In frontend run `npm ci`. In backend run `uv sync --frozen --group semantic`. With network access cache the pinned model once from backend.
+This machine already has the local dependencies. For an authorized clean transfer, install Node 22 as declared in frontend/package.json, Python 3.12 and uv. The verified preview used Node 22.24.0 and Python 3.12.16. In frontend run `npm ci`. In backend run `uv sync --frozen --group semantic`. With network access cache the pinned model once from backend.
 
 ```powershell
 .\.venv\Scripts\python.exe -c "from sentence_transformers import SentenceTransformer; from app.ai.encoder import MODEL_ID, MODEL_REVISION; SentenceTransformer(MODEL_ID,revision=MODEL_REVISION,device='cpu')"
@@ -35,7 +29,7 @@ Use the official MongoDB Community executable as runtime/mongod.exe. The launche
 |---|---|
 | 0:00–0:35 | Sign in as a student. Filter Past papers by Pakistan Affairs and year. Open a paper and return. Distinguish the source link from an available local file and a topic mapping. |
 | 0:35–1:10 | Take a short MCQ exercise. Choose an answer, submit and open the explanation. Show where the result enters progress. Open a rehearsal preview and explain the choice limits. |
-| 1:10–2:25 | In guided writing, choose the Jinnah and Lahore question. Submit the two sentences below. Point out the quotation, revision advice, link to the note and absence of a numeric AI mark. Open a second attempt with 1940. Compare the specific date warning. |
+| 1:10–2:25 | In guided writing, choose the Jinnah and Lahore question. Submit the two sentences below. Point out the quotation, revision advice, link to the note and the formative estimate. Use the revision preview to change the date to 1940. Compare the specific date warning. |
 | 2:25–3:15 | Request a human review. In the other browser open Answer reviews and release feedback. Return as student and show the revision and appeal controls. The original answer is retained. |
 | 3:15–4:15 | Choose Pakistan Affairs → Freedom movement in the assistant. Ask “What did the Lahore Resolution of 1940 demand?” Follow the citation, then ask an unrelated baking question to demonstrate abstention. Show Outline and Improve for the selected topic. |
 | 4:15–5:00 | Return to Progress and Recommendations. Explain exactly which submitted evidence changed, which suggestions are cold-start defaults, and why an unmarked answer cannot lower a numeric average. |

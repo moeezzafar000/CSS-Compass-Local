@@ -62,7 +62,7 @@ def warm_assistant():
         logging.getLogger(__name__).warning("Assistant could not warm up. Check the local model cache.")
 
 
-app = FastAPI(title="CSS Compass AI", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="The Aspirant", version="0.1.0", lifespan=lifespan)
 install_upload_limit(app)
 install_error_handlers(app)
 for module in (
