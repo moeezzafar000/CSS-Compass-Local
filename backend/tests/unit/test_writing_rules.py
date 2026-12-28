@@ -69,9 +69,9 @@ def test_effective_word_limit(question_type, word_limit, expected) -> None:
     [
         ("MCQ", "AUTOMATIC"),
         ("SHORT", "AUTOMATIC"),
-        ("DESCRIPTIVE", "FEEDBACK_ONLY"),
-        ("ANALYTICAL", "FEEDBACK_ONLY"),
-        ("COMPREHENSION", "FEEDBACK_ONLY"),
+        ("DESCRIPTIVE", "AI_ESTIMATE"),
+        ("ANALYTICAL", "AI_ESTIMATE"),
+        ("COMPREHENSION", "AI_ESTIMATE"),
         ("ESSAY", "REVIEWER"),
         ("PRECIS", "REVIEWER"),
     ],

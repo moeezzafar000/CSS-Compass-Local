@@ -110,7 +110,7 @@ def test_close_decimal_within_a_declared_tolerance_is_marked_end_to_end(
     assert "3.1416" not in str(close) and "accepted_answers" not in far
     assert far["mark"] == 0.0 and far["item_status"] == "MARKED"
     stored = db.evaluations.find_one({"attempt_id": ObjectId(attempt_id)})
-    assert stored["engine_version"] == "m09-2026-12-28c"
+    assert stored["engine_version"] == "m09-formative-1"
 
 
 def test_someone_elses_attempt_is_404(client, attempt, register, login) -> None:

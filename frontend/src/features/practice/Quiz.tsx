@@ -389,7 +389,7 @@ export function Quiz({
         </Button>
       </header>
 
-      <div className="grid gap-8 px-6 py-8 lg:grid-cols-[1fr_320px] lg:px-10">
+      <div className="grid gap-8 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-10">
         <main className="mx-auto w-full max-w-2xl space-y-6">
           {problem !== null && <Alert tone="error">{practiceErrorMessage(problem)}</Alert>}
           {needsAttention.length > 0 && !closed && dialog === null && (
@@ -425,7 +425,9 @@ export function Quiz({
               ? `Question ${paper.numberOf[question.question_id]} · ${question.max_mark} ${question.max_mark === 1 ? 'mark' : 'marks'}`
               : `Question ${index + 1} of ${questions.length}`}
           </p>
-          <h1 className="whitespace-pre-line text-3xl">{question.prompt}</h1>
+          <h1 className="whitespace-pre-line text-2xl leading-snug wrap-anywhere sm:text-3xl">
+            {question.prompt}
+          </h1>
           <p className="text-[13px] text-muted">{markingNote(question)}</p>
           {lock && <Alert tone="info">{lock}</Alert>}
 
@@ -491,8 +493,8 @@ export function Quiz({
                 : 'Not answered'}
           </p>
 
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button variant="secondary" disabled={index === 0} onClick={() => go(index - 1)}>
                 Previous
               </Button>
@@ -543,7 +545,7 @@ export function Quiz({
             marks.
           </p>
           {unsavedList}
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-3">
             <Button variant="secondary" onClick={() => setDialog(null)}>
               Keep working
             </Button>
@@ -559,7 +561,7 @@ export function Quiz({
             {!isPaper &&
               !nothingAnswered &&
               questions.length - answeredCount > 0 &&
-              ` The ${questions.length - answeredCount} you have not answered will get no mark.`}
+              ` The ${questions.length - answeredCount} you have not answered will earn no credit.`}
             {flaggedCount > 0 &&
               ` ${flaggedCount} ${flaggedCount === 1 ? 'question is' : 'questions are'} flagged for review.`}
           </p>
@@ -588,7 +590,7 @@ export function Quiz({
             </ul>
           )}
           <p>After you submit, you cannot change your answers.</p>
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-3">
             <Button variant="secondary" onClick={() => setDialog(null)}>
               Keep working
             </Button>
@@ -605,7 +607,7 @@ export function Quiz({
             be marked.
           </p>
           {unsavedList}
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-3">
             <Button variant="secondary" onClick={() => setDialog(null)}>
               Stay and keep trying
             </Button>
@@ -652,7 +654,7 @@ export function Quiz({
             . After handing it in you cannot change these answers.
           </p>
           <p>The next part opens straight away. The paper's own time keeps running.</p>
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-3">
             <Button variant="secondary" onClick={() => setDialog(null)}>
               Keep working
             </Button>

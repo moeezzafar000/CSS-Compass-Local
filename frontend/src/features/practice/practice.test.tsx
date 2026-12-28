@@ -121,7 +121,7 @@ describe('practice setup', () => {
     )
     expect(
       screen.getByText('Descriptive, analytical and comprehension').nextSibling,
-    ).toHaveTextContent(/Feedback only/)
+    ).toHaveTextContent(/AI practice marks/)
   })
 
   it('starts topic practice for every topic named in the link (from a lecture or a suggestion)', async () => {
@@ -222,7 +222,7 @@ describe('quiz', () => {
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Review and submit' })[0])
     expect(await screen.findByText(/answered 1 of 2 questions/)).toBeInTheDocument()
-    expect(screen.getByText(/1 you have not answered will get no mark/)).toBeInTheDocument()
+    expect(screen.getByText(/1 you have not answered will earn no credit/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Submit answers' }))
     expect(await screen.findByText('Your answers are being checked')).toBeInTheDocument()
     expect(screen.queryByText(/ \/ /)).not.toBeInTheDocument()

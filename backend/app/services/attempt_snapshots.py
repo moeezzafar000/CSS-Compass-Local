@@ -33,7 +33,7 @@ _QUESTION_FIELDS = (
     "key",
     "source_id",
     "rubric_version_id",
-    "practice_only",  # D60: unmarked writing practice
+    "practice_only",  # Separate past-paper question pool
     "based_on",
 )
 

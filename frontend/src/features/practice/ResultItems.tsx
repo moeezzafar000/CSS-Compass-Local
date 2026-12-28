@@ -42,11 +42,13 @@ export function ResultItems({
       <h2>Review your answers</h2>
       {items.map((item, index) => (
         <Card key={item.question_id} className="space-y-3">
-          <div className="flex justify-between gap-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="eyebrow">Question {numbers?.[item.question_id] ?? index + 1}</p>
-            <p className="font-medium tabular-nums">{markText(item)}</p>
+            <p className="shrink-0 font-semibold tabular-nums text-heading">{markText(item)}</p>
           </div>
-          <p className="font-serif text-xl text-heading">{item.prompt}</p>
+          <p className="whitespace-pre-line font-serif text-xl leading-relaxed text-heading wrap-anywhere">
+            {item.prompt}
+          </p>
           {item.type === 'MCQ' && item.options ? (
             <>
               <ul className="space-y-2">
@@ -65,7 +67,7 @@ export function ResultItems({
                       }`}
                     >
                       <span className="font-medium">{LETTERS[i]}</span>
-                      <span className="flex-1">{option.text}</span>
+                      <span className="min-w-0 flex-1 wrap-anywhere">{option.text}</span>
                       {chosen && <span className="text-[13px]">Your answer</span>}
                       {correct && <span className="text-[13px] font-medium">Correct</span>}
                     </li>
@@ -94,7 +96,8 @@ export function ResultItems({
               </p>
             </div>
           )}
-          {item.feedback.length > 0 &&
+          {item.item_status !== 'WRITING_ESTIMATE' &&
+            item.feedback.length > 0 &&
             !(
               (item.method === 'WRITTEN' || item.method === 'SEMANTIC_FEEDBACK') &&
               ['FEEDBACK_READY', 'GUIDANCE_ONLY', 'FEEDBACK_UNAVAILABLE'].includes(
@@ -107,9 +110,11 @@ export function ResultItems({
                 ))}
               </ul>
             )}
-          {item.type !== 'MCQ' && item.answer_text?.trim() && item.mark === null && (
-            <RequestReview attempt={attemptId} question={item.question_id} />
-          )}
+          {item.type !== 'MCQ' &&
+            item.answer_text?.trim() &&
+            (item.mark === null || item.type !== 'SHORT') && (
+              <RequestReview attempt={attemptId} question={item.question_id} />
+            )}
         </Card>
       ))}
     </section>

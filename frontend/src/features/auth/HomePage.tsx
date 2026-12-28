@@ -153,7 +153,7 @@ function Dashboard() {
         </div>
         <Link
           className="inline-flex min-h-11 items-center rounded-lg bg-action px-4 font-medium text-on-action"
-          to="/practice/pilot"
+          to="/practice/guided"
         >
           Open guided writing
         </Link>
@@ -204,7 +204,7 @@ function Dashboard() {
           {recent.data?.total === 0 && (
             <p className="mb-4">Your first practice set will appear here.</p>
           )}
-          <Link className="line-link" to="/practice/pilot">
+          <Link className="line-link" to="/practice/guided">
             Guided writing
           </Link>
           <Link className="line-link" to="/practice/history">

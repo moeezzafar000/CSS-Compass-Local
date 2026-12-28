@@ -204,7 +204,7 @@ def populate(db, *, preview=False):
         if prior:
             updates = {"paper_tags": mapped}
             if not prior.get("canonical_url"):
-                updates.update(canonical_url=url, title=f"{r['subject']} {y} (third-party copy)")
+                updates.update(canonical_url=url, title=f"{r['subject']} {y} (external archive)")
             eligible = (prior.get("revision") == 3 and prior.get("status") == "PUBLISHED"
                         and "paper_tags" not in prior and not prior.get("reviewer_id")
                         and not prior.get("updated_by") and not prior.get("approved_by"))
@@ -219,12 +219,12 @@ def populate(db, *, preview=False):
                      "updated_by": None, "approved_by": None, "title": prior.get("title"),
                      "canonical_url": prior.get("canonical_url")}, {"$set": updates})
             continue
-        label = "FPSC" if mapped else "Third-party copy"
+        label = "FPSC" if mapped else "External archive"
         body = (
             "## Question guide\n\n" + "\n".join(f"- Q{num} · {t}" for num, _, t in pairs)
             if mapped
             else (
-                "This external copy has not been checked against an FPSC original. "
+                "This document has not been checked against an FPSC original. "
                 "If the PDF is unavailable, try the source archive. "
                 "Topic filters include this whole paper."
             )
@@ -256,7 +256,7 @@ def populate(db, *, preview=False):
         )
         body = f"By {author}\n\n" + r["reason"]
         if syllabus:
-            body += "\n\nFind a copy through a library. The source page links to the FPSC syllabus."
+            body += "\n\nCheck your library for availability. The source page links to the FPSC syllabus."
         else:
             body += "\n\n" + r["publisher"] + " · " + r["edition_year"]
         add(
@@ -299,7 +299,7 @@ def populate(db, *, preview=False):
     for sub in subjects.values():
         refresh(sub, [t["_id"] for t in topics.values() if t["subject_id"] == sub])
     print(
-        "Pilot catalogue",
+        "Study catalogue",
         list(db.resources.aggregate([{"$group": {"_id": "$type", "count": {"$sum": 1}}}])),
     )
 

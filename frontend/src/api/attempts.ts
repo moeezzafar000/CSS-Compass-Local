@@ -21,7 +21,7 @@ export interface AttemptStartBody {
   timed: boolean
 }
 
-export type MarkingMode = 'AUTOMATIC' | 'FEEDBACK_ONLY' | 'REVIEWER' | 'UNMARKED'
+export type MarkingMode = 'AI_ESTIMATE' | 'AUTOMATIC' | 'FEEDBACK_ONLY' | 'REVIEWER' | 'UNMARKED'
 
 /** One question as the student sees it: no key, no rubric. */
 export interface AttemptQuestion {
@@ -252,6 +252,7 @@ export function getAttemptResults(id: string, signal?: AbortSignal) {
 }
 
 export interface DraftPreview {
+  mark?: number | null
   change: string
   next_step: string
   passages: NonNullable<ResultItem['passages']>

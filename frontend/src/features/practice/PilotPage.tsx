@@ -49,8 +49,8 @@ export function PilotPage() {
               'See the exact words behind a suggestion. Check the linked reading for context.',
             ],
             [
-              'Revise or request review',
-              'Compare a draft privately on supported exercises or ask a reviewer to read your argument.',
+              'Revise your answer',
+              'Compare a revised draft with your original answer. Your saved submission stays unchanged.',
             ],
           ].map(([title, detail], i) => (
             <div key={title} className="space-y-2">
@@ -61,8 +61,8 @@ export function PilotPage() {
           ))}
         </div>
         <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
-          These AI-drafted exercises and rubrics await subject review. No automatic written marks
-          are awarded. You can request a human review after submission.
+          Descriptive answers receive AI practice marks and passage-level feedback. The rubrics are
+          AI-assisted and await subject review. Essays and précis receive writing checks.
         </p>
       </section>
       {query.isError ? (
@@ -72,7 +72,7 @@ export function PilotPage() {
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <label className="font-medium">
+            <label className="min-w-0 max-w-full font-medium">
               Subject{' '}
               <select
                 className="mt-1 block max-w-full rounded-md border border-line bg-surface p-2"
@@ -86,7 +86,7 @@ export function PilotPage() {
               </select>
             </label>
             <Link className="text-action underline" to="/practice/writing">
-              Unmarked writing journal
+              Practise past-paper questions
             </Link>
           </div>
           {start.isError && (
@@ -97,8 +97,8 @@ export function PilotPage() {
               </Link>
             </Alert>
           )}
-          {!data.choices.length && <p>No pilot exercises in this catalogue.</p>}
-          <div className="grid gap-4 md:grid-cols-2">
+          {!data.choices.length && <p>No guided exercises in this catalogue.</p>}
+          <div className="grid gap-4 sm:grid-cols-2">
             {data.choices
               .filter((p) => !subject || p.subject === subject)
               .map((p) => (
@@ -107,11 +107,13 @@ export function PilotPage() {
                     {p.subject}
                     {p.year ? ' · Based on ' + p.year + ' Q' + p.number : ''}
                   </p>
-                  <h2 className="flex-1 font-serif text-xl">{p.title}</h2>
+                  <h2 className="flex-1 font-serif text-xl leading-snug text-heading wrap-anywhere">
+                    {p.title}
+                  </h2>
                   <p className="text-sm text-muted">
                     {p.kind === 'DESCRIPTIVE'
                       ? data.model_enabled
-                        ? 'AI passage matching · optional human review'
+                        ? 'AI practice marks · Evidence highlights'
                         : 'AI disabled · writing checks and human review'
                       : 'Writing checks · optional human review'}
                   </p>
@@ -125,7 +127,7 @@ export function PilotPage() {
             <h2>Catalogue coverage</h2>
             <p className="text-sm text-muted">
               Paper listings include external archives. Trends uses question tags from FPSC papers
-              only. These tags still need subject review. Pilot exercises are counted separately.
+              only. These tags still need subject review. Guided exercises are counted separately.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
@@ -134,10 +136,10 @@ export function PilotPage() {
                     {[
                       'Subject',
                       'Notes',
-                      'Pilot notes',
+                      'Study guides',
                       'MCQs',
-                      'Journal',
-                      'Pilot tasks',
+                      'Past questions',
+                      'Guided tasks',
                       'Papers',
                     ].map((h) => (
                       <th key={h} className="p-2">

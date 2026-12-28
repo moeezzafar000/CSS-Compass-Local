@@ -124,7 +124,7 @@ def test_model_back_on_a_retry_gives_full_feedback(client, signed_in, db, monkey
     assessment_engine.run_cycle()
     items = db.evaluations.find_one({"attempt_id": ObjectId(attempt_id)})["result_items"]
     assert items[0]["mark"] == 1.0
-    assert items[1]["item_status"] == "FEEDBACK_READY" and items[1]["mark"] is None
+    assert items[1]["item_status"] == "FEEDBACK_READY" and items[1]["mark"] == 10.0
 
 
 def test_results_route_shows_the_unavailable_written_answer(

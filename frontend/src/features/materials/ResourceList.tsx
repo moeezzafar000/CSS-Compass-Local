@@ -37,7 +37,7 @@ export function ResourceRow({
           {card.type === 'PAPER' &&
             (card.source?.url?.includes('fpsc.gov.pk')
               ? ' · FPSC source'
-              : ' · Archive · verify copy')}
+              : ' · External archive')}
         </p>
         <h3>
           <Link

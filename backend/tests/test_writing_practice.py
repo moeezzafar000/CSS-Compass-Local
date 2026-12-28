@@ -57,9 +57,9 @@ def test_students_see_labelled_published_questions_only(client, signed_in, db) -
     assert [i["question_no"] for i in items] == [1, 3]
     first, third = items
     assert first["label"].startswith("Based on ") and first["label"].endswith("2016, Q1")
-    assert "third-party copy" in third["label"]
+    assert "external archive" in third["label"]
     assert "not the exact FPSC wording" in first["notice"]
-    assert "No mark and no AI feedback" in first["notice"]
+    assert "AI practice marks" in first["notice"]
     assert set(first) >= {"paper_url", "paper_kind", "prompt", "question_id"}
     assert "key" not in first and "rubric" not in first
 
@@ -134,13 +134,13 @@ def test_the_schema_refuses_a_rubric_a_past_paper_block_or_a_different_label() -
             adapter.validate_python({**base, **bad})
 
 
-def test_answer_submit_and_result_give_no_mark_and_no_feedback(client, signed_in, db) -> None:
+def test_disabled_model_preserves_answer_without_a_fabricated_mark(client, signed_in, db) -> None:
     qid = practice(db, 1)
     body = {"mode": "QUESTION_BANK", "subject_id": SUBJECT, "question_ids": [qid]}
     started = client.post(ATTEMPTS, json=body, headers=signed_in)
     assert started.status_code == 201, started.text
     attempt_id = started.json()["id"]
-    assert started.json()["questions"][0]["marking_mode"] == "UNMARKED"
+    assert started.json()["questions"][0]["marking_mode"] == "AI_ESTIMATE"
     saved = client.put(
         f"{ATTEMPTS}/{attempt_id}/responses/{qid}",
         json={"answer_text": "My own answer in a few words.", "expected_revision": 0},
@@ -151,13 +151,13 @@ def test_answer_submit_and_result_give_no_mark_and_no_feedback(client, signed_in
     assessment_engine.run_cycle()
     results = client.get(f"{ATTEMPTS}/{attempt_id}/results").json()
     [item] = results["items"]
-    assert item["item_status"] == "NOT_MARKED" and item["mark"] is None
+    assert item["item_status"] == "FEEDBACK_UNAVAILABLE" and item["mark"] is None
     assert item["method"] == "WRITTEN"
     assert item["feedback"] == [] and item["passages"] == []
     assert "concepts" not in item and "coverage_index" not in item
     assert item["answer_text"] == "My own answer in a few words."
     assert results["overall_mark"] is None  # never a made-up 0
-    assert results["status"] == "COMPLETED"
+    assert results["status"] == "COMPLETED_PARTIAL"
 
 
 def test_a_batch_loads_practice_questions_as_drafts_until_approved(demo, tmp_path) -> None:  # noqa: F811

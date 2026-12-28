@@ -76,7 +76,7 @@ def check(
         return [
             Finding(
                 "unsupported_script",
-                "English prose only. Your answer is saved. You can request human review.",
+                "Write in English prose to receive a meaningful estimate.",
             )
         ], []
     blocking: list[Finding] = []

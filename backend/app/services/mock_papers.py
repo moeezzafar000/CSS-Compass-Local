@@ -338,9 +338,9 @@ def compose(
             "marks at the real exam pace.",
         )
     if any(q.get("rehearsal") for q in chosen):
-        notes.insert(0, "Local rehearsal with original practice questions awaiting subject review. Written work receives no automatic marks.")
+        notes.insert(0, "Includes original practice questions. Descriptive marks are estimates for revision.")
     layout = {
-        "title": f"{subject.get('name', 'Subject')}: mock paper",
+        "title": f"{subject.get('name', 'Subject')} · Practice paper",
         "instructions": list(paper.instructions)
         if any(s["opens_after"] for s in sections)
         else [i for i in paper.instructions if not i.startswith("Part II")],
@@ -378,7 +378,7 @@ def check_start(start: AttemptStart) -> None:
     """A mock paper always uses the whole subject, chosen by the server."""
     for name in ("topic_ids", "question_ids"):
         if getattr(start, name):
-            raise invalid(name, "not_for_mock_paper", "A mock paper uses the whole subject.")
+            raise invalid(name, "not_for_mock_paper", "A practice paper uses the whole subject.")
 
 
 def start_clock(layout: dict[str, Any], now: datetime) -> dict[str, Any]:
@@ -523,7 +523,7 @@ def _section_result(
     if tally is not None and tally.unmarked == 0:
         # Every answer that counts has a mark. A skipped objective question is a real 0
         # (inside `marked_mark`); writing without a mark would have kept this null.
-        mark = float(tally.marked_mark)
+        mark = round(tally.marked_mark, 6)
     result = PaperSectionResult(
         key=section["key"],
         title=section["title"],
@@ -535,7 +535,7 @@ def _section_result(
         max_mark=section["max_mark"],
         questions=rows,
         marked_mark=(
-            float(tally.marked_mark) if tally is not None and tally.marked_max > 0 else None
+            round(tally.marked_mark, 6) if tally is not None and tally.marked_max > 0 else None
         ),
         marked_max=float(tally.marked_max) if tally is not None else 0.0,
         unmarked=tally.unmarked if tally is not None else 0,
@@ -548,7 +548,7 @@ def paper_results(attempt: dict[str, Any], marked: Any) -> PaperResults:
     """Group M09's API-18 result (`marked`) by paper part. `attempt` is the stored document."""
     layout = attempt.get("paper")
     if not layout:
-        raise AppError(404, "NOT_FOUND", "This attempt is not a mock paper.")
+        raise AppError(404, "NOT_FOUND", "This attempt is not a practice paper.")
     responses = {r["question_id"]: r for r in attempt.get("responses") or []}
     items = {i.question_id: i for i in marked.items}
     snapshots = {s["question_id"]: s for s in attempt.get("snapshots") or []}
@@ -557,13 +557,13 @@ def paper_results(attempt: dict[str, Any], marked: Any) -> PaperResults:
     total = None
     subtotal = None
     if items and all(s.mark is not None for s in sections):
-        total = float(sum(s.mark or 0.0 for s in sections))
+        total = round(sum(s.mark or 0.0 for s in sections), 6)
     if items:
         everything = mock_subtotals.Tally()
         for _, tally in parts:
             everything.add(tally)
         subtotal = PaperSubtotal(
-            mark=float(everything.marked_mark) if everything.marked_max > 0 else None,
+            mark=round(everything.marked_mark, 6) if everything.marked_max > 0 else None,
             max_mark=float(everything.marked_max),
             unmarked_questions=everything.unmarked,
             unmarked_max=float(everything.unmarked_max),
@@ -572,7 +572,7 @@ def paper_results(attempt: dict[str, Any], marked: Any) -> PaperResults:
         message = (
             "Every answer that counts has a mark."
             if total is not None
-            else "Written answers, and short answers that need review, have no mark yet, so "
+            else "Incomplete written sections or short answers that need review prevent a full score, so "
             "there is no paper total. The subtotal counts only marks that exist. Unmarked "
             "answers are not zeros."
         )

@@ -86,7 +86,7 @@ class AttemptQuestion(BaseModel):
     # The limit the server enforces on a written answer (the question's own limit, never above
     # the pilot maximum for its type), or null when there is none.
     word_limit: int | None = None
-    # AUTOMATIC | FEEDBACK_ONLY | REVIEWER | UNMARKED: how this question will be assessed
+    # AUTOMATIC | AI_ESTIMATE | REVIEWER | UNMARKED: how this question will be assessed
     # (SRS 4.9.2). UNMARKED is past-paper writing practice (D60).
     marking_mode: str
     # A numeric short question (D52): the answer must be one number, checked on save.

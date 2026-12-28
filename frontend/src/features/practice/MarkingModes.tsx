@@ -8,7 +8,7 @@ const MODES = [
   { types: 'Short answers', note: markingNote({ type: 'SHORT', marking_mode: 'AUTOMATIC' }) },
   {
     types: 'Descriptive, analytical and comprehension',
-    note: markingNote({ type: 'DESCRIPTIVE', marking_mode: 'FEEDBACK_ONLY' }),
+    note: markingNote({ type: 'DESCRIPTIVE', marking_mode: 'AI_ESTIMATE' }),
   },
   { types: 'Essay and précis', note: markingNote({ type: 'ESSAY', marking_mode: 'REVIEWER' }) },
 ]

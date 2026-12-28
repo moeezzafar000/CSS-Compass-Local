@@ -71,6 +71,7 @@ export function WrittenFeedback({
   index: number
   attemptId?: string
 }) {
+  const estimated = item.mark !== null
   const guided = item.item_status === 'FEEDBACK_READY' || item.item_status === 'GUIDANCE_ONLY'
   const [tab, setTab] = useState<TabId>(guided ? 'evidence' : 'writing')
   const [selected, select] = useState(0)
@@ -86,16 +87,18 @@ export function WrittenFeedback({
   const prefix = 'q' + index + '-'
   const unavailable = item.item_status === 'FEEDBACK_UNAVAILABLE'
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5 wrap-anywhere">
       <div className="rounded-xl border border-line border-l-4 border-l-brass bg-sage p-5">
-        {guided && (
+        {estimated && (
           <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-            <span className="rounded-full bg-surface px-3 py-1">Local feedback</span>
-            <span>Original submission · unmarked</span>
+            <span className="rounded-full bg-surface px-3 py-1">AI practice estimate</span>
+            <span>
+              {item.mark} / {item.max_mark} marks
+            </span>
           </div>
         )}
         <p className="eyebrow mb-2">
-          {guided
+          {guided || estimated
             ? 'What to improve next'
             : unavailable
               ? 'Written feedback unavailable'
@@ -104,13 +107,23 @@ export function WrittenFeedback({
                 : 'Not graded automatically'}
         </p>
         <p className="font-medium text-heading">
-          {guided || unavailable
+          {guided || estimated || unavailable
             ? (item.next_step ?? 'Your answer is saved. You can request a review below.')
             : 'Review the writing checks or ask for a human review below.'}
         </p>
-        <p className="mt-2 text-sm text-muted">
-          Feedback is advisory. A related passage alone cannot establish factual accuracy.
-        </p>
+        {estimated &&
+          item.feedback
+            .filter((line) => line !== item.next_step)
+            .map((line) => (
+              <p key={line} className="mt-2 text-sm leading-6 text-muted">
+                {line}
+              </p>
+            ))}
+        {guided && (
+          <p className="mt-2 text-sm text-muted">
+            Check facts against the reading. A passage match alone cannot verify a claim.
+          </p>
+        )}
         {item.resource_links?.map((r) => (
           <Link className="line-link mt-3 block w-fit" key={r.id} to={'/study/materials/' + r.id}>
             Read · {r.title}
@@ -128,7 +141,7 @@ export function WrittenFeedback({
         role="tabpanel"
         id={prefix + 'panel'}
         aria-labelledby={'tab-' + prefix + tab}
-        className={tab === 'answer' || tab === 'revise' ? '' : 'grid gap-6 lg:grid-cols-2'}
+        className={tab === 'answer' || tab === 'revise' ? '' : 'grid min-w-0 gap-6 lg:grid-cols-2'}
       >
         {guided && attemptId && (
           <div hidden={tab !== 'revise'}>
@@ -180,13 +193,8 @@ export function WrittenFeedback({
                 </button>
               </section>
             ))}
-            {!passages.length && (
-              <p>
-                Try a claim, a supporting fact and a sentence linking them. You can also request a
-                review.
-              </p>
-            )}
-            <ButtonLink to="/practice/pilot" variant="secondary">
+            {!passages.length && <p>Try a claim, a supporting fact and a sentence linking them.</p>}
+            <ButtonLink to="/practice/guided" variant="secondary">
               Try another exercise
             </ButtonLink>
           </div>

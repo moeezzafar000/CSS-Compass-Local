@@ -136,12 +136,12 @@ describe('mock paper setup', () => {
       [URL]: () => json(ATTEMPT),
     })
     renderApp('/practice')
-    await userEvent.click(await screen.findByRole('radio', { name: /Mock paper/ }))
+    await userEvent.click(await screen.findByRole('radio', { name: /Practice paper/ }))
     await userEvent.click(screen.getByRole('radio', { name: /Pakistan Affairs/ }))
     expect(await screen.findByText(/12 marks/)).toBeInTheDocument()
     expect(screen.getByText(/collected after 10 minutes/)).toBeInTheDocument()
     expect(screen.getByText(/not big enough for the full paper/)).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Start mock paper' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Start practice paper' }))
     expect(await screen.findByText(/Question 1 \(i\)/)).toBeInTheDocument()
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')!
     expect(JSON.parse(post[1]!.body as string)).toEqual({

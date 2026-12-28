@@ -62,7 +62,7 @@ export function PracticeSetupPage() {
         description="Choose what to practise. Only published questions are used, and answers stay hidden until your attempt closes."
         action={
           <span className="flex flex-wrap gap-4">
-            <Link to="/practice/pilot" className="font-medium text-action underline">
+            <Link to="/practice/guided" className="font-medium text-action underline">
               Guided writing
             </Link>
             <Link to="/practice/writing" className="font-medium text-action underline">
@@ -74,7 +74,7 @@ export function PracticeSetupPage() {
           </span>
         }
       />
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <form
           className="space-y-8"
           onSubmit={(e) => {
@@ -100,9 +100,9 @@ export function PracticeSetupPage() {
                   value="mock"
                   checked={mock}
                   onChange={() => setMock(true)}
-                  title="Mock paper"
+                  title="Practice paper"
                 >
-                  Timed rehearsal with section limits. Check the layout and available marks below.
+                  Timed paper with section limits. Check the layout and available marks below.
                 </ChoiceCard>
               </div>
             </fieldset>
@@ -218,7 +218,7 @@ export function PracticeSetupPage() {
               disabled={!subjectId || start.isPending}
               onClick={() => start.mutate()}
             >
-              {start.isPending ? 'Starting…' : mock ? 'Start mock paper' : 'Start practice'}
+              {start.isPending ? 'Starting…' : mock ? 'Start practice paper' : 'Start practice'}
             </Button>
             <p className="text-[13px] text-muted">
               Each answer is saved as you give it. If you lose connection, you can resume where you

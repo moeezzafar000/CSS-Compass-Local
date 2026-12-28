@@ -184,7 +184,7 @@ def test_negated_evidence_is_uncertain_not_detected() -> None:
     assert c2.status is ConceptStatus.UNCERTAIN
     assert c2.caution_rule_ids == [NEGATION_RULE_ID]
     gap = next(g for g in result.gaps if g.concept_id == "c2")
-    assert gap.evidence is not None and "may state this point differently" in gap.message
+    assert gap.evidence is not None and "Clarify what you are rejecting" in gap.message
 
 
 def test_negation_guard_can_be_turned_off() -> None:

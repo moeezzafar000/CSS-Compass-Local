@@ -117,6 +117,12 @@ export function RevisionDesk({ item, attemptId }: { item: ResultItem; attemptId:
             <p className="eyebrow">What changed</p>
             <ChangedWords before={original} after={draft} />
             <h3 className="font-serif text-xl text-heading">{result.change}</h3>
+            {result.mark != null && (
+              <p className="font-medium tabular-nums">
+                Draft estimate {result.mark} / {item.max_mark} · Saved mark {item.mark ?? '—'} /{' '}
+                {item.max_mark}
+              </p>
+            )}
             {result.passages[0] && (
               <blockquote className="border-l-2 border-brass pl-4 font-serif italic">
                 {result.passages[0].quote}

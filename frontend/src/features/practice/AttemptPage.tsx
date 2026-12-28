@@ -15,7 +15,7 @@ import { Quiz } from './Quiz'
 const MODES: Record<string, string> = {
   TOPIC: 'Topic practice',
   QUESTION_BANK: 'Practice set',
-  MOCK_PAPER: 'Mock paper',
+  MOCK_PAPER: 'Practice paper',
 }
 
 /** Opens an attempt: the quiz while it is open, the checking/result view once it has closed. */

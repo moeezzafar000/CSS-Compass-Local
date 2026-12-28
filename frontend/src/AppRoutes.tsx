@@ -2,7 +2,7 @@ import { lazy as lazyProgressPage, Suspense as WaitProgressPage } from 'react'
 const ProgressPage = lazyProgressPage(() =>
   import('@/features/progress/ProgressPage').then((m) => ({ default: m.ProgressPage })),
 )
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 
 import { adminRoutes } from '@/features/admin/adminRoutes'
 import { AssistantPage } from '@/features/assistant/AssistantPage'
@@ -182,6 +182,10 @@ export function AppRoutes() {
       />
       <Route
         path="/practice/pilot"
+        element={<Navigate to="/practice/guided" replace />}
+      />
+      <Route
+        path="/practice/guided"
         element={
           <RequireStudent>
             <PilotPage />

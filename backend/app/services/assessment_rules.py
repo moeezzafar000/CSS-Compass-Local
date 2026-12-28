@@ -1,26 +1,4 @@
-"""M09 assessment dispatch (SRS Algorithm 5.7): one frozen question + one saved answer in,
-one result item out. Pure functions: no database, no clock.
-
-Routing by the frozen snapshot `type` and its declared `assessment_mode` (FR-047). The mode
-follows from the type (writing_rules.assessment_mode_for, D51); a snapshot whose mode does not
-fit its type is an ERROR item, never a guess. Older essay and précis snapshots carry SEMANTIC
-and still route to HUMAN_REVIEW.
-
-- MCQ -> KEY_MATCH: full mark for the key option; 0 for another option or none (FR-048).
-- SHORT -> RULE_CHECK: full mark for an accepted variant (after normalisation that keeps
-  numbers and negation), or for a single number within the key's declared `tolerance` of a
-  numeric variant. 0 only for a blank answer, or for a single number outside that tolerance
-  (exact when none is declared). Any other unmatched answer is null (NEEDS_REVIEW): it may be
-  right in other words, so it is never assumed incorrect (FR-049, Algorithm 5.7 steps 03-05).
-- DESCRIPTIVE, ANALYTICAL, COMPREHENSION -> SEMANTIC_FEEDBACK: mark always null, coverage is
-  advisory (BR-08). Goes through `assessment_semantic`, the T4 hook for M05.
-- ESSAY, PRECIS -> HUMAN_REVIEW: mark always null, never an automatic grade (FR-051).
-
-A mark that cannot be computed is null with an `item_status`, never a stand-in 0. The only
-0s are real ones: a skipped key-based answer (Algorithm 5.7 step 01), a wrong MCQ option, or
-a wrong single value against a numeric key.
-"""
-
+"""Assessment dispatch for frozen items. Written marks are formative estimates."""
 import logging
 import re
 import unicodedata
@@ -32,7 +10,7 @@ from app.services import assessment_semantic, writing_checks, writing_rules
 
 logger = logging.getLogger(__name__)
 
-ENGINE_VERSION = "m09-2026-12-28c"  # A1.12: declared numeric tolerance on SHORT keys
+ENGINE_VERSION = "m09-formative-1"  # A1.12: declared numeric tolerance on SHORT keys
 SHORT_RULE_VERSION = "short-r3"
 
 # item_status values (stored on every result item; an addition to the ResultItem contract)
@@ -280,7 +258,7 @@ def grade_item(
     response = response or {}
     kind = snapshot.get("type")
     try:
-        if snapshot.get("practice_only"):
+        if snapshot.get("practice_only") and kind not in SEMANTIC_TYPES:
             return _practice(snapshot, response)
         if isinstance(kind, str) and not writing_rules.mode_fits(
             kind, snapshot.get("assessment_mode")
@@ -326,5 +304,5 @@ def summarise(items: list[dict[str, Any]]) -> tuple[str, float | None]:
     counted = [item for item in items if item.get("item_status") != NOT_MARKED]
     if all(item["mark"] is not None for item in counted):
         marks = [item["mark"] for item in counted]
-        return "COMPLETED", float(sum(marks)) if marks else None
+        return "COMPLETED", round(sum(marks), 6) if marks else None
     return "COMPLETED_PARTIAL", None

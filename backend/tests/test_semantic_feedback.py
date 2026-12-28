@@ -81,17 +81,17 @@ def use_scripted_encoder(monkeypatch, db) -> None:
     monkeypatch.setattr(m05, "get_encoder", lambda: encoder)
 
 
-def test_written_answer_gets_concept_evidence_and_no_mark(
+def test_written_answer_gets_concept_evidence_and_weighted_mark(
     client, db, written_attempt, monkeypatch
 ) -> None:
     use_scripted_encoder(monkeypatch, db)
     assert assessment_engine.run_cycle().marked == 1
     attempt = stored(db, written_attempt)
-    assert attempt["status"] == "COMPLETED_PARTIAL" and attempt["overall_mark"] is None
+    assert attempt["status"] == "COMPLETED" and attempt["overall_mark"] == 10.0
 
     body = client.get(f"/api/v1/attempts/{written_attempt}/results").json()
     item = body["items"][0]
-    assert item["mark"] is None and item["item_status"] == "FEEDBACK_READY"
+    assert item["mark"] == 10.0 and item["item_status"] == "FEEDBACK_READY"
     assert item["method"] == "WRITTEN" and item["next_step"]
     assert not {"concepts","gaps","assessment","coverage_index","index_status","rubric_version"} & item.keys()
     assert "method" not in item["writing_check"]
@@ -119,7 +119,7 @@ def test_keyword_list_gets_guidance_only(client, signed_in, db, monkeypatch) -> 
     use_scripted_encoder(monkeypatch, db)
     assessment_engine.run_cycle()
     item = db.evaluations.find_one({"attempt_id": ObjectId(attempt_id)})["result_items"][0]
-    assert item["item_status"] == "GUIDANCE_ONLY" and item["mark"] is None
+    assert item["item_status"] == "GUIDANCE_ONLY" and item["mark"] == 0.0
     assert {c["status"] for c in item["concepts"]} == {"not_assessed"}
 
 

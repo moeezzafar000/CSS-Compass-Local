@@ -53,4 +53,4 @@ def preview(attempt_id: str, question_id: str, draft: str, user_id: ObjectId) ->
         change = "Your revision changed the suggested next step."
     else:
         change = "The main suggestion is unchanged. Try a specific example or ask for review."
-    return {"change": change, **after}
+    return {"change": change, "mark": current.mark, **after}

@@ -60,7 +60,7 @@ def coaching(item: ResultItem) -> dict:
         if notes[0]["heading"] != "Check this claim" and revision:
             guidance = revision
     elif item.item_status == "FEEDBACK_READY":
-        guidance = "I could not connect your answer to the question. Restate your position and support it with evidence. Ask for a review if you took a different approach."
+        guidance = "I could not connect your answer to the question. Restate your position and support it with evidence. Consider explaining your approach more explicitly."
     return {"passages": notes, "next_step": guidance, "resource_links": readings}
 
 
@@ -79,6 +79,10 @@ def present(result: AttemptResults) -> dict:
             row.update(method="OBJECTIVE", feedback=["A reviewer can check another valid wording."] if item.item_status=="NEEDS_REVIEW" else [])
         else:
             row.update(coaching(item))
+            if item.mark is not None and item.method in ("SEMANTIC_FEEDBACK", "PROMPT_ESTIMATE"):
+                row["feedback"] = item.feedback
+                if item.method == "PROMPT_ESTIMATE":
+                    row["next_step"] = item.feedback[1] if len(item.feedback) > 1 else item.feedback[0]
             if item.writing_check:
                 row["writing_check"] = item.writing_check.model_dump(include={
                     "kind": True, "word_count": True, "word_limit": True, "outline": True,

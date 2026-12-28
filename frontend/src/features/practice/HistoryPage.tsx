@@ -80,10 +80,10 @@ export function HistoryPage() {
                   to={`/practice/attempts/${a.id}`}
                   className="flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4 hover:bg-sage/40"
                 >
-                  <span className="min-w-0 flex-1">
+                  <span className="min-w-0 basis-full wrap-anywhere sm:flex-1">
                     <span className="block font-medium text-heading">
                       {subjects.data?.find((s) => s.id === a.subject_id)?.name ?? 'Subject'} ·{' '}
-                      {label(a.mode)}
+                      {a.mode === 'MOCK_PAPER' ? 'Practice paper' : label(a.mode)}
                     </span>
                     <span className="block text-[13px] text-muted">
                       {a.started_at ? when(new Date(a.started_at)) : 'Earlier'} · {a.question_count}{' '}
@@ -91,7 +91,7 @@ export function HistoryPage() {
                     </span>
                   </span>
                   <span className="text-[13px] text-muted">{label(a.status)}</span>
-                  <span className="w-20 text-right font-medium tabular-nums">
+                  <span className="ml-auto whitespace-nowrap text-right font-medium tabular-nums">
                     {a.overall_mark === null ? 'Not marked' : `${a.overall_mark} / ${a.max_mark}`}
                   </span>
                 </Link>

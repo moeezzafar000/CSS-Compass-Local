@@ -1,28 +1,4 @@
-"""The M09 -> M05 hook for DESCRIPTIVE, ANALYTICAL and COMPREHENSION answers (series T4).
-
-`evaluate` runs the M05 evaluation core (`semantic_evaluation.evaluate_answer`) on the frozen
-rubric copy in the attempt snapshot (never the live collection) and turns its result into a
-result item. The rules it keeps:
-
-- `mark` is always null. Concept coverage is advisory, not an exam mark (BR-08), and there is
-  never a fallback 0.
-- `coverage_index` is copied only when M05 released it (validation gate passed and no
-  abstention); otherwise it stays null and `index_status` says why.
-- A frozen rubric that is not usable, a subject outside the pilot (PA/CA) or
-  `SEMANTIC_MODEL_ENABLED=false` gives `FEEDBACK_UNAVAILABLE`: the other questions are still
-  marked. A model that is switched on but fails (it cannot load, or it breaks while running)
-  raises `TransientEvaluationError`, so the worker retries the attempt. On the worker's last
-  try (`final_try`) the failure gives `FEEDBACK_UNAVAILABLE` with reason `model_failed`
-  instead, so MCQ and short-answer marks are still recorded (A1.10). The written answer is
-  never given an invented result or a 0.
-- Concept evidence is the exact passage of the student's answer (character offsets into
-  `answer_text`). A "not detected" concept carries no passage.
-- Gap resources are filtered to PUBLISHED study resources (FR-030).
-
-item_status values set here: FEEDBACK_READY (concept statuses with evidence),
-GUIDANCE_ONLY (keyword list or repetitive input: no statuses, guidance only),
-FEEDBACK_UNAVAILABLE.
-"""
+"""Run frozen rubrics or prompt-based estimation, preserving private evidence and retries."""
 
 from typing import Any
 
@@ -32,7 +8,7 @@ from bson.errors import InvalidId
 from app.ai.errors import ModelUnavailableError
 from app.config import get_settings
 from app.repositories import resources, subjects
-from app.services import semantic_evaluation as m05
+from app.services import practice_marks, semantic_evaluation as m05
 
 FEEDBACK_READY = "FEEDBACK_READY"
 GUIDANCE_ONLY = "GUIDANCE_ONLY"
@@ -126,25 +102,8 @@ def _gap(gap: m05.Gap, links: dict[str, dict]) -> dict[str, Any]:
     }
 
 
-def _summary(result: m05.SemanticEvaluation) -> list[str]:
-    if result.status is m05.EvaluationStatus.UNSUPPORTED_INPUT:
-        return [result.guidance or "This answer could not be assessed."]
-    lines = [
-        f"{result.detected} of {len(result.concepts)} points have related passages, "
-        f"{result.uncertain} uncertain, {result.not_detected} not detected."
-    ]
-    if result.index_status is m05.IndexStatus.ABSTAINED:
-        details = " ".join(r.detail for r in result.reasons)
-        lines.append(f"No coverage figure is shown for this answer. {details}")
-    elif result.index_status is m05.IndexStatus.VALIDATION_PENDING:
-        lines.append(
-            "Concept feedback only: no coverage figure is shown until the checker is validated."
-        )
-    return lines
-
-
 def to_item(item: dict[str, Any], result: m05.SemanticEvaluation) -> dict[str, Any]:
-    """Copy an M05 result into a SEMANTIC_FEEDBACK result item (mark stays null)."""
+    """Copy an M05 result into a SEMANTIC_FEEDBACK result item with a formative mark."""
     if result.status is m05.EvaluationStatus.NOT_SUPPORTED:
         reason = (
             result.reasons[0]
@@ -159,16 +118,17 @@ def to_item(item: dict[str, Any], result: m05.SemanticEvaluation) -> dict[str, A
         for link in gap["resource_links"]:
             seen.setdefault(link["id"], link)
     ready = result.status is not m05.EvaluationStatus.UNSUPPORTED_INPUT
+    mark, feedback = practice_marks.rubric_score(result, float(item["max_mark"]))
     return {
         **item,
         "item_status": FEEDBACK_READY if ready else GUIDANCE_ONLY,
-        "mark": None,
+        "mark": mark,
         "coverage_index": result.coverage_index,
         "index_status": result.index_status.value,
         "concepts": [_concept(c, links) for c in result.concepts],
         "gaps": gaps,
         "resource_links": list(seen.values()),
-        "feedback": _summary(result),
+        "feedback": feedback,
         "assessment": {
             "evaluation_status": result.status.value,
             "reasons": [r.model_dump() for r in result.reasons],
@@ -193,7 +153,7 @@ def _model_failed(item: dict[str, Any], exc: Exception) -> dict[str, Any]:
 def evaluate(
     snapshot: dict[str, Any], text: str, item: dict[str, Any], *, final_try: bool = False
 ) -> dict[str, Any]:
-    """Fill in `item` (a SEMANTIC_FEEDBACK result item with mark null) for one answer.
+    """Fill in `item` (a descriptive result item) for one answer.
 
     A model failure raises `TransientEvaluationError` (the worker retries the attempt), except
     on the worker's last try, where it gives a `model_failed` FEEDBACK_UNAVAILABLE item.
@@ -201,6 +161,16 @@ def evaluate(
     from app.services.assessment_rules import TransientEvaluationError  # import cycle
 
     unavailable = "Written feedback is not available for this question."
+    if (not snapshot.get("rubric") and snapshot.get("rubric_state") in (None, "NOT_APPLICABLE")
+            and snapshot.get("prompt")):
+        if not get_settings().semantic_model_enabled:
+            return _unavailable(item, unavailable, m05.Reason(code="model_disabled", detail="Model disabled."))
+        try:
+            return practice_marks.open_response(item, text, snapshot["prompt"])
+        except Exception as exc:
+            if final_try:
+                return _model_failed(item, exc)
+            raise TransientEvaluationError("Prompt evaluation failed") from exc
     if snapshot.get("rubric_state") != "OK" or not snapshot.get("rubric"):
         # docs/modules/M05.md: a missing, unpublished or mismatched rubric means
         # "feedback unavailable", never a mark of 0.

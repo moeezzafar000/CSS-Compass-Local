@@ -35,33 +35,35 @@ export function PaperScore({ attemptId }: { attemptId: string }) {
   return (
     <Card className="space-y-4">
       <h2>Your paper by part</h2>
-      <table className="w-full text-left text-[15px]">
-        <thead className="text-[13px] text-muted">
-          <tr>
-            <th className="pb-2 font-medium">Part</th>
-            <th className="pb-2 font-medium">Answers</th>
-            <th className="pb-2 text-right font-medium">Marks</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.sections.map((section) => (
-            <tr key={section.key} className="border-t border-line">
-              <td className="py-2 text-heading">{section.title}</td>
-              <td className="py-2 text-muted">{answeredText(section)}</td>
-              <td className="py-2 text-right tabular-nums">{markText(section)}</td>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[24rem] text-left text-[15px]">
+          <thead className="text-[13px] text-muted">
+            <tr>
+              <th className="pb-2 font-medium">Part</th>
+              <th className="pb-2 font-medium">Answers</th>
+              <th className="pb-2 text-right font-medium">Marks</th>
             </tr>
-          ))}
-          <tr className="border-t-2 border-line font-medium">
-            <td className="py-2 text-heading">Paper total</td>
-            <td />
-            <td className="py-2 text-right tabular-nums">
-              {data.total_mark !== null
-                ? `${data.total_mark} / ${data.total_max}`
-                : `No total (out of ${data.total_max})`}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.sections.map((section) => (
+              <tr key={section.key} className="border-t border-line">
+                <td className="py-2 text-heading">{section.title}</td>
+                <td className="py-2 text-muted">{answeredText(section)}</td>
+                <td className="py-2 text-right tabular-nums">{markText(section)}</td>
+              </tr>
+            ))}
+            <tr className="border-t-2 border-line font-medium">
+              <td className="py-2 text-heading">Paper total</td>
+              <td />
+              <td className="py-2 text-right tabular-nums">
+                {data.total_mark !== null
+                  ? `${data.total_mark} / ${data.total_max}`
+                  : `No total (out of ${data.total_max})`}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       {data.subtotal && data.total_mark === null && (
         <p className="text-[15px] text-heading" data-testid="paper-subtotal">
           <span className="font-medium">So far: </span>
@@ -70,9 +72,8 @@ export function PaperScore({ attemptId }: { attemptId: string }) {
       )}
       <p className="text-[13px] text-muted">{data.message}</p>
       <p className="text-[13px] text-muted">
-        Optional questions you did not choose are left out, as in the real paper. A multiple-choice
-        or short question you left blank scores 0. Writing with no mark yet is shown as unmarked,
-        never as 0. This is practice, not a prediction of your exam result.
+        Optional questions you did not choose are excluded. Skipped objective answers earn zero.
+        Incomplete writing sections show a subtotal. AI writing estimates are for practice only.
       </p>
     </Card>
   )

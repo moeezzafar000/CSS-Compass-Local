@@ -19,8 +19,8 @@ const PAGE_SIZE = 10
 
 /**
  * Past-paper writing practice (D60). Each question is written for this project from a summary
- * of a past-paper question, never the paper's own wording. Answers are saved but never marked
- * and get no AI feedback; the screen says so before the student starts.
+ * of a past-paper question, never the paper's own wording. Answers are saved
+ * and receive formative scoring after submission.
  */
 export function WritingPracticePage() {
   const navigate = useNavigate()
@@ -53,7 +53,7 @@ export function WritingPracticePage() {
       <PageHeader
         overline="Practice"
         title="Past-paper writing practice"
-        description="Write an answer to a question based on a past paper, then compare it with the original paper yourself."
+        description="Practise descriptive questions and get a score with a suggestion for revision."
         action={
           <Link to="/practice" className="font-medium text-action underline">
             Other practice
@@ -61,15 +61,16 @@ export function WritingPracticePage() {
         }
       />
       <p className="mb-4">
-        <Link className="font-medium text-action underline" to="/practice/pilot">
-          Try the separate writing pilot with feedback →
+        <Link className="font-medium text-action underline" to="/practice/guided">
+          Explore guided writing with rubrics →
         </Link>
       </p>
       <Alert tone="info">
-        <span className="block font-medium">No mark and no AI feedback</span>
+        <span className="block font-medium">AI practice marks</span>
         These questions were written by an AI for this project from a summary of each paper
         question. They are not the exact FPSC wording and have not been checked by a subject expert.
-        Your answer is saved, but it is not marked.
+        Scores estimate relevance and development up to 80% of the marks. Check factual claims
+        against the reading.
       </Alert>
       <div className="mt-4 max-w-xs">
         <SelectField
@@ -122,7 +123,7 @@ export function WritingPracticePage() {
                       className="text-[15px] font-medium text-action underline"
                     >
                       Original paper
-                      {item.paper_kind === 'THIRD_PARTY' ? ' (third-party copy)' : ''}
+                      {item.paper_kind === 'THIRD_PARTY' ? ' (external archive)' : ''}
                     </a>
                   </div>
                 </Card>

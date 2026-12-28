@@ -60,12 +60,12 @@ def main() -> None:
     sources.append(
         dict(
             _id=sample,
-            title="Pilot exercises • AI drafts awaiting subject review",
+            title="Guided exercises • AI-assisted material awaiting subject review",
             source_kind="TEAM_AUTHORED",
-            publisher="CSS Compass local rehearsal",
+            publisher="CSS Compass",
             access_date=now,
             url=None,
-            permission_basis="Local demonstration only",
+            permission_basis="Educational practice only",
             file_hash=None,
             reviewer_id=None,
         )
@@ -82,7 +82,7 @@ def main() -> None:
     for code, title, objective, idea, example, task, guide in LESSONS:
         topic = topics[code]
         body = (
-            f"Local exercise · pending subject review\n\n## Objective\n{objective}\n\n{idea}"
+            f"Study guide · pending subject review\n\n## Objective\n{objective}\n\n{idea}"
             f"\n\n## Worked example\n{example}\n\n## Try it\n{task}\n\n## Answer guide\n{guide}"
         )
         materials.append(
@@ -91,7 +91,7 @@ def main() -> None:
                 type="NOTE",
                 subject_id=topic["subject_id"],
                 topic_ids=[topic["_id"]],
-                title="Pilot · " + title,
+                title=title,
                 body_markdown=body,
                 year=None,
                 file_key=None,
@@ -124,7 +124,7 @@ def main() -> None:
         }.get(kind, [])
         form = RubricCreate(
             question_type=kind,
-            title="Pilot · " + title,
+            title=title,
             subject_id=str(subject),
             source_refs=[str(sample)],
             model_answer=model,
@@ -149,7 +149,7 @@ def main() -> None:
             status="PUBLISHED",
             seed_set="pilot",
             expert_checked=False,
-            author_note="AI-generated draft for local rehearsal. No expert approval.",
+            author_note="AI-assisted material awaiting subject review.",
         )
         rubrics.append(rubric)
         questions.append(
@@ -162,7 +162,7 @@ def main() -> None:
                 topic_ids=topic_ids,
                 options=None,
                 key={},
-                prompt="[Pilot · unverified] " + prompt,
+                prompt=prompt,
                 assessment_mode="SEMANTIC" if points else "REVIEWER",
                 rubric_version_id=rubric["_id"],
                 max_mark=100 if kind == "ESSAY" else 20,
@@ -212,7 +212,7 @@ def main() -> None:
                 dict(
                     email_normalized=email,
                     password_hash=passwords.hash_password(password),
-                    name="Demo " + role,
+                    name=role.title(),
                     role="ADMIN" if role == "reviewer" else "STUDENT",
                     reviewer_capability=role == "reviewer",
                     status="ACTIVE",
@@ -222,7 +222,7 @@ def main() -> None:
                 )
             )
             print(email, password, file=out)
-    print("Local demo credentials are in backend/storage/pilot-accounts.txt")
+    print("Sign-in details are available through Logins.cmd.")
 
 
 if __name__ == "__main__":

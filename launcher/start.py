@@ -20,7 +20,7 @@ children=[]
 quiet = '--quiet' in sys.argv
 def open_app():
     print('Ready. Open '+url+'/login')
-    print('Use Logins.cmd for the two passwords. Keep this window open. Use Stop-Pilot.cmd to finish.')
+    print('Use Logins.cmd for the two passwords. Keep this window open. Use Stop-Compass.cmd to finish.')
     if not quiet: webbrowser.open(url+'/login')
 def ready():
     try:
@@ -49,7 +49,7 @@ def start():
     stop.unlink(missing_ok=True)
     (store/'files').mkdir(parents=True, exist_ok=True)
     (base/'db').mkdir(parents=True, exist_ok=True)
-    print('Starting the local database and CSS Compass. The first launch may take a few minutes.')
+    print('Starting CSS Compass. The first launch may take a few minutes.')
     mongo=spawn([str(base/'mongod.exe'),'--bind_ip','127.0.0.1','--port','27129','--dbpath',str(base/'db'),'--logpath',str(base/'mongo.log'),'--logappend','--wiredTigerCacheSizeGB','0.25'],base,'startup.log')
     # A first connection during mongod startup can hang on Windows. Wait for the
     # local listener before constructing the client. The PID check below is still required.
@@ -70,7 +70,8 @@ def start():
         if not (store/'pilot-accounts.txt').exists():
             subprocess.run(py+['scripts.pilot_setup'],cwd=back,env=env,check=True)
         if c.get_default_database().users.count_documents({})<1:
-            raise SystemExit('Missing demo data. No existing accounts were changed.')
+            raise SystemExit('No accounts found. No existing accounts were changed.')
+        subprocess.run(py+['scripts.presentation_catalogue'],cwd=back,env=env,check=True)
         subprocess.run(py+['scripts.catalogue'],cwd=back,env=env,check=True)
         c.get_default_database().worker_state.delete_one({'_id':'worker'})
         print('Starting the API, the feedback worker and the web app...')
@@ -93,7 +94,7 @@ def start():
                     status = c.get_default_database().worker_state.find_one({'_id':'worker'}) or {}
                     state = (status.get('model'), status.get('search'))
                     if state == ('Ready', 'Ready') and status.get('heartbeat_at'):
-                        print('Ready for demonstration. Local feedback and search are online.')
+                        print('CSS Compass is ready. AI assessment and search are online.')
                         announced = 'Ready'
                     elif state != announced:
                         print('Feedback:', state[0] or 'Starting', '| Search:', state[1] or 'Starting')

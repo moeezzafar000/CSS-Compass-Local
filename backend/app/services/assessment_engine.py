@@ -85,10 +85,22 @@ def build_evaluation(
 ) -> dict[str, Any]:
     """The evaluation document for the attempt's next revision (pure apart from `now`)."""
     items = assessment_rules.grade_attempt(attempt, after_item, final_try)
-    status, overall = assessment_rules.summarise(items)
+    # A fully answered choice section excludes the options the student did not select.
+    omitted = set()
+    responses = {r["question_id"]: r for r in attempt.get("responses") or []}
+    for section in (attempt.get("paper") or {}).get("sections", []):
+        if section["compulsory"]:
+            continue
+        ids = set(section["question_ids"])
+        chosen = {qid for qid in ids if responses.get(qid, {}).get("selected_option_id") is not None
+                  or (responses.get(qid, {}).get("answer_text") or "").strip()}
+        if len(chosen) == section["attempt"]:
+            omitted.update(ids - chosen)
+    counted = [i for i in items if i["question_id"] not in omitted]
+    status, overall = assessment_rules.summarise(counted)
     # Journal entries are excluded from ordinary practice totals. In a timed
     # paper an unscored supplement represents required written marks.
-    if attempt.get("paper") and any(i.get("item_status")==assessment_rules.NOT_MARKED for i in items):
+    if attempt.get("paper") and any(i.get("item_status")==assessment_rules.NOT_MARKED for i in counted):
         status, overall = "COMPLETED_PARTIAL", None
     return {
         "attempt_id": attempt["_id"],

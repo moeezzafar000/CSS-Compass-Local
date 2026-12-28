@@ -19,7 +19,8 @@ const ITEM = {
   paper_url: 'https://www.fpsc.gov.pk/papers/pa-2016.pdf',
   paper_kind: 'FPSC',
   word_limit: 600,
-  notice: 'Written by the project (by an AI, not checked by a subject expert). No mark is given.',
+  notice:
+    'Written by the project (by an AI, not checked by a subject expert). AI scoring is formative.',
 }
 const ATTEMPT = {
   id: 'b'.repeat(24),
@@ -40,7 +41,7 @@ const ATTEMPT = {
       options: null,
       max_mark: 20,
       word_limit: 600,
-      marking_mode: 'UNMARKED',
+      marking_mode: 'AI_ESTIMATE',
     },
   ],
   responses: [],
@@ -50,7 +51,7 @@ const ATTEMPT = {
 }
 
 describe('writing practice', () => {
-  it('says nothing is marked, links the paper and starts one question', async () => {
+  it('explains AI estimates, links the paper and starts one question', async () => {
     const fetchMock = mockApi({
       'GET /me': () => json(ME),
       'GET /subjects': () => json({ items: [] }),
@@ -61,14 +62,14 @@ describe('writing practice', () => {
       [`GET /attempts/${ATTEMPT.id}`]: () => json(ATTEMPT),
     })
     renderApp('/practice/writing')
-    expect(await screen.findByText('No mark and no AI feedback')).toBeInTheDocument()
+    expect(await screen.findByText('AI practice marks')).toBeInTheDocument()
     expect(await screen.findByText(ITEM.label)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Original paper/ })).toHaveAttribute(
       'href',
       ITEM.paper_url,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Write an answer' }))
-    expect(await screen.findByText(/there is no mark and no AI feedback/)).toBeInTheDocument()
+    expect(await screen.findByText(/AI practice marks reflect/)).toBeInTheDocument()
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')!
     expect(JSON.parse(post[1]!.body as string)).toMatchObject({
       mode: 'QUESTION_BANK',
@@ -77,7 +78,9 @@ describe('writing practice', () => {
     })
   })
 
-  it('describes an unmarked question before submission', () => {
-    expect(markingNote({ type: 'DESCRIPTIVE', marking_mode: 'UNMARKED' })).toMatch(/no mark/)
+  it('describes AI scoring before submission', () => {
+    expect(markingNote({ type: 'DESCRIPTIVE', marking_mode: 'AI_ESTIMATE' })).toMatch(
+      /AI practice marks/,
+    )
   })
 })

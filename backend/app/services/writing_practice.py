@@ -1,4 +1,4 @@
-"""M03 writing practice from past papers (D60): list the unmarked practice questions.
+"""M03 writing practice from past papers (D60): list practice questions for formative scoring.
 
 Each is written in the project's own words from a reviewed summary of a past-paper question, and
 labelled with the paper it is based on. It is not the paper's wording, it has no marking points,
@@ -16,9 +16,9 @@ from app.schemas.writing_practice import WritingPracticeItem, WritingPracticeQue
 
 NOTICE = (
     "Written by the project (by an AI, not checked by a subject expert) from a summary of the "
-    "paper's question; it is not the exact FPSC wording. No mark and no AI feedback are given."
+    "paper's question; it is not the exact FPSC wording. AI practice marks estimate relevance and development."
 )
-_THIRD_PARTY = " (from a third-party copy, not confirmed by FPSC)"
+_THIRD_PARTY = " (external archive, not confirmed by FPSC)"
 
 
 def _label(row: dict[str, Any], subject_name: str) -> str:

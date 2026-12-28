@@ -498,7 +498,7 @@ def evaluate_answer(
 
     if prompt and all(c.status == ConceptStatus.NOT_DETECTED for c in results):
         return _guidance_only(parsed, [answer_checks.Finding(
-            "off_topic", "I could not connect the answer to this question. State your position and give an example, or request a review for a different argument."
+            "off_topic", "I could not connect the answer to this question. State your position and give an example, then connect it to the question."
         )], config)
     reasons = _abstention_reasons(parsed, results, notes, config)
     if reasons:

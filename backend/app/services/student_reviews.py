@@ -59,10 +59,10 @@ def request(user: ObjectId, attempt_id: str, question_id: str) -> Row:
     if (
         not item
         or item.type == "MCQ"
-        or item.mark is not None
+        or (item.mark is not None and item.type not in ("DESCRIPTIVE", "ANALYTICAL", "COMPREHENSION"))
         or not (item.answer_text or "").strip()
     ):
-        raise AppError(422, "INVALID_ANSWER", "Select a submitted, unscored written answer.")
+        raise AppError(422, "INVALID_ANSWER", "Select a submitted written answer.")
     aid = content_common.parse_id(attempt_id)
     attempt = attempts.find_owned(aid, user)
     if not attempt:

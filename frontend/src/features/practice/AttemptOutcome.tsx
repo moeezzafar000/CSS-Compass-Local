@@ -33,7 +33,7 @@ function Step({
   note?: string
 }) {
   return (
-    <li className="flex gap-3">
+    <li className="flex flex-wrap gap-3">
       <span aria-hidden="true">{failed ? '✕' : done ? '✓' : '…'}</span>
       <span>
         <span className="block font-medium text-heading">{title}</span>
@@ -103,7 +103,7 @@ export function AttemptOutcome({
           {marked &&
           data.items.length > 0 &&
           data.items.every((i) => i.mark === null && i.type !== 'MCQ' && i.type !== 'SHORT') ? (
-            <p className="text-muted">Writing saved. This exercise has no automatic score.</p>
+            <p className="text-muted">Writing saved. See the assessment details below.</p>
           ) : (
             marked && (
               <>
@@ -114,7 +114,9 @@ export function AttemptOutcome({
                 </p>
                 <p className="text-sm text-muted">
                   {data.items.filter((i) => i.mark !== null).length} of {data.items.length}{' '}
-                  questions scored. Unscored answers do not count as zero.
+                  questions scored.{' '}
+                  {data.items.some((i) => i.mark !== null && !['MCQ', 'SHORT'].includes(i.type)) &&
+                    'Written marks are AI practice estimates.'}
                 </p>
                 {data.status === 'COMPLETED_PARTIAL' && (
                   <p className="text-muted">
@@ -130,7 +132,7 @@ export function AttemptOutcome({
               appear under My attempts when ready.
             </p>
           )}
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <ButtonLink to="/practice/history" variant="secondary">
               My attempts
             </ButtonLink>

@@ -43,12 +43,12 @@ HUMAN_TYPES = frozenset({"ESSAY", "PRECIS"})
 
 
 def marking_mode_for(question_type: str) -> str:
-    """AUTOMATIC (key match), FEEDBACK_ONLY (concept feedback, no mark) or REVIEWER (checks
+    """AUTOMATIC (key match), AI_ESTIMATE (formative marks) or REVIEWER (checks
     only, no automatic mark)."""
     if question_type in HUMAN_TYPES:
         return "REVIEWER"
     if question_type in SEMANTIC_TYPES:
-        return "FEEDBACK_ONLY"
+        return "AI_ESTIMATE"
     return "AUTOMATIC"
 
 
@@ -62,7 +62,7 @@ LEGACY_MODES = {"ESSAY": frozenset({SEMANTIC_MODE}), "PRECIS": frozenset({SEMANT
 
 
 def assessment_mode_for(question_type: str) -> str:
-    """OBJECTIVE (key or rule marking), SEMANTIC (concept feedback, no mark) or REVIEWER
+    """OBJECTIVE (key or rule marking), SEMANTIC (formative marks) or REVIEWER
     (task checks only; a person gives the mark)."""
     if question_type in HUMAN_TYPES:
         return REVIEWER_MODE

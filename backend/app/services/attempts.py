@@ -177,10 +177,10 @@ def _question(snapshot: dict[str, Any]) -> AttemptQuestion:
         # The limit that is enforced on save, so the screen never promises more than the
         # server accepts. The snapshot itself keeps the question's own value.
         word_limit=writing_rules.effective_word_limit(snapshot["type"], snapshot.get("word_limit")),
-        # Past-paper writing practice (D60) is saved but never assessed.
-        marking_mode="UNMARKED"
-        if snapshot.get("practice_only")
-        else writing_rules.marking_mode_for(snapshot["type"]),
+        marking_mode=(
+            "UNMARKED" if snapshot.get("practice_only") and snapshot["type"] in writing_rules.HUMAN_TYPES
+            else writing_rules.marking_mode_for(snapshot["type"])
+        ),
         numeric=snapshot["type"] == "SHORT" and assessment_rules.numeric_key(snapshot.get("key")),
     )
 

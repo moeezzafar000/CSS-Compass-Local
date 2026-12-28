@@ -99,7 +99,7 @@ function Actions({ material }: { material: MaterialDetail }) {
           rel="noopener noreferrer"
           className={buttonClass('primary')}
         >
-          Open local PDF
+          Open PDF
         </a>
       )}
       {material.canonical_url && (

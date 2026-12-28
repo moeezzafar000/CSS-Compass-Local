@@ -234,7 +234,7 @@ def test_reopening_shows_the_same_limits_and_the_marking_mode(client, signed_in,
     }
     assert modes == {
         "mcq": "AUTOMATIC",
-        "descriptive": "FEEDBACK_ONLY",
+        "descriptive": "AI_ESTIMATE",
         "essay": "REVIEWER",
         "precis": "REVIEWER",
     }
