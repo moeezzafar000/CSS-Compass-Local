@@ -17,7 +17,7 @@ from app.schemas.study import (
     TopicOut,
     TopicQuery,
 )
-from app.services import content_common, materials
+from app.services import content_common, local_papers, materials
 
 router = APIRouter(tags=["study material"])
 
@@ -60,3 +60,22 @@ def local_paper(resource_id: str, auth: CurrentUser, request: Request) -> Respon
         media_type="application/pdf",
         headers={"Cache-Control": "private, no-store", "Content-Disposition": "inline"},
     )
+
+
+@router.get("/reading-files")
+def reading_files(auth: CurrentUser, request: Request) -> list[str]:
+    if not request.client or request.client.host not in {"127.0.0.1", "::1"}:
+        return []
+    return [key for key, entry in local_papers.references().items() if local_papers.pinned(entry)]
+
+
+@router.get("/reading-files/{key}", response_class=Response)
+def reading_file(key: str, auth: CurrentUser, request: Request) -> Response:
+    entry = local_papers.references().get(key)
+    if not entry or not request.client or request.client.host not in {"127.0.0.1", "::1"}:
+        raise content_common.not_found()
+    data = local_papers.pinned(entry)
+    if not data:
+        raise content_common.not_found()
+    return Response(content=data, media_type="application/pdf",
+                    headers={"Cache-Control": "private, no-store", "Content-Disposition": "inline"})

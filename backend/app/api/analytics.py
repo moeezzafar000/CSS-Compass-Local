@@ -19,6 +19,7 @@ router = APIRouter(tags=["analytics"])
 
 @router.get("/me/analytics", response_model_exclude={
     "by_method": {"semantic": {"mean_coverage", "scale"}},
+    "by_subject": {"__all__": {"by_method": {"semantic": {"mean_coverage", "scale"}}}},
     "over_time": {"__all__": {"config_note"}},
 })
 def read_my_analytics(

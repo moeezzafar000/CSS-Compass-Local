@@ -2,10 +2,18 @@
 import type { ContentStatus, QuestionType } from './admin'
 import { apiGet } from './client'
 
-export type MethodFamily = 'OBJECTIVE' | 'REVIEWER' | 'SEMANTIC'
+export type MethodFamily = 'OBJECTIVE' | 'REVIEWER' | 'SEMANTIC' | 'PROMPT'
 export type TopicLabel = 'NEEDS_PRACTICE' | 'DEVELOPING' | 'STRONG' | 'INSUFFICIENT_EVIDENCE'
 
+export interface WritingTotals {
+  count: number
+  earned: number
+  possible: number
+  pct: number | null
+}
 export interface ByMethod {
+  guided?: WritingTotals
+  prompt?: WritingTotals
   objective: { attempted: number; correct: number; pct: number | null; scale: string }
   semantic: { evaluated: number; mean_coverage: number | null; scale: string }
   reviewer: { reviewed: number; pending: number; mean_pct: number | null; scale: string }
@@ -33,13 +41,16 @@ export interface TypeRow {
 export interface TrendPoint {
   /** The Monday of an Asia/Karachi week, "2026-12-07". */
   week: string
-  method_family: 'OBJECTIVE' | 'REVIEWER'
+  method_family: MethodFamily
   n: number
   pct: number
   config_note: 'RUBRIC_CHANGED' | null
 }
 
 export interface MyAnalytics {
+  attempts?: number
+  answers?: number
+  by_subject?: { subject_id: string; by_method: ByMethod }[]
   by_method: ByMethod
   by_topic: TopicRow[]
   by_type: TypeRow[]

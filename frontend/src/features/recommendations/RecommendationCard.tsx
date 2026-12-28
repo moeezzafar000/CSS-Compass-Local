@@ -29,45 +29,89 @@ export function RecommendationCard({
   const tag = LABELS[item.label ?? 'NONE']
   const [lead] = item.resources
   const where = [item.subject_name, item.topic_name].filter(Boolean).join(' · ')
+  const primary = position === 1
   return (
-    <Card className="space-y-3">
-      <div className="flex items-center gap-3">
-        <span className="font-serif text-xl text-muted">{position}.</span>
-        <h3 className="flex-1">
-          {lead ? (
-            <Link to={resourceLink(lead)} className="underline underline-offset-2">
-              {lead.title}
-            </Link>
-          ) : (
-            (item.topic_name ?? 'Suggested topic')
-          )}
-        </h3>
+    <Card className={'min-w-0 space-y-4 ' + (primary ? 'study-priority' : '')}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="eyebrow">{primary ? 'Start here' : 'Next · ' + position}</p>
         <Badge tone={tag.tone}>{tag.text}</Badge>
       </div>
-      {where && <p className="text-[13px] text-muted">{where}</p>}
-      <p>Why: {whyText(item)}</p>
-      <ul className="space-y-1 text-[15px]">
-        {item.resources.map((resource, index) => (
-          <li key={resource.id} className="flex flex-wrap items-center gap-2">
-            <Badge>{titleCase(resource.type)}</Badge>
-            {index > 0 && (
-              <Link to={resourceLink(resource)} className="underline underline-offset-2">
-                {resource.title}
+      <div className={primary ? 'grid gap-5 lg:grid-cols-2' : 'space-y-4'}>
+        <div className="space-y-3">
+          <h3 className={primary ? 'text-3xl' : 'text-xl'}>
+            {item.topic_name ?? 'Suggested topic'}
+          </h3>
+          <p className="text-sm text-muted">{where}</p>
+          <p className="text-[15px] leading-relaxed">{whyText(item)}</p>
+        </div>
+        <div className="space-y-3 rounded-xl bg-sage/60 p-4">
+          {lead && (
+            <>
+              <p className="eyebrow">
+                {lead.type === 'VIDEO' ? 'Watch' : 'Read'} first · {titleCase(lead.type)}{' '}
+                {lead.year}
+              </p>
+              <Link
+                to={resourceLink(lead)}
+                className="block font-semibold text-heading underline underline-offset-4"
+              >
+                {lead.title}
               </Link>
+              {item.resources.length > 1 && (
+                <details>
+                  <summary className="cursor-pointer text-sm">
+                    More resources ({item.resources.length - 1})
+                  </summary>
+                  {item.resources.slice(1).map((resource) => (
+                    <Link
+                      key={resource.id}
+                      to={resourceLink(resource)}
+                      className="block py-1 text-sm underline"
+                    >
+                      {resource.title}
+                    </Link>
+                  ))}
+                </details>
+              )}
+            </>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {lead && (
+              <ButtonLink to={resourceLink(lead)} variant="secondary">
+                Open {lead.type === 'VIDEO' ? 'lecture' : 'material'}
+              </ButtonLink>
             )}
-            {resource.year && <span className="text-muted">{resource.year}</span>}
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-wrap items-center gap-3">
-        {lead && (
-          <ButtonLink to={resourceLink(lead)} variant="secondary">
-            Open {lead.type === 'VIDEO' ? 'lecture' : 'material'}
-          </ButtonLink>
-        )}
-        <ButtonLink to={practiceLink(item.practice)} variant="secondary">
-          Practise this topic
-        </ButtonLink>
+            {item.practice_available === false ? (
+              <>
+                <p className="text-sm text-muted">
+                  No quiz is available here yet. Draft a short argument and check it against the
+                  reading.
+                </p>
+                <ButtonLink
+                  to={
+                    '/assistant?subject=' +
+                    item.subject_id +
+                    '&topic=' +
+                    item.topic_id +
+                    '&mode=IMPROVE'
+                  }
+                >
+                  Review my draft
+                </ButtonLink>
+              </>
+            ) : (
+              <ButtonLink to={practiceLink(item.practice)}>Practise this topic</ButtonLink>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2">
+        <Link
+          to={'/assistant?subject=' + item.subject_id + '&topic=' + item.topic_id}
+          className="text-sm font-medium text-action underline"
+        >
+          Ask about this topic
+        </Link>
         <Button variant="ghost" onClick={onDismiss}>
           Not now
         </Button>

@@ -51,6 +51,8 @@ export interface Suggestion {
 
 export interface Guidance {
   lead?: string
+  lead_citation?: Citation
+  support?: OutlinePoint[]
   status: 'OK' | 'NO_CONTEXT'
   mode: GuidanceMode
   output_label: 'Retrieved guidance'

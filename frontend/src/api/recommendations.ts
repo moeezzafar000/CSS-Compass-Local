@@ -26,6 +26,7 @@ export interface PracticeHint {
 }
 
 export interface RecommendationItem {
+  practice_available?: boolean | null
   topic_id: string
   topic_name: string | null
   subject_id: string

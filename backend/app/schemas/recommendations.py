@@ -88,6 +88,7 @@ class PracticeHint(BaseModel):
 
 
 class RecommendationItem(BaseModel):
+    practice_available: bool | None = None
     topic_id: str
     topic_name: str | None = None  # null only if the topic row has gone
     subject_id: str

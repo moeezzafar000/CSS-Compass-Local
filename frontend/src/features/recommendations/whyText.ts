@@ -11,12 +11,22 @@ type WhyInput = Pick<
 /** The plain-language "why", built only from numbers the server returned (or stored). */
 export function whyText(item: WhyInput): string {
   if (item.method === null) {
-    return 'This topic is in the syllabus and you have no marked practice on it yet.'
+    return 'You have no marked practice on it yet from objective questions or a reviewer. This suggestion follows syllabus order. Read the material and recall the main idea without looking.'
   }
   const questions = `${item.evidence_count} ${item.evidence_count === 1 ? 'question' : 'questions'}`
   const type = item.focus_question_type ? `${titleCase(item.focus_question_type)} ` : ''
   if (item.label === 'INSUFFICIENT_EVIDENCE') {
-    return `You have ${questions} with ${type}${METHOD_TEXT[item.method]} here. We need at least 3 before judging this topic.`
+    return `You have ${questions} with ${type}${METHOD_TEXT[item.method]} here. Try another distinct question. A topic label needs three.`
   }
+  if (item.label === 'STRONG')
+    return 'You have a strong record here. Test recall with a fresh question.'
+  if (item.label === 'DEVELOPING')
+    return (
+      'Your ' +
+      METHOD_TEXT[item.method] +
+      ' across ' +
+      questions +
+      ' show developing understanding. Review one missed point and apply it to a new question.'
+    )
   return `Your latest ${type}${METHOD_TEXT[item.method]} on ${questions} suggest this topic is worth revisiting. Try one example, then practise again.`
 }

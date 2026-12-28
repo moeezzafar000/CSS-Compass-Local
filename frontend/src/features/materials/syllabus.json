@@ -1,0 +1,364 @@
+{
+  "index": [
+    {
+      "name": "Revised Scheme of CSS Competitive Examination",
+      "pages": "01-03",
+      "page": 4
+    },
+    {
+      "name": "English Essay",
+      "pages": "04",
+      "page": 7
+    },
+    {
+      "name": "English (Precis and Composition)",
+      "pages": "05-06",
+      "page": 8
+    },
+    {
+      "name": "General Science & Ability",
+      "pages": "07-09",
+      "page": 10
+    },
+    {
+      "name": "Current Affairs",
+      "pages": "10-11",
+      "page": 13
+    },
+    {
+      "name": "Pakistan Affairs",
+      "pages": "12-14",
+      "page": 15
+    },
+    {
+      "name": "Islamic Studies",
+      "pages": "15-19",
+      "page": 18
+    },
+    {
+      "name": "Comparative Study of Major Religions (For non Muslims)",
+      "pages": "20-22",
+      "page": 23
+    },
+    {
+      "name": "Accountancy & Auditing",
+      "pages": "23-27",
+      "page": 26
+    },
+    {
+      "name": "Agriculture & Forestry",
+      "pages": "28-29",
+      "page": 31
+    },
+    {
+      "name": "Anthropology",
+      "pages": "30-33",
+      "page": 33
+    },
+    {
+      "name": "Applied Mathematics",
+      "pages": "34-35",
+      "page": 37
+    },
+    {
+      "name": "Arabic",
+      "pages": "36-38",
+      "page": 39
+    },
+    {
+      "name": "Balochi",
+      "pages": "39-40",
+      "page": 42
+    },
+    {
+      "name": "Botany",
+      "pages": "41-43",
+      "page": 44
+    },
+    {
+      "name": "British History",
+      "pages": "44-46",
+      "page": 47
+    },
+    {
+      "name": "Business Administration",
+      "pages": "47-50",
+      "page": 50
+    },
+    {
+      "name": "Chemistry",
+      "pages": "51-55",
+      "page": 54
+    },
+    {
+      "name": "Computer Science",
+      "pages": "56-59",
+      "page": 59
+    },
+    {
+      "name": "Constitutional Law",
+      "pages": "60-61",
+      "page": 63
+    },
+    {
+      "name": "Criminology",
+      "pages": "62-64",
+      "page": 65
+    },
+    {
+      "name": "Economics",
+      "pages": "65-67",
+      "page": 68
+    },
+    {
+      "name": "English Literature",
+      "pages": "68-69",
+      "page": 71
+    },
+    {
+      "name": "Environmental Science",
+      "pages": "70-72",
+      "page": 73
+    },
+    {
+      "name": "European History",
+      "pages": "73-75",
+      "page": 76
+    },
+    {
+      "name": "Gender Studies",
+      "pages": "76-78",
+      "page": 79
+    },
+    {
+      "name": "Geography",
+      "pages": "79-81",
+      "page": 82
+    },
+    {
+      "name": "Geology",
+      "pages": "82-85",
+      "page": 85
+    },
+    {
+      "name": "Governance & Public Policies",
+      "pages": "86-89",
+      "page": 89
+    },
+    {
+      "name": "History of Pakistan & India",
+      "pages": "90-91",
+      "page": 93
+    },
+    {
+      "name": "History of USA",
+      "pages": "92-93",
+      "page": 95
+    },
+    {
+      "name": "International Law",
+      "pages": "94-95",
+      "page": 97
+    },
+    {
+      "name": "International Relations",
+      "pages": "96-99",
+      "page": 99
+    },
+    {
+      "name": "Islamic History & Culture",
+      "pages": "100-103",
+      "page": 103
+    },
+    {
+      "name": "Journalism and Mass Communication",
+      "pages": "104-107",
+      "page": 107
+    },
+    {
+      "name": "Law",
+      "pages": "108",
+      "page": 111
+    },
+    {
+      "name": "Mercantile Law",
+      "pages": "109-112",
+      "page": 112
+    },
+    {
+      "name": "Muslim Law & Jurisprudence",
+      "pages": "113-114",
+      "page": 116
+    },
+    {
+      "name": "Pashto",
+      "pages": "115-118",
+      "page": 118
+    },
+    {
+      "name": "Persian",
+      "pages": "119-124",
+      "page": 122
+    },
+    {
+      "name": "Philosophy",
+      "pages": "125",
+      "page": 128
+    },
+    {
+      "name": "Physics",
+      "pages": "126-127",
+      "page": 129
+    },
+    {
+      "name": "Political Science",
+      "pages": "128-131",
+      "page": 131
+    },
+    {
+      "name": "Psychology",
+      "pages": "132-133",
+      "page": 135
+    },
+    {
+      "name": "Public Administration",
+      "pages": "134-136",
+      "page": 137
+    },
+    {
+      "name": "Punjabi",
+      "pages": "137-138",
+      "page": 140
+    },
+    {
+      "name": "Pure Mathematics",
+      "pages": "139-140",
+      "page": 142
+    },
+    {
+      "name": "Sindhi",
+      "pages": "141-144",
+      "page": 144
+    },
+    {
+      "name": "Sociology",
+      "pages": "145-146",
+      "page": 148
+    },
+    {
+      "name": "Statistics",
+      "pages": "147-149",
+      "page": 150
+    },
+    {
+      "name": "Town Planning & Urban Management",
+      "pages": "150-151",
+      "page": 153
+    },
+    {
+      "name": "Urdu Literature",
+      "pages": "152-153",
+      "page": 155
+    },
+    {
+      "name": "Zoology",
+      "pages": "154-155",
+      "page": 157
+    }
+  ],
+  "papers": [
+    {
+      "year": "2026",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2026.pdf",
+      "official": false
+    },
+    {
+      "year": "2025",
+      "url": "https://www.fpsc.gov.pk/uploads/content/1781593163482_COMARATIVE_ST._NM_.pdf",
+      "official": true
+    },
+    {
+      "year": "2024",
+      "url": "https://www.fpsc.gov.pk/uploads/content/1783311821217_COMARATIVE_ST._NM_.pdf",
+      "official": true
+    },
+    {
+      "year": "2023",
+      "url": "https://www.fpsc.gov.pk/uploads/content/1783316307516_Comparitive_Studies._NM.pdf",
+      "official": true
+    },
+    {
+      "year": "2022",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2022.pdf",
+      "official": false
+    },
+    {
+      "year": "2021",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2021.pdf",
+      "official": false
+    },
+    {
+      "year": "2020",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2020.pdf",
+      "official": false
+    },
+    {
+      "year": "2019",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2019.pdf",
+      "official": false
+    },
+    {
+      "year": "2018",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2018.pdf",
+      "official": false
+    },
+    {
+      "year": "2017",
+      "url": "https://centralsuperiorservices.com/wp-content/uploads/2026/08/Comparative-Studies-2017.pdf",
+      "official": false
+    }
+  ],
+  "books": [
+    {
+      "title": "Approaches to the Study of Religion",
+      "author": "Peter Connolly (ed.)"
+    },
+    {
+      "title": "The Penguin Handbook of the World's Living Religions",
+      "author": "John R. Hinnells (ed.)"
+    },
+    {
+      "title": "Dunya kay Baray Mazahib (Urdu)",
+      "author": "Imad-ul-Hasan Azad Faruqi"
+    },
+    {
+      "title": "Hinduism: A Short Introduction",
+      "author": "Klaus K. Klostermaier"
+    },
+    {
+      "title": "Exploring Buddhism",
+      "author": "Christmas Humphreys"
+    },
+    {
+      "title": "Judaism: A Short Introduction",
+      "author": "Lavinia & Dan Cohn-Sherbok"
+    },
+    {
+      "title": "Christianity: An Introduction",
+      "author": "Alister E. McGrath"
+    },
+    {
+      "title": "The Messenger: The Meanings of the Life of Muhammad",
+      "author": "Tariq Ramadan"
+    },
+    {
+      "title": "Ideals and Realities of Islam",
+      "author": "Seyyed Hossein Nasr"
+    },
+    {
+      "title": "Towards Understanding Islam",
+      "author": "Abul A'la Mawdudi"
+    }
+  ],
+  "url": "https://fpsc.gov.pk/assets/media/2024-10-22-01-45-26-Syllabus_for_CE-2016_and_onwards.pdf"
+}

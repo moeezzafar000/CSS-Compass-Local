@@ -22,12 +22,14 @@ INDEX_DECIMALS = 4
 OBJECTIVE = MethodGroup.OBJECTIVE.value
 REVIEWER = MethodGroup.REVIEWER.value
 SEMANTIC = "SEMANTIC"
+PROMPT = "PROMPT"
 # The marking methods come from the shared evidence rule; M12 also counts the advisory one.
 METHOD_FAMILIES = {
     **{method: group.value for method, group in METHOD_GROUPS.items()},
     "SEMANTIC_FEEDBACK": SEMANTIC,
+    "PROMPT_ESTIMATE": PROMPT,
 }
-_FAMILY_ORDER = {OBJECTIVE: 0, REVIEWER: 1, SEMANTIC: 2}
+_FAMILY_ORDER = {OBJECTIVE: 0, REVIEWER: 1, SEMANTIC: 2, PROMPT: 3}
 RUBRIC_CHANGED = "RUBRIC_CHANGED"
 
 
@@ -49,9 +51,9 @@ class ResultRow:
 
     @property
     def scored(self) -> bool:
-        """Has an examination-style mark. A semantic index is never one."""
+        """Has a numeric mark or practice estimate. A semantic index is never one."""
         return (
-            self.family in (OBJECTIVE, REVIEWER)
+            self.family in (OBJECTIVE, REVIEWER, SEMANTIC, PROMPT)
             and self.mark is not None
             and self.max_mark is not None
             and self.max_mark > 0
@@ -102,6 +104,16 @@ def method_totals(rows: Iterable[ResultRow]) -> dict[str, dict[str, float | int 
         r.coverage_index for r in rows if r.family == SEMANTIC and r.coverage_index is not None
     ]
     return {
+        **{
+            name: {
+                "count": len(group),
+                "earned": sum(min(max(r.mark, 0), r.max_mark) for r in group),
+                "possible": sum(r.max_mark for r in group),
+                "pct": marks_pct(group),
+            }
+            for name, family in (("guided", SEMANTIC), ("prompt", PROMPT))
+            for group in [[r for r in rows if r.family == family and r.scored]]
+        },
         "objective": {
             "attempted": len(objective),
             "correct": sum(1 for r in objective if r.mark >= r.max_mark),

@@ -4,6 +4,8 @@ export interface TrendRow {
   week: string
   OBJECTIVE?: number
   REVIEWER?: number
+  SEMANTIC?: number
+  PROMPT?: number
 }
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000

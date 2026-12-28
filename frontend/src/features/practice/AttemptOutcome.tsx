@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
+import { useEffect } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { getAttemptResults } from '@/api/attempts'
 import type { PaperLayout } from '@/api/mockPapers'
@@ -67,6 +68,10 @@ export function AttemptOutcome({
   })
   const data = query.data
   const marked = data?.status === 'COMPLETED' || data?.status === 'COMPLETED_PARTIAL'
+  const client = useQueryClient()
+  useEffect(() => {
+    if (marked) void client.invalidateQueries({ queryKey: ['me'] })
+  }, [client, marked, attemptId])
   const failed = data?.status === 'EVALUATION_FAILED'
 
   return (

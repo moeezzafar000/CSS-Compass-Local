@@ -5,7 +5,7 @@ export function ChartCard({ title, children }: { title: string; children: ReactN
   return (
     <section
       aria-labelledby={id}
-      className="space-y-3 rounded-lg border border-line bg-surface p-4"
+      className="min-w-0 space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5"
     >
       <h2 id={id} className="text-xl">
         {title}

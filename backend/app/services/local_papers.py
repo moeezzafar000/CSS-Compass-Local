@@ -17,10 +17,7 @@ def manifest():
 
 
 def read(document):
-    folder = os.environ.get("COMPASS_LOCAL_PAPERS")
-    if not folder or document.get("type") != "PAPER" or not document.get("paper_tags"):
-        return None
-    if get_settings().mongodb_uri != "mongodb://127.0.0.1:27017/css_compass_moeez_pilot":
+    if document.get("type") != "PAPER" or not document.get("paper_tags"):
         return None
     subject = subjects.find_by_id(document["subject_id"])
     entry = manifest().get((subject["code"], document["year"])) if subject else None
@@ -28,9 +25,34 @@ def read(document):
         "/" + entry["file"].removeprefix("fpsc_")
     ):
         return None
+    return pinned(entry)
+
+
+@lru_cache
+def references():
+    path = Path(__file__).resolve().parents[3] / "data/catalogue/reading-files.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def pinned(entry):
+    folder = os.environ.get("COMPASS_LOCAL_PAPERS")
+    if not folder:
+        return None
+    if get_settings().mongodb_uri not in {
+        "mongodb://127.0.0.1:27017/css_compass_moeez_pilot",
+        "mongodb://127.0.0.1:27129/css_compass_fyp_local",
+    } and not (os.environ.get("COMPASS_REHEARSAL") == "1"
+               and get_settings().mongodb_uri.startswith("mongodb://127.0.0.1:")
+               and get_settings().mongodb_uri.endswith("/compass_test")):
+        return None
     try:
-        root = Path(folder).resolve(strict=True)
-        path = (root / entry["file"]).resolve(strict=True)
+        candidate = Path(folder) / entry["file"]
+        if entry["file"] == "syllabus.pdf" and not candidate.exists():
+            if not os.environ.get("COMPASS_SYLLABUS"):
+                return None
+            candidate = Path(os.environ["COMPASS_SYLLABUS"])
+        root = candidate.parent.resolve(strict=True)
+        path = candidate.resolve(strict=True)
         if path.parent != root or path.stat().st_size > 32 * 1024 * 1024:
             return None
         data = path.read_bytes()

@@ -124,7 +124,7 @@ def _respond(
     subject_code = subject["code"] if subject else None
     template = outline_templates.for_subject(subject_code)
     hits = result.hits
-    points = _key_points(request.query, hits, encoder) if hits else []
+    points = _key_points(request.query, hits, encoder, ranked=request.mode is GuidanceMode.EXPLAIN) if hits else []
     outline = None
     suggestions: list[Suggestion] = []
     if request.mode is not GuidanceMode.EXPLAIN:
@@ -157,6 +157,7 @@ def _respond(
             subject_id=str(topic["subject_id"]),
             subject_name=subject["name"] if subject else None,
         ),
+        highlights=points[:2] if request.mode is GuidanceMode.EXPLAIN else [],
         passages=[_passage(hit) for hit in hits],
         citations=[_citation(hit, hit.start, hit.end) for hit in hits],
         outline=outline,
@@ -207,31 +208,105 @@ def _encode(encoder: SentenceEncoder, texts: list[str]) -> np.ndarray:
 
 
 def _key_points(
-    query: str, hits: list[retrieval.Hit], encoder: SentenceEncoder
+    query: str, hits: list[retrieval.Hit], encoder: SentenceEncoder, *, ranked: bool = False
 ) -> list[OutlinePoint]:
     """For each passage, the sentences closest to the query, copied with body offsets."""
     candidates: list[tuple[int, int, int, str]] = []  # hit index, start, end, text
     for n, hit in enumerate(hits):
         for sentence in analyse(hit.excerpt).sentences:
             for start, end in _lines(hit.excerpt, sentence.start, sentence.end):
-                candidates.append((n, start, end, hit.excerpt[start:end]))
+                text = hit.excerpt[start:end]
+                if text.endswith("?") or "https://" in text or text.startswith("Study guide"):
+                    continue
+                candidates.append((n, start, end, text))
     if not candidates:
         return []
     query_vectors = _encode(encoder, _units(query, encoder))
     scores = (_encode(encoder, [c[3] for c in candidates]) @ query_vectors.T).max(axis=1)
-    chosen: dict[int, list[int]] = {}  # passage -> its best candidates
-    for i in sorted(range(len(candidates)), key=lambda i: float(scores[i]), reverse=True):
-        picks = chosen.setdefault(candidates[i][0], [])
-        # The best sentence always counts; more only if they also reach the threshold.
-        if not picks or (len(picks) < POINTS_PER_PASSAGE and scores[i] >= POINT_FOUND_AT):
-            picks.append(i)
-    points = []
-    for n in sorted(chosen):  # passages in retrieval rank, sentences in text order
+    # Sentence similarity alone misses pronouns in answers such as "It asked ...".
+    # Use the passage score and nearest section heading for context, within eligible hits.
+    words = set(retrieval.title_key(query).split())
+    wants_proposal = bool(words & {"demand", "demands", "demanded", "seek", "sought",
+                                  "arrangement", "propose", "proposal", "requested", "ask"})
+    wants_effect = bool(words & {"why", "matter", "significance", "impact", "important", "effects"})
+    wants_date = bool(words & {"when", "date", "year"})
+    terms = {w for w in words if len(w) >= 4} - {"what", "when", "which", "explain", "were", "does"}
+
+    def relevance(i):
+        n, start, _, text = candidates[i]
         hit = hits[n]
-        for i in sorted(chosen[n], key=lambda i: candidates[i][1]):
-            _, start, end, text = candidates[i]
-            citation = _citation(hit, hit.start + start, hit.start + end)
-            points.append(OutlinePoint(text=text, citation=citation))
+        tokens = set(retrieval.title_key(text).split())
+        headings = re.findall(r"^#+\s+(.+)$", hit.excerpt[:start], re.M)
+        heading = headings[-1].casefold() if headings else ""
+        weight = float(scores[i]) + 0.4 * hit.score + 0.05 * len(terms & tokens)
+        if wants_date or "who" in words:
+            if tokens & terms & {"moved", "adopted", "passed", "founded", "established", "signed"}:
+                weight += 0.38
+        if wants_proposal:
+            if tokens & {"asked", "demanded", "proposed", "urged", "requested", "sought"} or "called for" in text.casefold():
+                weight += 0.42
+            if "demand" in heading and tokens & {"asked", "demanded", "required", "proposed"}:
+                weight += 0.68
+            # Prefer the full proposal over a brief date or timeline entry.
+            if "demand" in heading and len(tokens) >= 12 and "asked" in tokens:
+                weight += 0.35
+            if "asked how" in text.casefold():
+                weight -= 0.40
+        if wants_effect:
+            if re.search(r"why|significance|impact|consequence", heading):
+                weight += 0.42
+            if tokens & {"therefore", "because", "result", "replaced", "led", "shifted"}:
+                weight += 0.35
+        if wants_date and re.search(r"\b[12]\d{3}\b", text):
+            weight += 0.28
+            if re.search(r"\b\d{1,2} [A-Z][a-z]+ \d{4}\b", text):
+                weight += 0.25
+        if "who" in words and re.search(r"\b[A-Z][a-z]+ [A-Z][a-z]+", text):
+            weight += 0.12
+        if "practice" in heading or "try it" in heading:
+            weight -= 0.35
+        return weight
+
+    picks = []
+    seen = []
+    counts = {}
+    weights = [relevance(i) for i in range(len(candidates))]
+    order = sorted(range(len(candidates)), key=weights.__getitem__, reverse=True)
+    # Retain distinct supporting points from the same section for an outline.
+    lead = candidates[order[0]]
+    for i in order:
+        n, start, _, text = candidates[i]
+        tokens = set(retrieval.title_key(text).split())
+        if any(len(tokens & other) / max(1, len(tokens | other)) >= 0.72 for other in seen):
+            continue
+        if counts.get(n, 0) >= POINTS_PER_PASSAGE:
+            continue
+        adjacent = (n == lead[0] and 0 <= start - lead[2] < 5
+                    and text.startswith(("It also ", "This ", "They also ", "As a result", "Therefore")))
+        if (wants_proposal and picks and not adjacent and n != lead[0]
+                and not (tokens & (terms - {"demand", "arrangement", "seek"}))):
+            continue
+        if wants_proposal and picks and "asked" in tokens and "asked" in seen[0] and len(tokens) < 12:
+            continue
+        if picks and not adjacent and scores[i] < POINT_FOUND_AT and weights[i] < 0.85:
+            continue
+        if picks and not adjacent and weights[i] < weights[picks[0]] - 0.64:
+            continue
+        seen.append(tokens)
+        if adjacent:
+            picks.insert(1, i)
+        else:
+            picks.append(i)
+        counts[n] = counts.get(n, 0) + 1
+        if len(picks) == 5:
+            break
+
+    points = []
+    for i in picks if ranked else sorted(picks):
+        n, start, end, text = candidates[i]
+        hit = hits[n]
+        citation = _citation(hit, hit.start + start, hit.start + end)
+        points.append(OutlinePoint(text=text, citation=citation))
     return points
 
 

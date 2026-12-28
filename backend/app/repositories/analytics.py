@@ -69,6 +69,7 @@ def result_rows_pipeline(
                         "$project": {
                             "_id": 0,
                             "submitted_at": 1,
+                            "subject_id": 1,
                             "snapshots.question_id": 1,
                             "snapshots.type": 1,
                             "snapshots.max_mark": 1,
@@ -84,6 +85,8 @@ def result_rows_pipeline(
             "$project": {
                 "_id": 0,
                 "item": "$result_items",
+                "attempt_id": "$_id",
+                "subject_id": "$attempt.subject_id",
                 "submitted_at": "$attempt.submitted_at",
                 "snapshot": {
                     "$arrayElemAt": [
@@ -109,6 +112,8 @@ def result_rows_pipeline(
             "$project": {
                 "submitted_at": 1,
                 "question_type": "$snapshot.type",
+                "attempt_id": 1,
+                "subject_id": 1,
                 "method": "$item.method",
                 "mark": "$item.mark",
                 "max_mark": {"$ifNull": ["$item.max_mark", "$snapshot.max_mark"]},

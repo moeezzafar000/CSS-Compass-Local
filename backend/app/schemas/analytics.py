@@ -47,7 +47,8 @@ class MyAnalyticsQuery(DateRangeQuery):
 class MethodFamily(StrEnum):
     OBJECTIVE = "OBJECTIVE"
     REVIEWER = "REVIEWER"
-    SEMANTIC = "SEMANTIC"  # advisory: counted as activity, never as marks
+    SEMANTIC = "SEMANTIC"
+    PROMPT = "PROMPT"
 
 
 class ObjectiveTotals(BaseModel):
@@ -70,8 +71,18 @@ class ReviewerTotals(BaseModel):
     scale: str = "0-100 % of marks"
 
 
+class WritingTotals(BaseModel):
+    count: int
+    earned: float
+    possible: float
+    pct: float | None
+
+
 class ByMethod(BaseModel):
-    """Three methods, never combined (BR-08)."""
+    """Marks and estimates are weighted separately within each method."""
+
+    guided: WritingTotals
+    prompt: WritingTotals
 
     objective: ObjectiveTotals
     semantic: SemanticTotals
@@ -99,13 +110,21 @@ class TypeRow(BaseModel):
 
 class TrendPoint(BaseModel):
     week: date  # the Monday of an Asia/Karachi week
-    method_family: MethodGroup
+    method_family: MethodFamily
     n: int
     pct: float
     config_note: str | None
 
 
+class SubjectMarks(BaseModel):
+    subject_id: str
+    by_method: ByMethod
+
+
 class MyAnalyticsOut(BaseModel):
+    attempts: int
+    answers: int
+    by_subject: list[SubjectMarks]
     by_method: ByMethod
     by_topic: list[TopicRow]
     by_type: list[TypeRow]

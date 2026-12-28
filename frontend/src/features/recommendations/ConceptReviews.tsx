@@ -25,6 +25,9 @@ export function ConceptReviewCard({ review }: { review: ConceptReview }) {
         {[review.subject_name, `answered ${when(review.answered_at)}`].filter(Boolean).join(' · ')}
       </p>
       {review.question_prompt && <p className="text-[15px]">Question: {review.question_prompt}</p>}
+      <p className="text-sm font-medium">
+        Revisit the question, add one supported point and compare your revision with the feedback.
+      </p>
       <p className="text-[14px] text-muted">{review.message}</p>
       {review.resources.length > 0 ? (
         <ul className="space-y-1 text-[15px]">

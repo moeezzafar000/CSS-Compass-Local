@@ -14,7 +14,7 @@ function countText(done: number, available: number, noun: string, verb: string):
 
 function Row({ row }: { row: SubjectProgressRow }) {
   return (
-    <li className="space-y-1 py-3">
+    <li className="space-y-1 border-t border-line py-3">
       <Link
         to={`/study/subjects/${row.subject_id}`}
         className="font-medium text-heading underline underline-offset-2"
@@ -24,6 +24,16 @@ function Row({ row }: { row: SubjectProgressRow }) {
       <p className="text-[15px]">
         {countText(row.questions_attempted, row.questions_available, 'questions', 'attempted')}
       </p>
+      {row.questions_available > 0 && (
+        <div className="h-1.5 rounded-full bg-sage">
+          <div
+            className="h-full rounded-full bg-action"
+            style={{
+              width: Math.min(100, (row.questions_attempted / row.questions_available) * 100) + '%',
+            }}
+          />
+        </div>
+      )}
       <p className="text-[15px]">
         {countText(row.resources_opened, row.resources_available, 'resources', 'opened')}
       </p>
@@ -52,7 +62,7 @@ export function SubjectProgress() {
       )}
       {query.isSuccess && query.data.length > 0 && (
         <>
-          <ul className="divide-y divide-line">
+          <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 xl:grid-cols-3">
             {query.data.map((row) => (
               <Row key={row.subject_id} row={row} />
             ))}

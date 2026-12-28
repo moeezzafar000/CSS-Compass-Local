@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SelectField } from '@/components/ui/SelectField'
@@ -40,6 +41,12 @@ export function BooksPage() {
         title="Books and references"
         description="Search by title or author. Open a book to find a library copy, visit the publisher or read an open textbook."
       />
+      <Link
+        className="text-sm font-medium underline underline-offset-4"
+        to="/study/syllabus?paper=alternative"
+      >
+        Comparative Study of Major Religions · Papers and books
+      </Link>
       <form
         role="search"
         className="flex max-w-xl gap-2"

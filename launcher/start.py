@@ -11,7 +11,7 @@ uri = 'mongodb://127.0.0.1:27129/css_compass_fyp_local'
 env = dict(os.environ, COMPASS_REHEARSAL='1', MONGODB_URI=uri, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
     SEMANTIC_MODEL_ENABLED='true', OMP_NUM_THREADS='2', NEWS_FEED_URL=os.environ.get('NEWS_FEED_URL', ''), PYTHONUTF8='1',
     PYTHONDONTWRITEBYTECODE='', COMPASS_PRELOAD='1', COMPASS_API='http://127.0.0.1:8029',
-    PYTHONPATH=str(back/'.venv/Lib/site-packages'), COMPASS_LOCAL_PAPERS=str(store/'papers'),
+    PYTHONPATH=str(back/'.venv/Lib/site-packages'), COMPASS_LOCAL_PAPERS=os.getenv('COMPASS_LOCAL_PAPERS', str(store/'papers' if (store/'papers').is_dir() else Path('D:/FYP/Data'))),
     ALLOWED_ORIGINS=url+',http://127.0.0.1:8029', FILE_STORAGE_DIR=str(store/'files'),
     DELETION_LEDGER_COPY=str(store/'deletion-ledger.jsonl'))
 py = [sys._base_executable, '-u', '-m']
@@ -32,6 +32,10 @@ def spawn(args,cwd,log):
     with (base/log).open('ab') as f:
         return subprocess.Popen(args,cwd=cwd,env=env,stdout=f,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
 def start():
+    # Use the supplied, hash-pinned local syllabus if present. No PDF is distributed in Git.
+    syllabus = Path.home()/'Downloads'/'1767002683737_Syllabus-for-CE-2016-and-onwards.pdf'
+    if syllabus.is_file():
+        env.setdefault('COMPASS_SYLLABUS', str(syllabus))
     if not (base/'mongod.exe').is_file():raise SystemExit('MongoDB is missing. Put mongod.exe in runtime and restart.')
     if not (root/'frontend/node_modules/vite/bin/vite.js').is_file():raise SystemExit('Run npm ci in frontend first.')
     if ready() and (base/'active').is_file() and (base/'active').read_text().strip().isdigit():

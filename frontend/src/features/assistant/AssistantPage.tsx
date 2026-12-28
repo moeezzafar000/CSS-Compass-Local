@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 
@@ -40,9 +41,12 @@ function wordCount(text: string): number {
 
 /** SCR-06 assistant half (UC-08, API-25): retrieved guidance only, nothing generated. */
 export function AssistantPage() {
-  const [subjectId, setSubjectId] = useState('')
-  const [topicId, setTopicId] = useState('')
-  const [mode, setMode] = useState<GuidanceMode>('EXPLAIN')
+  const [params] = useSearchParams()
+  const [subjectId, setSubjectId] = useState(params.get('subject') ?? '')
+  const [topicId, setTopicId] = useState(params.get('topic') ?? '')
+  const [mode, setMode] = useState<GuidanceMode>(
+    params.get('mode') === 'IMPROVE' ? 'IMPROVE' : 'EXPLAIN',
+  )
   const [query, setQuery] = useState('')
   const [draft, setDraft] = useState('')
 
@@ -55,14 +59,14 @@ export function AssistantPage() {
     queryFn: ({ signal }) => getTopics(subjectId, signal),
     enabled: Boolean(subjectId),
   })
-  const ask = useMutation({ mutationFn: askForGuidance })
+  const ask = useMutation({ mutationFn: askForGuidance, gcTime: 0 })
 
   const words = wordCount(draft)
   const queryTooLong = query.length > MAX_QUERY_CHARS
   const draftTooLong = words > MAX_DRAFT_WORDS
   const needsDraft = mode === 'IMPROVE'
   const canAsk =
-    Boolean(topicId) &&
+    Boolean(topics.data?.some((t) => t.id === topicId)) &&
     query.trim().length > 0 &&
     !queryTooLong &&
     (!needsDraft || (words > 0 && !draftTooLong)) &&
@@ -120,6 +124,14 @@ export function AssistantPage() {
               }}
             />
           </div>
+          {topics.isError && (
+            <Alert tone="error">
+              {assistantErrorMessage(topics.error)}{' '}
+              <Button type="button" variant="ghost" onClick={() => void topics.refetch()}>
+                Retry topics
+              </Button>
+            </Alert>
+          )}
           <fieldset className="space-y-2">
             <legend className="text-[15px] font-medium text-ink">What do you need?</legend>
             <div className="grid gap-2 md:grid-cols-3">
@@ -186,7 +198,15 @@ export function AssistantPage() {
           </Button>
         </form>
       </Card>
-      {ask.isError && <Alert tone="error">{assistantErrorMessage(ask.error)}</Alert>}
+      {ask.isPending && <p role="status">Looking for evidence in this topic…</p>}
+      {ask.isError && (
+        <Alert tone="error">
+          {assistantErrorMessage(ask.error)}{' '}
+          <Button type="button" variant="ghost" onClick={() => ask.reset()}>
+            Dismiss
+          </Button>
+        </Alert>
+      )}
       {ask.data && !ask.isPending && <GuidanceResult guidance={ask.data} />}
     </AppShell>
   )

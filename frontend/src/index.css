@@ -557,3 +557,61 @@ main form.flex > div {
     animation: none !important;
   }
 }
+
+main .study-priority {
+  border-top: 4px solid var(--chart-1);
+  background: linear-gradient(
+    115deg,
+    var(--bg-surface) 35%,
+    color-mix(in srgb, var(--chart-2) 7%, var(--bg-surface))
+  );
+}
+.portal main :where(h1, h2, h3, blockquote, a, p) {
+  overflow-wrap: anywhere;
+}
+.portal main :where(input[type='date'], select, .recharts-responsive-container) {
+  min-width: 0;
+  max-width: 100%;
+}
+.portal main summary {
+  cursor: pointer;
+}
+
+.portal main .score-metric {
+  padding: 18px;
+  border-radius: 14px;
+}
+.portal .score-metric h2 {
+  font: 600 14px/1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+.portal .score-value {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.portal .period-options button {
+  padding-inline: 10px;
+}
+.portal .result-filters > * {
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  .portal main .score-metric {
+    padding: 13px;
+  }
+  .portal .score-metric h2 {
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .portal .score-value {
+    font-size: 1.25rem;
+  }
+  .portal .period-options button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .portal .result-filters :is(input, select) {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}

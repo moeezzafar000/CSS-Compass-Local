@@ -229,3 +229,13 @@ describe('AnalyticsPage', () => {
     expect(fetchMock.mock.calls.every(([u]) => !u.includes('analytics'))).toBe(true)
   })
 })
+
+it('keeps guided writing, prompt estimates and objective marks separate even at zero', () => {
+  const point = POINTS[0]
+  const marks: TrendPoint[] = [
+    { ...point, method_family: 'SEMANTIC', pct: 75 },
+    { ...point, method_family: 'PROMPT', pct: 80 },
+    { ...point, method_family: 'OBJECTIVE', pct: 0 },
+  ]
+  expect(trendRows(marks)).toEqual([{ week: point.week, SEMANTIC: 75, PROMPT: 80, OBJECTIVE: 0 }])
+})

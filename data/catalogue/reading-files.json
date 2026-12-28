@@ -1,0 +1,18 @@
+{
+  "syllabus": {
+    "file": "syllabus.pdf",
+    "sha256": "e44a4407ba9f1e4daf80a263e5b776843edf8f98b41a7eeda88cd189b794947a"
+  },
+  "2025": {
+    "file": "fpsc_1781593163482_COMARATIVE_ST._NM_.pdf",
+    "sha256": "a283293a3f65d43a7e9ed7d8ba8865ad5d8c4948306d819cd9be0305bc14994f"
+  },
+  "2024": {
+    "file": "fpsc_1783311821217_COMARATIVE_ST._NM_.pdf",
+    "sha256": "0a348c49e99fbdbd72d0374aaf2f2033c04fa11bba052e48d742711ae9a863b5"
+  },
+  "2023": {
+    "file": "fpsc_1783316307516_Comparitive_Studies._NM.pdf",
+    "sha256": "e6a875695c37fb2abecfa04d15bcf0cc7bb4a282b58c0366ed1b6fb80b66aa0c"
+  }
+}

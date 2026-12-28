@@ -128,6 +128,7 @@ class GuidanceResponse(BaseModel):
     output_label: Literal["Retrieved guidance"] = OUTPUT_LABEL
     guidance: str  # one plain sentence describing what follows
     topic: TopicRef
+    highlights: list[OutlinePoint] = []
     passages: list[Passage]
     citations: list[Citation]  # every resource shown, each one PUBLISHED at response time
     outline: Outline | None = None

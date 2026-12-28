@@ -111,7 +111,7 @@ export function LibraryPage() {
       <PageHeader
         overline="Study"
         title="Academic library"
-        description="Approved notes, past papers and book references. Each item shows its source and date."
+        description="Explore the FPSC syllabus, notes, articles, past papers and book references."
       />
       <div className="flex flex-col gap-12 lg:flex-row">
         <div className="min-w-0 flex-1 space-y-8">
@@ -146,6 +146,16 @@ export function LibraryPage() {
           <BookmarkPreview />
           <section aria-label="Collections" className="space-y-3">
             <p className="eyebrow">Collections</p>
+            <Collection
+              to="/study/syllabus"
+              title="FPSC syllabus"
+              text="Subject index, page links and the alternative paper"
+            />
+            <Collection
+              to="/study/search?type=ARTICLE"
+              title="Articles and reports"
+              text="Primary sources, policy documents and learning resources"
+            />
             <Collection to="/study/past-papers" title="Past papers" text="By subject and year" />
             <Collection
               to="/study/books"

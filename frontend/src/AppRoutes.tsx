@@ -1,5 +1,5 @@
-import { lazy as lazyProgressPage, Suspense as WaitProgressPage } from 'react'
-const ProgressPage = lazyProgressPage(() =>
+import { lazy, Suspense } from 'react'
+const ProgressPage = lazy(() =>
   import('@/features/progress/ProgressPage').then((m) => ({ default: m.ProgressPage })),
 )
 import { Navigate, Route, Routes } from 'react-router'
@@ -12,6 +12,9 @@ import { RegisterPage } from '@/features/auth/RegisterPage'
 import { RequireAuth } from '@/features/auth/RequireAuth'
 import { TrendsPage } from '@/features/trends/TrendsPage'
 import { BookmarksPage } from '@/features/materials/BookmarksPage'
+const SyllabusPage = lazy(() =>
+  import('@/features/materials/SyllabusPage').then((m) => ({ default: m.SyllabusPage })),
+)
 import { BooksPage } from '@/features/materials/BooksPage'
 import { LibraryPage } from '@/features/materials/LibraryPage'
 import { MaterialPage } from '@/features/materials/MaterialPage'
@@ -75,6 +78,16 @@ export function AppRoutes() {
         }
       />
       <Route
+        path="/study/syllabus"
+        element={
+          <RequireAuth>
+            <Suspense fallback={<p role="status">Loading syllabus…</p>}>
+              <SyllabusPage />
+            </Suspense>
+          </RequireAuth>
+        }
+      />
+      <Route
         path="/study/books"
         element={
           <RequireAuth>
@@ -126,9 +139,9 @@ export function AppRoutes() {
         path="/progress"
         element={
           <RequireStudent>
-            <WaitProgressPage fallback={<p role="status">Loading progress…</p>}>
+            <Suspense fallback={<p role="status">Loading progress…</p>}>
               <ProgressPage />
-            </WaitProgressPage>
+            </Suspense>
           </RequireStudent>
         }
       />
@@ -180,10 +193,7 @@ export function AppRoutes() {
           </RequireStudent>
         }
       />
-      <Route
-        path="/practice/pilot"
-        element={<Navigate to="/practice/guided" replace />}
-      />
+      <Route path="/practice/pilot" element={<Navigate to="/practice/guided" replace />} />
       <Route
         path="/practice/guided"
         element={

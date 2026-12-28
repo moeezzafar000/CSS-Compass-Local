@@ -16,7 +16,7 @@ from typing import Any
 from bson import ObjectId
 
 from app.errors import AppError
-from app.repositories import activity_events, resources, subjects, topics
+from app.repositories import activity_events, question_versions, resources, subjects, topics
 from app.schemas.recommendations import (
     EvidenceRef,
     Label,
@@ -64,7 +64,7 @@ COLD_START_TYPE_ORDER = ("NOTE", "MODEL_ANSWER", "PAPER", "BOOK", "VIDEO", "ARTI
 
 MESSAGE_RANKED = "Based on your latest marks on distinct questions."
 MESSAGE_COLD_START = (
-    "Starting suggestion: you have no marked practice yet, so this follows the syllabus order."
+    "Starting suggestion: this follows syllabus order until objective or reviewer marks are available."
 )
 MESSAGE_EMPTY = "No study material is published for these topics yet."
 MESSAGE_ALL_STRONG = "You are strong on every topic you have practised here. Try another topic."
@@ -382,6 +382,9 @@ def name_items(items: list[RecommendationItem]) -> list[RecommendationItem]:
         item.model_copy(
             update={
                 "topic_name": topic_names.get(item.topic_id),
+                "practice_available": bool(question_versions.find_published_ids(
+                    ObjectId(item.subject_id), [ObjectId(item.topic_id)]
+                )),
                 "subject_name": subject_names.get(item.subject_id),
             }
         )

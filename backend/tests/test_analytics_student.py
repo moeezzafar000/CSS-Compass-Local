@@ -264,3 +264,20 @@ def test_student_query_uses_an_index_on_evaluations(db, mixed) -> None:
     stages = _winning_stages(db.command("explain", command, verbosity="queryPlanner"))
     assert "IXSCAN" in stages
     assert "COLLSCAN" not in stages
+
+
+def test_writing_marks_are_separate_from_coverage_and_topic_evidence(client, db, user_id):
+    sunday = datetime(2026, 12, 6, 18, 59, tzinfo=UTC)
+    make_marked_attempt(db, user_id, [item(10, 8, max_mark=10)], submitted_at=sunday)
+    make_marked_attempt(db, user_id, [
+        essay(11, 15, "SEMANTIC_FEEDBACK"), essay(12, 16, "PROMPT_ESTIMATE")
+    ], submitted_at=sunday + timedelta(minutes=1))
+    body = client.get(URL).json()
+    assert (body["attempts"], body["answers"]) == (2, 3)
+    assert [(p["week"], p["method_family"], p["pct"]) for p in body["over_time"]] == [
+        ("2026-11-30", "OBJECTIVE", 80), ("2026-12-07", "SEMANTIC", 75),
+        ("2026-12-07", "PROMPT", 80)]
+    assert body["by_subject"][0]["by_method"]["guided"]["pct"] == 75
+    assert body["by_method"]["prompt"]["pct"] == 80
+    assert len(body["by_topic"]) == 1
+    assert client.get(URL).json()["answers"] == 3

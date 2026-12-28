@@ -230,3 +230,11 @@ def test_points_skip_headings_and_list_markers(private_result, client, signed_in
     ]
     citation = points[0]["citation"]
     assert body[citation["start"] : citation["end"]] == points[0]["text"]
+
+
+def test_explain_uses_the_selected_sentences_source(client, signed_in, corpus):
+    public = ask(client, signed_in, mode="EXPLAIN").json()
+    assert "independent states" in public["lead"]
+    assert public["lead_citation"]["resource_id"] == str(corpus["lahore"])
+    assert public["lead"] in public["passages"][0]["excerpt"]
+    assert all(point["text"] != public["lead"] for point in public["support"])

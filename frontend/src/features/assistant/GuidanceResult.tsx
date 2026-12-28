@@ -37,18 +37,33 @@ export function GuidanceResult({ guidance }: { guidance: Guidance }) {
         <Alert tone="warning">
           <strong className="block">Insufficient evidence</strong>
           {guidance.guidance}
+          <Link
+            className="block pt-2 font-medium underline"
+            to={
+              '/study/search?subject=' + guidance.topic.subject_id + '&topic=' + guidance.topic.id
+            }
+          >
+            Browse this topic
+          </Link>
         </Alert>
       ) : (
         <p className="text-[15px] text-ink">{guidance.guidance}</p>
       )}
 
-      {guidance.lead && guidance.passages[0] && (
+      {guidance.lead && guidance.lead_citation && (
         <section className="panel space-y-3">
-          <p className="eyebrow">From the closest reading</p>
+          <p className="eyebrow">Answer from the reading</p>
           <blockquote className="font-serif text-xl">
             {withoutMarkdownMarks(guidance.lead)}
           </blockquote>
-          <SourceLink citation={guidance.passages[0]} />
+          <SourceLink citation={guidance.lead_citation} />
+          {guidance.support?.map((point) => (
+            <div key={point.text} className="mt-4 space-y-2 border-t border-line pt-4">
+              <p className="eyebrow">Supporting evidence</p>
+              <blockquote>{withoutMarkdownMarks(point.text)}</blockquote>
+              <SourceLink citation={point.citation} />
+            </div>
+          ))}
         </section>
       )}
       {guidance.suggestions.length > 0 && (
@@ -77,13 +92,13 @@ export function GuidanceResult({ guidance }: { guidance: Guidance }) {
             <h2>{guidance.outline.title}</h2>
             <p className="text-[13px] text-muted">{guidance.outline.note}</p>
           </div>
-          <ol className="list-decimal space-y-3 pl-5">
+          <ol className="list-decimal space-y-4 pl-5">
             {guidance.outline.sections.map((section) => (
               <li key={section.heading} className="space-y-1">
                 <span className="font-medium text-heading">{section.heading}</span>
                 <p className="text-[15px] text-muted">{section.guidance}</p>
                 {section.points.length > 0 && (
-                  <ul className="space-y-2 pt-1">
+                  <ul className="list-decimal space-y-3 pt-2 pl-5">
                     {section.points.map((point, index) => (
                       <li key={`${point.citation.resource_id}-${index}`}>
                         <p className="text-[15px] text-ink">“{point.text}”</p>

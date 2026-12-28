@@ -6,7 +6,12 @@ import { label } from '@/features/admin/format'
 import { ChartCard } from './ChartCard'
 import { AXIS_TICK } from './topicBarData'
 
-const METHODS = { OBJECTIVE: 'Objective', REVIEWER: 'Reviewer', SEMANTIC: 'Guided writing' }
+const METHODS = {
+  OBJECTIVE: 'Objective',
+  REVIEWER: 'Reviewer',
+  SEMANTIC: 'Guided AI',
+  PROMPT: 'Prompt AI',
+}
 
 /** Counts of answers. Awaiting review is its own series: it is activity, not a score. */
 export function TypeBreakdown({ rows }: { rows: TypeRow[] }) {

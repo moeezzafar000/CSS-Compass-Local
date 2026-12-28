@@ -16,6 +16,7 @@ const PANEL = 'search-panel'
 const TYPES: { id: string; label: string }[] = [
   { id: '', label: 'All' },
   { id: 'NOTE', label: 'Notes' },
+  { id: 'ARTICLE', label: 'Articles' },
   { id: 'PAPER', label: 'Past papers' },
   { id: 'BOOK', label: 'Books' },
   { id: 'VIDEO', label: 'Lectures' },
@@ -31,7 +32,7 @@ export function SearchPage() {
   const subjects = useSubjects()
   const topics = useTopics(subject)
   const topicName = topics.data?.find((t) => t.id === topic)?.name
-  const hasQuery = q !== '' || subject !== '' || topic !== ''
+  const hasQuery = type !== '' || q !== '' || subject !== '' || topic !== ''
   const list = useMaterialList(
     {
       q: q || undefined,

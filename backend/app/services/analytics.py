@@ -4,6 +4,7 @@ M12 only reads stored marks. The per-topic rule is the shared one in `evidence.p
 dashboard and the M04 recommendations can never disagree about a topic.
 """
 
+from collections import defaultdict
 from datetime import datetime
 
 from bson import ObjectId
@@ -54,7 +55,15 @@ def build_for_user(user_id: ObjectId, query: MyAnalyticsQuery) -> MyAnalyticsOut
     rows = [_row(d) for d in documents]
     filtered = any(v is not None for v in (subject_id, question_type, start, end))
     items = evidence.load_scored_items(user_id, subject_id, question_type, start, end)
+    subjects = defaultdict(list)
+    for doc, row in zip(documents, rows, strict=True):
+        if doc.get("subject_id"):
+            subjects[str(doc["subject_id"])].append(row)
     return MyAnalyticsOut(
+        answers=len(rows),
+        attempts=len({doc["attempt_id"] for doc in documents}),
+        by_subject=[{"subject_id": key, "by_method": method_totals(group)}
+                    for key, group in sorted(subjects.items())],
         by_method=method_totals(rows),
         by_topic=_topic_rows(items),
         by_type=type_breakdown(rows),

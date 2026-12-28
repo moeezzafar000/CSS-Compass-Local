@@ -32,19 +32,11 @@ def ask_for_guidance(body: GuidanceRequest, auth: StudentUser) -> dict:
             "sections": [{"heading": section.heading, "guidance": section.guidance,
                 "points": [{"text": p.text, "citation": _citation(p.citation)}
                            for p in section.points]} for section in outline.sections]}
-    if result.status == "OK" and result.mode == "EXPLAIN" and result.passages:
-        # Extract the leading substantive sentence, keeping its exact source.
-        import re
-        excerpt = result.passages[0].excerpt
-        sentences = [line.strip() for line in re.split(r"(?<=[.!?])\s+|\n", excerpt)
-                     if not line.lstrip().startswith("#") and len(line.split()) >= 6]
-        words = set(re.findall(r"\w{4,}", body.query.lower())) - {"what", "when", "which", "explain"}
-        if sentences:
-            def relevance(sentence):
-                terms = set(re.findall(r"\w{4,}", sentence.lower()))
-                intent = bool(words & {"demand", "demands", "demanded", "requested"}) and bool(
-                    terms & {"asked", "demanded", "proposed", "sought", "requested", "required", "urged"} or
-                    (words & {"demand", "demands", "demanded"} and "called for" in sentence.lower()))
-                return 3 * int(intent) + len(words & terms)
-            data["lead"] = max(sentences, key=relevance)
+    if result.highlights:
+        lead, *support = result.highlights
+        data["lead"] = lead.text
+        data["lead_citation"] = _citation(lead.citation)
+        data["support"] = [
+            {"text": point.text, "citation": _citation(point.citation)} for point in support
+        ]
     return data

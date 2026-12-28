@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/Button'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -55,6 +56,12 @@ function Catalogue() {
         title="Past papers"
         description="Choose a paper to open its PDF. Recent FPSC papers also open from this PC when available. Older copies may come from external archives."
       />
+      <Link
+        className="text-sm font-medium underline underline-offset-4"
+        to="/study/syllabus?paper=alternative"
+      >
+        Comparative Study of Major Religions · Papers and books
+      </Link>
       <form
         className="flex flex-wrap items-end gap-4"
         onSubmit={(event) => {
