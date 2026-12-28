@@ -1,0 +1,30 @@
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/practice/writingLimits.test.tsx > the live word counter and the limit > allows exactly the essay maximum with no complaint
+TestingLibraryElementError: Unable to find an element with the text: /^3,000 words of 3,000/. This could be because the text is broken up by multiple elements. In this case, you can provide a function
+ FAIL  src/features/practice/writingLimits.test.tsx > the live word counter and the limit > flags 601 descriptive words, keeps the text and does not save it
+TestingLibraryElementError: Unable to find an element with the text: /1 word over the 600-word limit/. This could be because the text is broken up by multiple elements. In this case, you can provide a
+ FAIL  src/features/practice/writingLimits.test.tsx > the live word counter and the limit > flags 3,001 essay words, keeps the text and does not save it
+TestingLibraryElementError: Unable to find an element with the text: /1 word over the 3,000-word limit/. This could be because the text is broken up by multiple elements. In this case, you can provide
+ FAIL  src/features/practice/writingLimits.test.tsx > the live word counter and the limit > flags 501 précis words, keeps the text and does not save it
+TestingLibraryElementError: Unable to find an element with the text: /1 word over the 500-word limit/. This could be because the text is broken up by multiple elements. In this case, you can provide a
+ FAIL  src/features/practice/writingLimits.test.tsx > the live word counter and the limit > flags 101 words against a limit of 100, keeps the text and does not save it
+TestingLibraryElementError: Unable to find an element with the text: /1 word over the 100-word limit/. This could be because the text is broken up by multiple elements. In this case, you can provide a
+ FAIL  src/features/practice/writingLimits.test.tsx > how each question is marked, before submission > shows the mode of question 1
+TestingLibraryElementError: Unable to find an element with the text: /Feedback only: you get concept feedback and writing checks, but no automatic mark/. This could be because the text is broken up by
+ FAIL  src/features/practice/writingLimits.test.tsx > how each question is marked, before submission > shows the mode of question 2
+TestingLibraryElementError: Unable to find an element with the text: /Reviewer assessed: you get length and layout checks, but no automatic mark/. This could be because the text is broken up by multip
+ FAIL  src/features/practice/writingLimits.test.tsx > how each question is marked, before submission > shows the mode of question 3
+TestingLibraryElementError: Unable to find an element with the text: /Reviewer assessed: you get length and layout checks, but no automatic mark/. This could be because the text is broken up by multip
+ FAIL  src/features/practice/writingLimits.test.tsx > how each question is marked, before submission > shows the mode of question 5
+TestingLibraryElementError: Unable to find an element with the text: /Marked automatically against the answer key/. This could be because the text is broken up by multiple elements. In this case, you 
+ FAIL  src/features/practice/writingLimits.test.tsx > a practice attempt with nothing answered (FR-023) > says so in the review and does not let it be submitted
+TestingLibraryElementError: Unable to find an element with the text: /You have not answered any question yet/. This could be because the text is broken up by multiple elements. In this case, you can p
+ FAIL  src/features/practice/writingLimits.test.tsx > a practice attempt with nothing answered (FR-023) > treats whitespace-only text as nothing answered
+ FAIL  src/features/practice/writingLimits.test.tsx > a practice attempt with nothing answered (FR-023) > shows the server refusal and keeps every answer if the server says blank
+TestingLibraryElementError: Unable to find an element with the text: /Answer at least one question before you submit/. This could be because the text is broken up by multiple elements. In this case, y
+ FAIL  src/features/practice/writingLimits.test.tsx > a mock paper with skipped questions > may be handed in with nothing answered, and says every question is recorded as skipped
+TestingLibraryElementError: Unable to find an element with the text: /recorded as skipped/. This could be because the text is broken up by multiple elements. In this case, you can provide a function f
+ FAIL  src/features/practice/writingLimits.test.tsx > a mock paper with skipped questions > still enforces the word limit on a mock paper answer
+TestingLibraryElementError: Unable to find an element with the text: /1 word over the 600-word limit/. This could be because the text is broken up by multiple elements. In this case, you can provide a
+ Test Files  1 failed (1)
+      Tests  14 failed | 9 passed (23)

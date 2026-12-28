@@ -1,0 +1,44 @@
+# A1.1 regression tests run against develop (5560309) BEFORE the fix, 2026-12-26T08:38:36Z
+# cd frontend && npx vitest run src/features/practice/unsavedAnswers.test.tsx
+ RUN  v5.1.2 /Users/ahmedkiani/Code/FYP/CSS-Compass-AI/frontend
+ ❯ src/features/practice/unsavedAnswers.test.tsx (4 tests | 4 failed) 2356ms
+     × resends an answer whose save was dropped, so the submission holds all 3 154ms
+     × recovers when a save reached the server but its reply was lost 80ms
+     × refuses to submit while an answer cannot be saved, and says which one 1070ms
+     × lets the student move to the next question while a save is still waiting 1050ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > resends an answer whose save was dropped, so the submission holds all 3
+AssertionError: expected { q1: { …(2) }, q3: { …(2) } } to match object { …(3) }
+- Expected
++ Received
+-   "q2": {
+-     "selected_option_id": "a",
+-   },
+ ❯ src/features/practice/unsavedAnswers.test.tsx:73:31
+ FAIL  src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > recovers when a save reached the server but its reply was lost
+AssertionError: expected { q1: { …(2) } } to match object { …(3) }
+- Expected
++ Received
+-   "q2": {
+-     "selected_option_id": "b",
+-   },
+-   "q3": {
+-     "selected_option_id": "a",
+-   },
+ ❯ src/features/practice/unsavedAnswers.test.tsx:102:31
+ FAIL  src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > refuses to submit while an answer cannot be saved, and says which one
+TestingLibraryElementError: Unable to find role="dialog" and name "Some answers are not saved yet"
+                      [0m ✓[0m
+                      [0m ✓[0m
+                      [0m ✓[0m
+                      [0m ✓[0m
+                      [0m ✓[0m
+                      [0m ✓[0m
+ ❯ src/features/practice/unsavedAnswers.test.tsx:125:33
+ FAIL  src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > lets the student move to the next question while a save is still waiting
+TestingLibraryElementError: Unable to find an element with the text: Question text 2. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+                      [0m ✓[0m
+                      [0m ✓[0m
+ ❯ src/features/practice/unsavedAnswers.test.tsx:143:25
+ Test Files  1 failed (1)
+      Tests  4 failed (4)

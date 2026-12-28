@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "Demo accounts. Emails must end in @example.test. All use the shared demo password printed by the seed script (never a real password)."
+  },
+  "users": [
+    {
+      "email": "student1@example.test",
+      "name": "Demo Student 1",
+      "role": "STUDENT",
+      "reviewer_capability": false
+    },
+    {
+      "email": "student2@example.test",
+      "name": "Demo Student 2",
+      "role": "STUDENT",
+      "reviewer_capability": false
+    },
+    {
+      "email": "student3@example.test",
+      "name": "Demo Student 3",
+      "role": "STUDENT",
+      "reviewer_capability": false
+    },
+    {
+      "email": "admin@example.test",
+      "name": "Demo Admin",
+      "role": "ADMIN",
+      "reviewer_capability": false
+    },
+    {
+      "email": "reviewer@example.test",
+      "name": "Demo Reviewer",
+      "role": "ADMIN",
+      "reviewer_capability": true
+    }
+  ]
+}

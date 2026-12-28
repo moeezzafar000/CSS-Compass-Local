@@ -1,0 +1,190 @@
+{
+ "_meta": {
+  "warning": "Tried on 27 Dec 2026 and NOT used by the app. AI-drafted expected points for the six written questions, added to the existing short aliases.",
+  "result": "See README.md"
+ },
+ "points": {
+  "PA-DESC-1": {
+   "c1": {
+    "description": "It demanded separate, independent states for the Muslim-majority areas",
+    "added_aliases": [
+     "The Muslim-majority areas in the north-west and east should become independent states",
+     "Muslims asked for a separate homeland of their own"
+    ]
+   },
+   "c2": {
+    "description": "The Muslim League passed it at its Lahore session in March 1940",
+    "added_aliases": [
+     "In March 1940 the All-India Muslim League met at Lahore and adopted the resolution",
+     "It was presented at the annual session of the Muslim League in Lahore"
+    ]
+   },
+   "c3": {
+    "description": "The League moved from asking for safeguards inside one India to demanding self-determination",
+    "added_aliases": [
+     "Earlier the League had asked only for safeguards inside a united India",
+     "The political goal changed to self-determination",
+     "Muslims were a nation with the right to decide their own future"
+    ]
+   },
+   "c4": {
+    "description": "The demand won the League mass support before 1947",
+    "added_aliases": [
+     "Ordinary people began to support the League in large numbers",
+     "The League won most of the Muslim seats in the 1946 elections"
+    ]
+   }
+  },
+  "PA-DESC-2": {
+   "c1": {
+    "description": "It set up a federal parliamentary system",
+    "added_aliases": [
+     "The prime minister is the head of government and answers to parliament",
+     "Powers are shared between the federation and the provinces"
+    ]
+   },
+   "c2": {
+    "description": "Parliament has two houses, the National Assembly and the Senate",
+    "added_aliases": [
+     "It created a bicameral legislature",
+     "All provinces have equal seats in the Senate"
+    ]
+   },
+   "c3": {
+    "description": "It guarantees fundamental rights and an independent judiciary",
+    "added_aliases": [
+     "Citizens have fundamental rights such as freedom of speech and equality before the law",
+     "The courts are independent of the government"
+    ]
+   },
+   "c4": {
+    "description": "Islam is the state religion, and the constitution has been amended many times",
+    "added_aliases": [
+     "Laws must conform to the injunctions of Islam",
+     "Later amendments changed the balance of power between the president and the prime minister"
+    ]
+   }
+  },
+  "PA-DESC-3": {
+   "c1": {
+    "description": "Security concerns about India and the Kashmir dispute",
+    "added_aliases": [
+     "The Kashmir dispute has caused wars with India",
+     "Pakistan sees India as a threat to its security"
+    ]
+   },
+   "c2": {
+    "description": "Pakistan joined Western alliances in the Cold War and changed its position later",
+    "added_aliases": [
+     "Pakistan joined SEATO and CENTO during the Cold War",
+     "Pakistan was an ally of the United States against the Soviet Union"
+    ]
+   },
+   "c3": {
+    "description": "Close relations with China and the Muslim world",
+    "added_aliases": [
+     "China is a close friend and partner of Pakistan",
+     "Pakistan has strong ties with Muslim countries through the OIC"
+    ]
+   },
+   "c4": {
+    "description": "Economic needs and a changing world order",
+    "added_aliases": [
+     "The country needs trade, aid and foreign investment",
+     "Competition between the great powers forces it to adjust its priorities"
+    ]
+   }
+  },
+  "CA-DESC-1": {
+   "c1": {
+    "description": "A global slowdown lowers the demand for Pakistan's exports",
+    "added_aliases": [
+     "Other countries buy fewer Pakistani goods",
+     "Textile exports fall because foreign demand is weak"
+    ]
+   },
+   "c2": {
+    "description": "Remittances can fall and external financing becomes harder to get",
+    "added_aliases": [
+     "Pakistanis working abroad send home less money",
+     "Foreign loans become harder and more expensive to get"
+    ]
+   },
+   "c3": {
+    "description": "The rupee and the foreign exchange reserves come under pressure",
+    "added_aliases": [
+     "The rupee loses value against the dollar",
+     "The foreign exchange reserves fall"
+    ]
+   },
+   "c4": {
+    "description": "Pakistan can respond by diversifying its exports and becoming more competitive",
+    "added_aliases": [
+     "The government should find new products and new markets for exports",
+     "Industry must become more productive and competitive"
+    ]
+   }
+  },
+  "CA-DESC-2": {
+   "c1": {
+    "description": "They give Pakistan platforms for trade and connectivity",
+    "added_aliases": [
+     "They help to increase trade between neighbouring countries",
+     "Roads, railways and energy projects connect the region"
+    ]
+   },
+   "c2": {
+    "description": "The SCO and the ECO link Pakistan with Central Asia",
+    "added_aliases": [
+     "The Shanghai Cooperation Organisation brings Pakistan together with China, Russia and Central Asia",
+     "The Economic Cooperation Organisation includes Iran, Turkey and the Central Asian states"
+    ]
+   },
+   "c3": {
+    "description": "Regional tensions, mainly between India and Pakistan, have limited SAARC",
+    "added_aliases": [
+     "SAARC has achieved little because of disputes between India and Pakistan",
+     "SAARC summits have been blocked by political tension"
+    ]
+   },
+   "c4": {
+    "description": "Their value depends on political will and practical projects",
+    "added_aliases": [
+     "Without political will such organisations cannot give real results",
+     "Practical projects are needed, not only meetings and statements"
+    ]
+   }
+  },
+  "CA-DESC-3": {
+   "c1": {
+    "description": "Climate change brings more intense floods, heatwaves and drought",
+    "added_aliases": [
+     "Heavy rains and floods have caused great damage",
+     "Heatwaves and droughts are becoming more common"
+    ]
+   },
+   "c2": {
+    "description": "Glaciers in the north are melting and water is becoming scarce",
+    "added_aliases": [
+     "Rising temperatures are melting the northern glaciers",
+     "There is not enough water for people and farms"
+    ]
+   },
+   "c3": {
+    "description": "It harms agriculture and people's livelihoods",
+    "added_aliases": [
+     "Crops are damaged, which threatens food security",
+     "Farmers lose their income and families have to leave their homes"
+    ]
+   },
+   "c4": {
+    "description": "Pakistan needs adaptation, early warning systems and climate finance",
+    "added_aliases": [
+     "The government should plan for adaptation and build stronger infrastructure",
+     "Early warning systems can save lives",
+     "Rich countries should provide climate finance"
+    ]
+   }
+  }
+ }
+}

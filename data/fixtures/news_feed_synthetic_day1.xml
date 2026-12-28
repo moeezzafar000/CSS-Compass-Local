@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic RSS 2.0 fixture for M07 tests (A1.20). Invented headlines on a reserved
+     .test domain: not real news, not a real publisher, never fetched from the network. -->
+<rss version="2.0">
+  <channel>
+    <title>Synthetic Wire</title>
+    <link>https://wire.example.test/</link>
+    <description>Invented items for offline import tests.</description>
+    <item>
+      <title>Central bank holds the policy rate</title>
+      <link>https://wire.example.test/economy/rate-hold</link>
+      <description>Inflation eased and the budget deficit narrowed, the bank said.</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Floods hit the Indus basin</title>
+      <link>https://wire.example.test/climate/floods?utm_source=rss&amp;utm_medium=feed</link>
+      <description>Monsoon flood warnings and glacier melt feature in the climate report.</description>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Senate passes the water accord</title>
+      <link>https://wire.example.test/story?refid=101</link>
+      <description>The parliament approved the provincial water accord after debate.</description>
+      <pubDate>Mon, 07 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Provinces agree on the census timetable</title>
+      <link>https://wire.example.test/story?refid=102</link>
+      <description>The federal government and provinces agreed a census timetable.</description>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>سینیٹ نے پانی کا معاہدہ منظور کر لیا</title>
+      <link>https://wire.example.test/ur/1</link>
+      <description>مصنوعی خبر، صرف جانچ کے لیے۔</description>
+      <pubDate>Mon, 07 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>مرکزی بینک نے شرح سود برقرار رکھی</title>
+      <link>https://wire.example.test/ur/2</link>
+      <description>مصنوعی خبر، صرف جانچ کے لیے۔</description>
+      <pubDate>Mon, 07 Dec 2026 14:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Item with no link</title>
+      <description>Malformed: rejected.</description>
+      <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Item with a script link</title>
+      <link>javascript:alert(1)</link>
+      <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Item with a broken date</title>
+      <link>https://wire.example.test/broken-date</link>
+      <pubDate>sometime last week</pubDate>
+    </item>
+    <item>
+      <link>https://wire.example.test/no-title</link>
+      <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

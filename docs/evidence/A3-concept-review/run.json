@@ -1,0 +1,74 @@
+{
+  "attempt_status": "COMPLETED_PARTIAL",
+  "item_status": "FEEDBACK_READY",
+  "mark": null,
+  "coverage_index": null,
+  "index_status": "VALIDATION_PENDING",
+  "concepts": [
+    {
+      "id": "c1",
+      "description": "States the demand for separate Muslim-majority states",
+      "status": "detected",
+      "notes": [
+        "The Lahore Resolution of 1940"
+      ]
+    },
+    {
+      "id": "c2",
+      "description": "Places it in the 1940 Muslim League session at Lahore",
+      "status": "detected",
+      "notes": [
+        "The Lahore Resolution of 1940"
+      ]
+    },
+    {
+      "id": "c3",
+      "description": "Explains the shift from safeguards to self-determination",
+      "status": "not_detected",
+      "notes": [
+        "From safeguards to self-determination, 1906–1940",
+        "The Lahore Resolution of 1940"
+      ]
+    },
+    {
+      "id": "c4",
+      "description": "Links it to mass mobilisation before 1947",
+      "status": "not_detected",
+      "notes": [
+        "How the Muslim League won mass support, 1937–1946"
+      ]
+    }
+  ],
+  "study_next": {
+    "cold_start": true,
+    "topic_items": 3,
+    "rule_version": "M04-R1",
+    "concept_reviews": [
+      {
+        "reason": "CONCEPT_NOT_DETECTED",
+        "concept_id": "c3",
+        "concept_description": "Explains the shift from safeguards to self-determination",
+        "question_prompt": "Discuss the significance of the Lahore Resolution (1940) in the Pakistan Movement.",
+        "subject_name": "Pakistan Affairs",
+        "no_resource_available": false,
+        "message": "The checker did not detect this point in your latest answer to this question. This is advisory feedback on key points, not a mark, and it does not prove the point was missing.",
+        "notes": [
+          "From safeguards to self-determination, 1906–1940",
+          "The Lahore Resolution of 1940"
+        ]
+      },
+      {
+        "reason": "CONCEPT_NOT_DETECTED",
+        "concept_id": "c4",
+        "concept_description": "Links it to mass mobilisation before 1947",
+        "question_prompt": "Discuss the significance of the Lahore Resolution (1940) in the Pakistan Movement.",
+        "subject_name": "Pakistan Affairs",
+        "no_resource_available": false,
+        "message": "The checker did not detect this point in your latest answer to this question. This is advisory feedback on key points, not a mark, and it does not prove the point was missing.",
+        "notes": [
+          "How the Muslim League won mass support, 1937–1946"
+        ]
+      }
+    ]
+  }
+}

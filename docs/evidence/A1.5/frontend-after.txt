@@ -1,0 +1,16 @@
+# Frontend
+$ npm run lint
+> css-compass-frontend@0.1.0 lint
+> eslint .
+
+$ npx prettier --check src
+Checking formatting...
+All matched files use Prettier code style!
+$ npx tsc -b
+no type errors
+$ npm test
+ Test Files  33 passed (33)
+      Tests  298 passed (298)
+$ npm run build
+dist/assets/index-weh57nMB.js   962.52 kB │ gzip: 275.25 kB
+✓ built in 287ms

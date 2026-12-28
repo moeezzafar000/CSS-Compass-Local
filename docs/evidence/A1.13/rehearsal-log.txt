@@ -1,0 +1,132 @@
+A1.13 rehearsal, 2026-12-26T23:30:19+00:00
+MongoDB 6.0.4, synthetic data only, database css_compass_a113_rehearsal_demo
+
+== 1. clean demo setup: reset and seed the placeholder content ==
+$ python -m scripts.demo_reset --confirm-reset css_compass_a113_rehearsal_demo   (exit 0, 2.45 s wall clock)
+  Import finished. Database 'css_compass_a113_rehearsal_demo', content set 'placeholder', as PUBLISHED (placeholder demo).
+  The whole database was dropped first (--reset).
+    collection           new  updated  unchanged  not in files
+    users                  5        0          0             0
+    subjects               6        0          0             0
+    topics                32        0          0             0
+    sources                4        0          0             0
+    rubric_versions        8        0          0             0
+    resources             17        0          0             0
+    question_versions     58        0          0             0
+  warning: lectures.json LEC-PA-1: video_url: not_a_youtube_link (allowed in placeholder content)
+  warning: lectures.json LEC-PA-2: video_url: not_a_youtube_link (allowed in placeholder content)
+  warning: lectures.json LEC-CA-1: video_url: not_a_youtube_link (allowed in placeholder content)
+  warning: lectures.json LEC-ESS-1: video_url: not_a_youtube_link (allowed in placeholder content)
+  warning: lectures.json LEC-ISL-1: video_url: not_a_youtube_link (allowed in placeholder content)
+  WARNING: this is PLACEHOLDER content (see seed_set). Replace it before a pilot.
+  
+  Demo logins (made up; password for all: Passw0rd-Seed-Only):
+    student1@example.test     STUDENT
+    student2@example.test     STUDENT
+    student3@example.test     STUDENT
+    admin@example.test        ADMIN
+    reviewer@example.test     ADMIN
+  
+  Cleared 0 stored PDF(s) and no ledger copy.
+  Start the API and the worker, then sign in with the demo logins above.
+
+== backup (demo-size) ==
+$ python -m scripts.backup create   (exit 0, 1.35 s wall clock)
+  Backup css-compass-backup-20261226T233022Z written to /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/backups
+    database 'css_compass_a113_rehearsal_demo': 132 documents in 18 collections (sessions are not backed up)
+    private files: 0; ledger lines: 0
+    0.03 MB, 0.246 s; kept until 2027-01-25
+
+$ python -m scripts.backup verify latest   (exit 0, 0.79 s wall clock)
+  css-compass-backup-20261226T233022Z: checksums match (2026-12-26T23:30:22Z).
+
+== restore A (demo-size): backup taken BEFORE the deletion, with the newest ledger copy merged in ==
+$ python -m scripts.backup restore css-compass-backup-20261226T233022Z --confirm-target css_compass_a113_demosize_a_demo --report /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/report-demo-size-A.json   (exit 0, 3.35 s wall clock)
+  Restoring css-compass-backup-20261226T233022Z (taken 2026-12-26T23:30:22Z) into 'css_compass_a113_demosize_a_demo'
+  Collections restored: 132 documents
+  Private files restored: 0; ledger lines: 0
+  Deletion replay: {'requests': 0, 'ledger_rows_restored': 0, 'records_removed': {}}
+  Timings (s): {'verify': 0.001, 'database': 1.971, 'files': 0.004, 'ledger': 0.001, 'indexes': 0.089, 'deletion_replay': 0.001, 'total': 2.071}
+  READY: the deletion replay finished. The restored data is safe to use.
+
+student1 in the restored database: {'account': True, 'bookmarks': 1, 'attempts': 1}; sign-ins restored: 0; files: 0
+
+== rotation (a backup aged 31 days by editing its manifest date) ==
+$ python -m scripts.backup rotate --dry-run   (exit 0, 0.78 s wall clock)
+  Would remove 1 backup(s) older than 30 days: css-compass-backup-20261226T233022Z
+
+$ python -m scripts.backup rotate   (exit 0, 0.77 s wall clock)
+  Removed 1 backup(s) older than 30 days: css-compass-backup-20261226T233022Z
+
+== 2. add synthetic volume ==
+filled in 4.4 s: {'users': 3000, 'attempts': 60000, 'evaluations': 60000, 'activity_events': 150000, 'bookmarks': 30000, 'pdf_files': 200}
+database size on disk: 22 MB storage, 330 MB data; files 60 MB
+
+== backup (volume) ==
+$ python -m scripts.backup create   (exit 0, 3.39 s wall clock)
+  Backup css-compass-backup-20261226T233034Z written to /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/backups
+    database 'css_compass_a113_rehearsal_demo': 303132 documents in 18 collections (sessions are not backed up)
+    private files: 200; ledger lines: 0
+    65.76 MB, 2.034 s; kept until 2027-01-25
+
+$ python -m scripts.backup verify latest   (exit 0, 0.86 s wall clock)
+  css-compass-backup-20261226T233034Z: checksums match (2026-12-26T23:30:34Z).
+
+== real deletion through the running API and the worker ==
+DELETE /me as student1@example.test: HTTP 202
+$ python -m app.worker --once   (exit 0, 1.78 s wall clock)
+  2026-12-27 04:30:40,955 INFO Deletion replay: 1 requests, 0 ledger rows restored, removed {'sessions': 1, 'bookmarks': 1, 'attempts': 1, 'users': 1}
+  2026-12-27 04:30:40,955 INFO Written-answer feedback is off (SEMANTIC_MODEL_ENABLED=false)
+
+source database after the purge: {'account': False}
+$ python -m scripts.backup ledger-sync /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/offsite/deletion-ledger.jsonl   (exit 0, 0.80 s wall clock)
+  /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/offsite/deletion-ledger.jsonl now holds 2 ledger line(s); the live copy has 2.
+
+
+== second backup, taken after the deletion ==
+$ python -m scripts.backup create   (exit 0, 3.42 s wall clock)
+  Backup css-compass-backup-20261226T233044Z written to /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/backups
+    database 'css_compass_a113_rehearsal_demo': 303133 documents in 19 collections (sessions are not backed up)
+    private files: 200; ledger lines: 2
+    65.77 MB, 2.079 s; kept until 2027-01-25
+
+== restore A (volume): backup taken BEFORE the deletion, with the newest ledger copy merged in ==
+$ python -m scripts.backup restore css-compass-backup-20261226T233034Z --confirm-target css_compass_a113_volume_a_demo --report /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/report-volume-A.json --extra-ledger /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/offsite/deletion-ledger.jsonl   (exit 0, 10.50 s wall clock)
+  Restoring css-compass-backup-20261226T233034Z (taken 2026-12-26T23:30:34Z) into 'css_compass_a113_volume_a_demo'
+  Collections restored: 303132 documents
+  Private files restored: 200; ledger lines: 2
+  Deletion replay: {'requests': 1, 'ledger_rows_restored': 1, 'records_removed': {'bookmarks': 1, 'attempts': 1, 'users': 1}}
+  Timings (s): {'verify': 0.038, 'database': 8.773, 'files': 0.211, 'ledger': 0.001, 'indexes': 0.094, 'deletion_replay': 0.049, 'total': 9.171}
+  READY: the deletion replay finished. The restored data is safe to use.
+
+student1 in the restored database: {'account': False}; sign-ins restored: 0; files: 200
+
+== restore B (volume): same backup, but the newest ledger copy is lost (limit) ==
+$ python -m scripts.backup restore css-compass-backup-20261226T233034Z --confirm-target css_compass_a113_volume_b_demo --report /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/report-volume-B.json   (exit 0, 10.13 s wall clock)
+  Restoring css-compass-backup-20261226T233034Z (taken 2026-12-26T23:30:34Z) into 'css_compass_a113_volume_b_demo'
+  Collections restored: 303132 documents
+  Private files restored: 200; ledger lines: 0
+  Deletion replay: {'requests': 0, 'ledger_rows_restored': 0, 'records_removed': {}}
+  Timings (s): {'verify': 0.039, 'database': 8.321, 'files': 0.163, 'ledger': 0.0, 'indexes': 0.107, 'deletion_replay': 0.0, 'total': 8.653}
+  READY: the deletion replay finished. The restored data is safe to use.
+
+student1 in the restored database: {'account': True, 'bookmarks': 1, 'attempts': 1}; sign-ins restored: 0; files: 200
+
+== restore C (volume): backup taken AFTER the deletion, no other ledger needed ==
+$ python -m scripts.backup restore css-compass-backup-20261226T233044Z --confirm-target css_compass_a113_volume_c_demo --report /var/folders/0g/rm2sfmf12q39jyll67m1rlcr0000gn/T/a113-rehearsal-pkg1so_s/report-volume-C.json   (exit 0, 11.14 s wall clock)
+  Restoring css-compass-backup-20261226T233044Z (taken 2026-12-26T23:30:44Z) into 'css_compass_a113_volume_c_demo'
+  Collections restored: 303133 documents
+  Private files restored: 200; ledger lines: 2
+  Deletion replay: {'requests': 1, 'ledger_rows_restored': 0, 'records_removed': {}}
+  Timings (s): {'verify': 0.049, 'database': 9.565, 'files': 0.275, 'ledger': 0.001, 'indexes': 0.095, 'deletion_replay': 0.032, 'total': 10.029}
+  READY: the deletion replay finished. The restored data is safe to use.
+
+student1 in the restored database: {'account': False}; sign-ins restored: 0; files: 200
+
+== rotation (a backup aged 31 days by editing its manifest date) ==
+$ python -m scripts.backup rotate --dry-run   (exit 0, 1.06 s wall clock)
+  Would remove 1 backup(s) older than 30 days: css-compass-backup-20261226T233034Z
+
+$ python -m scripts.backup rotate   (exit 0, 0.85 s wall clock)
+  Removed 1 backup(s) older than 30 days: css-compass-backup-20261226T233034Z
+

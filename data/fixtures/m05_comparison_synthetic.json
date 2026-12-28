@@ -1,0 +1,130 @@
+{
+  "_meta": {
+    "set": "synthetic",
+    "warning": "SYNTHETIC. Answers and labels were written by Claude to test the M05 comparison tools (A1.11). They are not student answers, the labels are not human judgements, and nothing computed from this file is accuracy evidence. Every row is split DEV; there is no held-out material here.",
+    "rubrics": "data/fixtures/rubrics.json (placeholder rubrics)",
+    "labels": "0 missing or incorrect, 1 partial or uncertain, 2 sufficiently expressed (D24.1 scale), one label per rubric concept"
+  },
+  "answers": [
+    {
+      "response_id": "SYN-PA1-A",
+      "author_code": "SYN-W01",
+      "prompt_key": "PA-DESC-1",
+      "family_id": "SYN-F-PA1",
+      "split": "DEV",
+      "subject": "PA",
+      "answer_text": "In March 1940 the Muslim League met in a Lahore session and adopted a resolution that asked for independent states in the Muslim-majority regions of the north-west and the east. The League no longer asked only for safeguards in a united India; its political goal became self-determination for Muslims. The demand gave people a clear aim, and the League won mass support, which showed in the 1946 elections.",
+      "labels": {"c1": 2, "c2": 2, "c3": 2, "c4": 2}
+    },
+    {
+      "response_id": "SYN-PA1-B",
+      "author_code": "SYN-W02",
+      "prompt_key": "PA-DESC-1",
+      "family_id": "SYN-F-PA1",
+      "split": "DEV",
+      "subject": "PA",
+      "answer_text": "The resolution passed at Lahore in 1940 is remembered as a turning point for the Muslims of British India. It asked that the areas where Muslims were a majority should become separate states. Historians still argue about how clear the leaders were about the final shape of these states, and the text itself left many details open for later negotiation with the British and the Congress.",
+      "labels": {"c1": 2, "c2": 2, "c3": 0, "c4": 0}
+    },
+    {
+      "response_id": "SYN-PA1-C",
+      "author_code": "SYN-W03",
+      "prompt_key": "PA-DESC-1",
+      "family_id": "SYN-F-PA1",
+      "split": "DEV",
+      "subject": "PA",
+      "answer_text": "The Lahore Resolution did not ask for a separate homeland and it never won mass support among ordinary Muslims. According to this answer it was only a request for more provincial autonomy inside one federation, and the League kept the same aims it had held since the start of the century without any real change in direction.",
+      "labels": {"c1": 0, "c2": 1, "c3": 0, "c4": 0}
+    },
+    {
+      "response_id": "SYN-PA2-A",
+      "author_code": "SYN-W01",
+      "prompt_key": "PA-DESC-2",
+      "family_id": "SYN-F-PA2",
+      "split": "DEV",
+      "subject": "PA",
+      "answer_text": "The 1973 Constitution set up a federal parliamentary system in which the prime minister answers to the elected house. The legislature has two houses, the Senate and the National Assembly, so that the provinces are represented equally in one of them. It protects fundamental rights and provides for an independent judiciary. It declares Islam the state religion, and many amendments have changed the balance of power since then.",
+      "labels": {"c1": 2, "c2": 2, "c3": 2, "c4": 2}
+    },
+    {
+      "response_id": "SYN-PA2-B",
+      "author_code": "SYN-W04",
+      "prompt_key": "PA-DESC-2",
+      "family_id": "SYN-F-PA2",
+      "split": "DEV",
+      "subject": "PA",
+      "answer_text": "Pakistan adopted its present constitution in 1973 after the separation of East Pakistan. The document was agreed by most parties in the assembly at that time. It gives the courts a role in protecting the rights of citizens, although the courts have not always been free from pressure. Over the years governments have changed many of its articles through amendments.",
+      "labels": {"c1": 0, "c2": 0, "c3": 1, "c4": 1}
+    },
+    {
+      "response_id": "SYN-PA2-C",
+      "author_code": "SYN-W05",
+      "prompt_key": "PA-DESC-2",
+      "family_id": "SYN-F-PA2",
+      "split": "DEV",
+      "subject": "PA",
+      "answer_text": "Cricket became the most popular sport in the country in the decades after independence. Large crowds gathered for test matches in Lahore and Karachi, and the national team won the World Cup in 1992. Many young players learned the game in the streets before they joined local clubs and later played for their regions.",
+      "labels": {"c1": 0, "c2": 0, "c3": 0, "c4": 0}
+    },
+    {
+      "response_id": "SYN-CA1-A",
+      "author_code": "SYN-W02",
+      "prompt_key": "CA-DESC-1",
+      "family_id": "SYN-F-CA1",
+      "split": "DEV",
+      "subject": "CA",
+      "answer_text": "When the world economy slows, buyers abroad order less, so Pakistan sees falling exports, above all textile exports. Remittances from workers in the Gulf can weaken, and foreign loans become harder and more expensive to raise. This puts pressure on the rupee and on the reserves of the State Bank. The answer is export diversification and better competitiveness, so the economy depends less on a few goods and markets.",
+      "labels": {"c1": 2, "c2": 2, "c3": 2, "c4": 2}
+    },
+    {
+      "response_id": "SYN-CA1-B",
+      "author_code": "SYN-W03",
+      "prompt_key": "CA-DESC-1",
+      "family_id": "SYN-F-CA1",
+      "split": "DEV",
+      "subject": "CA",
+      "answer_text": "A global slowdown reduces what other countries buy from Pakistan, so the trade deficit can grow. Families who depend on money sent home by relatives abroad may receive less. The government usually turns to the IMF when it cannot pay for imports, and inflation often rises in these periods, which hurts the poorest households most of all.",
+      "labels": {"c1": 2, "c2": 1, "c3": 1, "c4": 0}
+    },
+    {
+      "response_id": "SYN-CA1-C",
+      "author_code": "SYN-W06",
+      "prompt_key": "CA-DESC-1",
+      "family_id": "SYN-F-CA1",
+      "split": "DEV",
+      "subject": "CA",
+      "answer_text": "Exports, remittances, rupee, reserves.",
+      "labels": {"c1": 0, "c2": 0, "c3": 0, "c4": 0}
+    },
+    {
+      "response_id": "SYN-CA3-A",
+      "author_code": "SYN-W04",
+      "prompt_key": "CA-DESC-3",
+      "family_id": "SYN-F-CA3",
+      "split": "DEV",
+      "subject": "CA",
+      "answer_text": "Pakistan faces more extreme weather: the floods of 2022 covered a third of the country, and heatwaves and drought are more frequent. Glaciers in the north are melting faster, which threatens water security in the Indus basin. Agriculture suffers, and food security and rural livelihoods are at risk. The country needs adaptation, early warning systems and climate finance from richer states.",
+      "labels": {"c1": 2, "c2": 2, "c3": 2, "c4": 2}
+    },
+    {
+      "response_id": "SYN-CA3-B",
+      "author_code": "SYN-W05",
+      "prompt_key": "CA-DESC-3",
+      "family_id": "SYN-F-CA3",
+      "split": "DEV",
+      "subject": "CA",
+      "answer_text": "Climate change is not a serious problem for Pakistan, and the floods were not caused by a warmer climate. The glaciers are not melting faster than before, and farmers have not seen any change in their harvests. There is no need for climate finance or for new early warning systems, because the weather has always changed from year to year.",
+      "labels": {"c1": 1, "c2": 0, "c3": 0, "c4": 0}
+    },
+    {
+      "response_id": "SYN-CA3-C",
+      "author_code": "SYN-W06",
+      "prompt_key": "CA-DESC-3",
+      "family_id": "SYN-F-CA3",
+      "split": "DEV",
+      "subject": "CA",
+      "answer_text": "Rising temperatures bring longer dry spells and sudden heavy rain to many districts. Snow and ice in the mountains feed the rivers that farmers use, so changes there affect how much water reaches the plains in summer. Crops such as wheat and cotton give lower yields in very hot years, and many families who live from farming lose income as a result.",
+      "labels": {"c1": 2, "c2": 2, "c3": 2, "c4": 0}
+    }
+  ]
+}

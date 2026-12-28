@@ -1,0 +1,811 @@
+FFFFF.F.FFFFFFFFFF..FF..FFFFFFFF..F.FF                                   [100%]
+=================================== FAILURES ===================================
+____ test_default_limit_applies_when_the_question_has_none[descriptive-600] ____
+
+client = <starlette.testclient.TestClient object at 0x10d9cbfe0>
+signed_in = {'X-CSRF-Token': 'QFPUCpFdQzWiyCycv4xJ2y89fplRIjje2Gk3sZgdZbw'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6c480e87c486693035b', 'body': {'id': '6b2fa6c480e87c486693035b', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+which = 'descriptive', limit = 600
+
+    @pytest.mark.parametrize(
+        ("which", "limit"),
+        [("descriptive", 600), ("analytical", 600), ("essay", 3000), ("precis", 500)],
+    )
+    def test_default_limit_applies_when_the_question_has_none(
+        client, signed_in, db, writing, which, limit
+    ) -> None:
+        stored_limit = next(
+            s["word_limit"] for s in stored(db, writing["id"])["snapshots"] if str(s["question_id"]) == writing[which]
+        )
+        assert stored_limit is None  # nothing was written into the snapshot
+        for n in (limit - 1, limit):
+>           assert put(client, signed_in, writing["id"], writing[which], answer_text=words(n)).is_success
+E           AssertionError: assert False
+E            +  where False = <Response [409 Conflict]>.is_success
+E            +    where <Response [409 Conflict]> = put(<starlette.testclient.TestClient object at 0x10d9cbfe0>, {'X-CSRF-Token': 'QFPUCpFdQzWiyCycv4xJ2y89fplRIjje2Gk3sZgdZbw'}, '6b2fa6c480e87c486693035b', 'd00000000000000000000001', answer_text='word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word')
+E            +      where 'word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word' = words(600)
+
+tests/test_attempts_writing_limits.py:94: AssertionError
+____ test_default_limit_applies_when_the_question_has_none[analytical-600] _____
+
+client = <starlette.testclient.TestClient object at 0x10d9f7b60>
+signed_in = {'X-CSRF-Token': 'q-4NwnTDawqRFDM8mvBaRejyl4aOrLlTtl098QsR6dE'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6c580e87c486693035f', 'body': {'id': '6b2fa6c580e87c486693035f', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+which = 'analytical', limit = 600
+
+    @pytest.mark.parametrize(
+        ("which", "limit"),
+        [("descriptive", 600), ("analytical", 600), ("essay", 3000), ("precis", 500)],
+    )
+    def test_default_limit_applies_when_the_question_has_none(
+        client, signed_in, db, writing, which, limit
+    ) -> None:
+        stored_limit = next(
+            s["word_limit"] for s in stored(db, writing["id"])["snapshots"] if str(s["question_id"]) == writing[which]
+        )
+        assert stored_limit is None  # nothing was written into the snapshot
+        for n in (limit - 1, limit):
+>           assert put(client, signed_in, writing["id"], writing[which], answer_text=words(n)).is_success
+E           AssertionError: assert False
+E            +  where False = <Response [409 Conflict]>.is_success
+E            +    where <Response [409 Conflict]> = put(<starlette.testclient.TestClient object at 0x10d9f7b60>, {'X-CSRF-Token': 'q-4NwnTDawqRFDM8mvBaRejyl4aOrLlTtl098QsR6dE'}, '6b2fa6c580e87c486693035f', 'd00000000000000000000002', answer_text='word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word')
+E            +      where 'word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word' = words(600)
+
+tests/test_attempts_writing_limits.py:94: AssertionError
+______ test_default_limit_applies_when_the_question_has_none[essay-3000] _______
+
+client = <starlette.testclient.TestClient object at 0x10dcd5e50>
+signed_in = {'X-CSRF-Token': 'tiIT1PxvT3Dtx7Wg7LfxPLa3QKtUzRaG4d74NJgpZkw'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6c680e87c4866930363', 'body': {'id': '6b2fa6c680e87c4866930363', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+which = 'essay', limit = 3000
+
+    @pytest.mark.parametrize(
+        ("which", "limit"),
+        [("descriptive", 600), ("analytical", 600), ("essay", 3000), ("precis", 500)],
+    )
+    def test_default_limit_applies_when_the_question_has_none(
+        client, signed_in, db, writing, which, limit
+    ) -> None:
+        stored_limit = next(
+            s["word_limit"] for s in stored(db, writing["id"])["snapshots"] if str(s["question_id"]) == writing[which]
+        )
+        assert stored_limit is None  # nothing was written into the snapshot
+        for n in (limit - 1, limit):
+>           assert put(client, signed_in, writing["id"], writing[which], answer_text=words(n)).is_success
+E           AssertionError: assert False
+E            +  where False = <Response [409 Conflict]>.is_success
+E            +    where <Response [409 Conflict]> = put(<starlette.testclient.TestClient object at 0x10dcd5e50>, {'X-CSRF-Token': 'tiIT1PxvT3Dtx7Wg7LfxPLa3QKtUzRaG4d74NJgpZkw'}, '6b2fa6c680e87c4866930363', 'd00000000000000000000003', answer_text='word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word')
+E            +      where 'word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word' = words(3000)
+
+tests/test_attempts_writing_limits.py:94: AssertionError
+______ test_default_limit_applies_when_the_question_has_none[precis-500] _______
+
+client = <starlette.testclient.TestClient object at 0x10dcd5820>
+signed_in = {'X-CSRF-Token': 'S4LtyNUPYgFMdtMG2Ly5m-d4XgQ20gTh4PvZFjq8iQ4'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6c780e87c4866930367', 'body': {'id': '6b2fa6c780e87c4866930367', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+which = 'precis', limit = 500
+
+    @pytest.mark.parametrize(
+        ("which", "limit"),
+        [("descriptive", 600), ("analytical", 600), ("essay", 3000), ("precis", 500)],
+    )
+    def test_default_limit_applies_when_the_question_has_none(
+        client, signed_in, db, writing, which, limit
+    ) -> None:
+        stored_limit = next(
+            s["word_limit"] for s in stored(db, writing["id"])["snapshots"] if str(s["question_id"]) == writing[which]
+        )
+        assert stored_limit is None  # nothing was written into the snapshot
+        for n in (limit - 1, limit):
+>           assert put(client, signed_in, writing["id"], writing[which], answer_text=words(n)).is_success
+E           AssertionError: assert False
+E            +  where False = <Response [409 Conflict]>.is_success
+E            +    where <Response [409 Conflict]> = put(<starlette.testclient.TestClient object at 0x10dcd5820>, {'X-CSRF-Token': 'S4LtyNUPYgFMdtMG2Ly5m-d4XgQ20gTh4PvZFjq8iQ4'}, '6b2fa6c780e87c4866930367', 'd00000000000000000000004', answer_text='word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word')
+E            +      where 'word word word word word word word word word word word word word word word word word word word word word word word wo...ord word word word word word word word word word word word word word word word word word word word word word word word' = words(500)
+
+tests/test_attempts_writing_limits.py:94: AssertionError
+____________ test_the_refused_text_never_replaces_the_saved_answer _____________
+
+client = <starlette.testclient.TestClient object at 0x10d9f61b0>
+signed_in = {'X-CSRF-Token': 'pofnhmlSuS4Tkfvq5aBF7FeytorOSemOblDLLxAqWmI'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6c880e87c486693036b', 'body': {'id': '6b2fa6c880e87c486693036b', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_the_refused_text_never_replaces_the_saved_answer(client, signed_in, db, writing) -> None:
+        ok = put(client, signed_in, writing["id"], writing["descriptive"], answer_text=words(600))
+        revision = ok.json()["revision"]
+        over = put(
+            client, signed_in, writing["id"], writing["descriptive"], revision, answer_text=words(601)
+        )
+>       assert error(over) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_________ test_a_stored_limit_above_the_pilot_maximum_never_raises_it __________
+
+client = <starlette.testclient.TestClient object at 0x10dcd4fe0>
+signed_in = {'X-CSRF-Token': 'fiaeHK8BPJUQ-QiNm64oWn2Pn3jAZCB3jP6R7OfVYTg'}
+writing = {'id': '6b2fa6cb80e87c4866930373', 'body': {'id': '6b2fa6cb80e87c4866930373', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_a_stored_limit_above_the_pilot_maximum_never_raises_it(client, signed_in, writing) -> None:
+        high = writing["too_high"]
+        assert put(client, signed_in, writing["id"], high, answer_text=words(600)).is_success
+>       assert error(put(client, signed_in, writing["id"], high, 1, answer_text=words(601))) == (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            422,
+            "LIMIT_EXCEEDED",
+        )
+
+tests/test_attempts_writing_limits.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_____________ test_every_kind_of_whitespace_separates_words[space] _____________
+
+client = <starlette.testclient.TestClient object at 0x10d9f1370>
+signed_in = {'X-CSRF-Token': 'd2h-e1XEwHHtYJIv5amw7diq0Vty9v9nQAasi8JCQR0'}
+writing = {'id': '6b2fa6cd80e87c486693037b', 'body': {'id': '6b2fa6cd80e87c486693037b', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = ' '
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+__________ test_every_kind_of_whitespace_separates_words[two spaces] ___________
+
+client = <starlette.testclient.TestClient object at 0x10dd5e9c0>
+signed_in = {'X-CSRF-Token': 'ruQz5Q8G4BV_G7RuaJPyIDEdbHd8MBDZqU1Zzl6oZ9w'}
+writing = {'id': '6b2fa6ce80e87c486693037f', 'body': {'id': '6b2fa6ce80e87c486693037f', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '  '
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+______________ test_every_kind_of_whitespace_separates_words[lf] _______________
+
+client = <starlette.testclient.TestClient object at 0x10dd5dbb0>
+signed_in = {'X-CSRF-Token': 'h0UrMAiDqi1WwVpyno4SnqS8t-ujX7QwFyetz_PJRCA'}
+writing = {'id': '6b2fa6d080e87c4866930383', 'body': {'id': '6b2fa6d080e87c4866930383', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '\n'
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_____________ test_every_kind_of_whitespace_separates_words[crlf] ______________
+
+client = <starlette.testclient.TestClient object at 0x10dd30ce0>
+signed_in = {'X-CSRF-Token': 'GKQpNwu_FRTgsZgo42QoKfARa2SAKOPXdm0IjFQF48g'}
+writing = {'id': '6b2fa6d180e87c4866930387', 'body': {'id': '6b2fa6d180e87c4866930387', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '\r\n'
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+______________ test_every_kind_of_whitespace_separates_words[tab] ______________
+
+client = <starlette.testclient.TestClient object at 0x10dd68440>
+signed_in = {'X-CSRF-Token': 'Jyp-L_est-tO9RLB_AbTvnOHC_nQOmluOvGdcUty_M0'}
+writing = {'id': '6b2fa6d280e87c486693038b', 'body': {'id': '6b2fa6d280e87c486693038b', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '\t'
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_____________ test_every_kind_of_whitespace_separates_words[nbsp] ______________
+
+client = <starlette.testclient.TestClient object at 0x10dd33a70>
+signed_in = {'X-CSRF-Token': 'ZEBQJcfYm-vNqZX91jENy8Gb77F7_-RJy4r_ePzEVZk'}
+writing = {'id': '6b2fa6d380e87c486693038f', 'body': {'id': '6b2fa6d380e87c486693038f', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '\xa0'
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+__________ test_every_kind_of_whitespace_separates_words[ideographic] __________
+
+client = <starlette.testclient.TestClient object at 0x10dd83b90>
+signed_in = {'X-CSRF-Token': '6UJg4sIYD2SzrR9qLuV9UY3KjYC5sfoSk9dmR_CI4zc'}
+writing = {'id': '6b2fa6d480e87c4866930393', 'body': {'id': '6b2fa6d480e87c4866930393', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '\u3000'
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+___________ test_every_kind_of_whitespace_separates_words[em space] ____________
+
+client = <starlette.testclient.TestClient object at 0x10dd5d430>
+signed_in = {'X-CSRF-Token': 'f0NeIwfY76-JGaZH_hwKIjc_TFtGXzGuXyTgbH5Lluw'}
+writing = {'id': '6b2fa6d580e87c4866930397', 'body': {'id': '6b2fa6d580e87c4866930397', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = '\u2003'
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_____________ test_every_kind_of_whitespace_separates_words[mixed] _____________
+
+client = <starlette.testclient.TestClient object at 0x10dd5e1b0>
+signed_in = {'X-CSRF-Token': 'a49cIkmD1fdasmRJgtDXAvyYWSjCdvuXjKVIO0COcUc'}
+writing = {'id': '6b2fa6d680e87c486693039b', 'body': {'id': '6b2fa6d680e87c486693039b', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+separator = ' \n\n '
+
+    @pytest.mark.parametrize(
+        "separator",
+        [" ", "  ", "\n", "\r\n", "\t", "\u00a0", "\u3000", "\u2003", " \n\n "],
+        ids=["space", "two spaces", "lf", "crlf", "tab", "nbsp", "ideographic", "em space", "mixed"],
+    )
+    def test_every_kind_of_whitespace_separates_words(client, signed_in, writing, separator) -> None:
+        ok = separator.join(["word"] * 600)
+        assert put(client, signed_in, writing["id"], writing["analytical"], answer_text=ok).is_success
+        over = separator.join(["word"] * 601)
+        response = put(client, signed_in, writing["id"], writing["analytical"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_________ test_punctuation_and_trailing_breaks_do_not_change_the_count _________
+
+client = <starlette.testclient.TestClient object at 0x10dd83ef0>
+signed_in = {'X-CSRF-Token': 'E8dfNQ_4_QUyLRJDsW6bmI4Efbp8RbB8n6k_gyX0dnE'}
+writing = {'id': '6b2fa6d780e87c486693039f', 'body': {'id': '6b2fa6d780e87c486693039f', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_punctuation_and_trailing_breaks_do_not_change_the_count(client, signed_in, writing) -> None:
+        sentence = "Word, word; word. (word) \"word\" word!\n\n"
+        text = sentence * 100  # 600 words
+        assert put(client, signed_in, writing["id"], writing["descriptive"], answer_text=text).is_success
+        over = text + "one more"
+        response = put(client, signed_in, writing["id"], writing["descriptive"], 1, answer_text=over)
+>       assert error(response) == (422, "LIMIT_EXCEEDED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [200 OK]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+________ test_the_start_response_shows_the_limit_that_will_be_enforced _________
+
+writing = {'id': '6b2fa6db80e87c48669303ab', 'body': {'id': '6b2fa6db80e87c48669303ab', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_the_start_response_shows_the_limit_that_will_be_enforced(writing) -> None:
+        by_id = {q["question_id"]: q for q in writing["body"]["questions"]}
+        shown = {name: by_id[writing[name]]["word_limit"] for name in writing if name in {
+            "descriptive", "analytical", "essay", "precis", "strict", "too_high", "comprehension", "mcq"
+        }}
+>       assert shown == {
+            "descriptive": 600,
+            "analytical": 600,
+            "essay": 3000,
+            "precis": 500,
+            "strict": 100,
+            "too_high": 600,
+            "comprehension": None,
+            "mcq": None,
+        }
+E       AssertionError: assert {'descriptive...s': None, ...} == {'descriptive...is': 500, ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'analytical': None} != {'analytical': 600}
+E         {'descriptive': None} != {'descriptive': 600}
+E         {'precis': None} != {'precis': 500}
+E         {'too_high': 900} != {'too_high': 600}
+E         {'essay': None} != {'essay': 3000}
+E         Use -v to get more diff
+
+tests/test_attempts_writing_limits.py:182: AssertionError
+__________ test_reopening_shows_the_same_limits_and_the_marking_mode ___________
+
+client = <starlette.testclient.TestClient object at 0x10dd83860>
+signed_in = {'X-CSRF-Token': '_gTzrF0zQuGVrx6naIZ5Lq1Q72v0P7VCIndkC3YtFzk'}
+writing = {'id': '6b2fa6dc80e87c48669303af', 'body': {'id': '6b2fa6dc80e87c48669303af', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_reopening_shows_the_same_limits_and_the_marking_mode(client, signed_in, writing) -> None:
+        detail = client.get(f"{ATTEMPTS}/{writing['id']}").json()
+        by_id = {q["question_id"]: q for q in detail["questions"]}
+>       assert by_id[writing["essay"]]["word_limit"] == 3000
+E       assert None == 3000
+
+tests/test_attempts_writing_limits.py:197: AssertionError
+___________ test_a_practice_attempt_with_nothing_answered_is_refused ___________
+
+client = <starlette.testclient.TestClient object at 0x10dda2f30>
+signed_in = {'X-CSRF-Token': 'GRyi-FrduR4wIPoWt_Ef0h5q6xn6PYn07l51WUg19ik'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6df80e87c48669303bd', 'body': {'id': '6b2fa6df80e87c48669303bd', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_a_practice_attempt_with_nothing_answered_is_refused(client, signed_in, db, writing) -> None:
+        response = submit(client, signed_in, writing["id"])
+>       assert error(response) == (422, "VALIDATION_FAILED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+______________ test_blank_and_whitespace_only_text_is_no_answer[] ______________
+
+client = <starlette.testclient.TestClient object at 0x10dd5d760>
+signed_in = {'X-CSRF-Token': 'ePF7iNvNEs-PVAWUGTSXEGSrOzMkI6cAtr8TFYP7m6E'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6e080e87c48669303c1', 'body': {'id': '6b2fa6e080e87c48669303c1', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+blank = ''
+
+    @pytest.mark.parametrize("blank", ["", " ", "   \n\t  ", "\u00a0\u3000\n", "\ufeff"])
+    def test_blank_and_whitespace_only_text_is_no_answer(client, signed_in, db, writing, blank) -> None:
+        assert put(client, signed_in, writing["id"], writing["essay"], answer_text=blank).is_success
+        response = submit(client, signed_in, writing["id"])
+>       assert error(response) == (422, "VALIDATION_FAILED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_____________ test_blank_and_whitespace_only_text_is_no_answer[ ] ______________
+
+client = <starlette.testclient.TestClient object at 0x10de115b0>
+signed_in = {'X-CSRF-Token': 'z5aWqqLTGRJLXqj7O9613-nruET0D9fH3qKV3wklNmk'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6e180e87c48669303c5', 'body': {'id': '6b2fa6e180e87c48669303c5', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+blank = ' '
+
+    @pytest.mark.parametrize("blank", ["", " ", "   \n\t  ", "\u00a0\u3000\n", "\ufeff"])
+    def test_blank_and_whitespace_only_text_is_no_answer(client, signed_in, db, writing, blank) -> None:
+        assert put(client, signed_in, writing["id"], writing["essay"], answer_text=blank).is_success
+        response = submit(client, signed_in, writing["id"])
+>       assert error(response) == (422, "VALIDATION_FAILED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_________ test_blank_and_whitespace_only_text_is_no_answer[   \n\t  ] __________
+
+client = <starlette.testclient.TestClient object at 0x10ddb5070>
+signed_in = {'X-CSRF-Token': '_c7qoSPXsmCoYCloOGvJnVclobqzyyG0EWaE6yEg1Yk'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6e280e87c48669303c9', 'body': {'id': '6b2fa6e280e87c48669303c9', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+blank = '   \n\t  '
+
+    @pytest.mark.parametrize("blank", ["", " ", "   \n\t  ", "\u00a0\u3000\n", "\ufeff"])
+    def test_blank_and_whitespace_only_text_is_no_answer(client, signed_in, db, writing, blank) -> None:
+        assert put(client, signed_in, writing["id"], writing["essay"], answer_text=blank).is_success
+        response = submit(client, signed_in, writing["id"])
+>       assert error(response) == (422, "VALIDATION_FAILED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+________ test_blank_and_whitespace_only_text_is_no_answer[\xa0\u3000\n] ________
+
+client = <starlette.testclient.TestClient object at 0x10dd6bbf0>
+signed_in = {'X-CSRF-Token': 'i9DYH3EHqsYpicp3vSt9VPDUpXN4MqKqzxukZYNdWUU'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6e380e87c48669303cd', 'body': {'id': '6b2fa6e380e87c48669303cd', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+blank = '\xa0\u3000\n'
+
+    @pytest.mark.parametrize("blank", ["", " ", "   \n\t  ", "\u00a0\u3000\n", "\ufeff"])
+    def test_blank_and_whitespace_only_text_is_no_answer(client, signed_in, db, writing, blank) -> None:
+        assert put(client, signed_in, writing["id"], writing["essay"], answer_text=blank).is_success
+        response = submit(client, signed_in, writing["id"])
+>       assert error(response) == (422, "VALIDATION_FAILED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+___________ test_blank_and_whitespace_only_text_is_no_answer[\ufeff] ___________
+
+client = <starlette.testclient.TestClient object at 0x10ddb6db0>
+signed_in = {'X-CSRF-Token': 'LzQQpXWPoGhHCC8jmlYlUfslcN3XlbXK7MbMwu14kWY'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6e480e87c48669303d1', 'body': {'id': '6b2fa6e480e87c48669303d1', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+blank = '\ufeff'
+
+    @pytest.mark.parametrize("blank", ["", " ", "   \n\t  ", "\u00a0\u3000\n", "\ufeff"])
+    def test_blank_and_whitespace_only_text_is_no_answer(client, signed_in, db, writing, blank) -> None:
+        assert put(client, signed_in, writing["id"], writing["essay"], answer_text=blank).is_success
+        response = submit(client, signed_in, writing["id"])
+>       assert error(response) == (422, "VALIDATION_FAILED")
+               ^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def error(response) -> tuple[int, str]:
+>       return response.status_code, response.json()["error"]["code"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:48: KeyError
+_________________ test_an_answer_cleared_again_is_blank_again __________________
+
+client = <starlette.testclient.TestClient object at 0x10de114f0>
+signed_in = {'X-CSRF-Token': 'JOXsguD0qI-_v1qK-d__8lwQR8SplCFE3yNq_AZhR6k'}
+writing = {'id': '6b2fa6e580e87c48669303d5', 'body': {'id': '6b2fa6e580e87c48669303d5', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_an_answer_cleared_again_is_blank_again(client, signed_in, writing) -> None:
+        first = put(client, signed_in, writing["id"], writing["mcq"], selected_option_id="A")
+        put(client, signed_in, writing["id"], writing["mcq"], first.json()["revision"], selected_option_id=None)
+>       assert issues(submit(client, signed_in, writing["id"])) == [("answers", "blank_submission")]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def issues(response) -> list[tuple[str, str]]:
+>       return [(f["path"], f["issue"]) for f in response.json()["error"]["fields"]]
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:52: KeyError
+_____________ test_a_refused_submit_can_be_retried_after_answering _____________
+
+client = <starlette.testclient.TestClient object at 0x10ddb9790>
+signed_in = {'X-CSRF-Token': 'RqRBOhH7bojS8P4DhcJern6sxGCcUFagdQ4NAEcT0IQ'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+writing = {'id': '6b2fa6e680e87c48669303d9', 'body': {'id': '6b2fa6e680e87c48669303d9', 'mode': 'QUESTION_BANK', 'subject_id': '...0001', 'topic_ids': [], ...}, 'descriptive': 'd00000000000000000000001', 'analytical': 'd00000000000000000000002', ...}
+
+    def test_a_refused_submit_can_be_retried_after_answering(client, signed_in, db, writing) -> None:
+>       assert submit(client, signed_in, writing["id"]).status_code == 422
+E       AssertionError: assert 202 == 422
+E        +  where 202 = <Response [202 Accepted]>.status_code
+E        +    where <Response [202 Accepted]> = submit(<starlette.testclient.TestClient object at 0x10ddb9790>, {'X-CSRF-Token': 'RqRBOhH7bojS8P4DhcJern6sxGCcUFagdQ4NAEcT0IQ'}, '6b2fa6e680e87c48669303d9')
+
+tests/test_attempts_writing_limits.py:257: AssertionError
+_________________ test_topic_practice_is_refused_the_same_way __________________
+
+client = <starlette.testclient.TestClient object at 0x10dda3380>
+signed_in = {'X-CSRF-Token': 'Tzfdm-mQNKKPQEMXhV2pylYKTPAfqdAcwqB2K1zdZtM'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+
+    def test_topic_practice_is_refused_the_same_way(client, signed_in, db) -> None:
+        from tests.factories.learning import T1
+    
+        make_question(db, 1, "DESCRIPTIVE", word_limit=None)
+        body = {"mode": "TOPIC", "subject_id": SUBJECT, "topic_ids": [T1], "question_count": 1}
+        attempt_id = client.post(ATTEMPTS, json=body, headers=signed_in).json()["id"]
+        response = submit(client, signed_in, attempt_id)
+>       assert issues(response) == [("answers", "blank_submission")]
+               ^^^^^^^^^^^^^^^^
+
+tests/test_attempts_writing_limits.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [202 Accepted]>
+
+    def issues(response) -> list[tuple[str, str]]:
+>       return [(f["path"], f["issue"]) for f in response.json()["error"]["fields"]]
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+tests/test_attempts_writing_limits.py:52: KeyError
+____ test_a_mock_paper_with_every_question_skipped_is_recorded_not_refused _____
+
+client = <starlette.testclient.TestClient object at 0x10ddba990>
+signed_in = {'X-CSRF-Token': 'AyPs1fu1bU7a4OIz7NNM-IsLl17r0uXzmEVJAK_JkWw'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+paper_bank = {'mcq': ['d00000000000000000000001', 'd00000000000000000000002', 'd00000000000000000000003'], 'short': ['d00000000000000000000004', 'd00000000000000000000005', 'd00000000000000000000006', 'd00000000000000000000007']}
+
+    def test_a_mock_paper_with_every_question_skipped_is_recorded_not_refused(
+        client, signed_in, db, paper_bank
+    ) -> None:
+        paper = start_paper(client, signed_in).json()
+        done = submit(client, signed_in, paper["id"])
+        assert done.status_code == 202 and done.json()["submission_reason"] == "MANUAL"
+        document = stored(db, paper["id"])
+        assert all(r["saved_at"] is None for r in document["responses"])
+        assessment_engine.run_cycle()
+        body = client.get(f"{ATTEMPTS}/{paper['id']}/paper-results").json()
+        assert [s["answered"] for s in body["sections"]] == [0, 0]
+>       assert all(q["counted"] is False for s in body["sections"] for q in s["questions"])
+E       assert False
+E        +  where False = all(<generator object test_a_mock_paper_with_every_question_skipped_is_recorded_not_refused.<locals>.<genexpr> at 0x10de1f3e0>)
+
+tests/test_attempts_writing_limits.py:338: AssertionError
+__ test_whitespace_in_a_mock_paper_is_a_skip_and_a_draft_can_still_be_cleared __
+
+client = <starlette.testclient.TestClient object at 0x10ddb4230>
+signed_in = {'X-CSRF-Token': 'BNSHdoNzVNVpGmTKsnkrGXfU8Txq41FvPaMu_kRyqcs'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a14_test')
+paper_bank = {'mcq': ['d00000000000000000000001', 'd00000000000000000000002', 'd00000000000000000000003'], 'short': ['d00000000000000000000004', 'd00000000000000000000005', 'd00000000000000000000006', 'd00000000000000000000007']}
+
+    def test_whitespace_in_a_mock_paper_is_a_skip_and_a_draft_can_still_be_cleared(
+        client, signed_in, db, paper_bank
+    ) -> None:
+        paper = start_paper(client, signed_in).json()
+        mcq = paper_bank["mcq"][0]
+        first = put(client, signed_in, paper["id"], mcq, selected_option_id="A")
+        cleared = put(client, signed_in, paper["id"], mcq, first.json()["revision"], selected_option_id=None)
+        assert cleared.is_success
+        detail = client.get(f"{ATTEMPTS}/{paper['id']}").json()
+>       assert detail["responses"] == []
+E       AssertionError: assert [{'question_i...:17.355000Z'}] == []
+E         
+E         Left contains one more item: {'question_id': 'd00000000000000000000001', 'answer_text': None, 'selected_option_id': None, 'saved_at': '2026-12-26T11:37:17.355000Z'}
+E         Use -v to get more diff
+
+tests/test_attempts_writing_limits.py:350: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_attempts_writing_limits.py::test_default_limit_applies_when_the_question_has_none[descriptive-600]
+FAILED tests/test_attempts_writing_limits.py::test_default_limit_applies_when_the_question_has_none[analytical-600]
+FAILED tests/test_attempts_writing_limits.py::test_default_limit_applies_when_the_question_has_none[essay-3000]
+FAILED tests/test_attempts_writing_limits.py::test_default_limit_applies_when_the_question_has_none[precis-500]
+FAILED tests/test_attempts_writing_limits.py::test_the_refused_text_never_replaces_the_saved_answer
+FAILED tests/test_attempts_writing_limits.py::test_a_stored_limit_above_the_pilot_maximum_never_raises_it
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[space]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[two spaces]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[lf]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[crlf]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[tab]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[nbsp]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[ideographic]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[em space]
+FAILED tests/test_attempts_writing_limits.py::test_every_kind_of_whitespace_separates_words[mixed]
+FAILED tests/test_attempts_writing_limits.py::test_punctuation_and_trailing_breaks_do_not_change_the_count
+FAILED tests/test_attempts_writing_limits.py::test_the_start_response_shows_the_limit_that_will_be_enforced
+FAILED tests/test_attempts_writing_limits.py::test_reopening_shows_the_same_limits_and_the_marking_mode
+FAILED tests/test_attempts_writing_limits.py::test_a_practice_attempt_with_nothing_answered_is_refused
+FAILED tests/test_attempts_writing_limits.py::test_blank_and_whitespace_only_text_is_no_answer[]
+FAILED tests/test_attempts_writing_limits.py::test_blank_and_whitespace_only_text_is_no_answer[ ]
+FAILED tests/test_attempts_writing_limits.py::test_blank_and_whitespace_only_text_is_no_answer[   \n\t  ]
+FAILED tests/test_attempts_writing_limits.py::test_blank_and_whitespace_only_text_is_no_answer[\xa0\u3000\n]
+FAILED tests/test_attempts_writing_limits.py::test_blank_and_whitespace_only_text_is_no_answer[\ufeff]
+FAILED tests/test_attempts_writing_limits.py::test_an_answer_cleared_again_is_blank_again
+FAILED tests/test_attempts_writing_limits.py::test_a_refused_submit_can_be_retried_after_answering
+FAILED tests/test_attempts_writing_limits.py::test_topic_practice_is_refused_the_same_way
+FAILED tests/test_attempts_writing_limits.py::test_a_mock_paper_with_every_question_skipped_is_recorded_not_refused
+FAILED tests/test_attempts_writing_limits.py::test_whitespace_in_a_mock_paper_is_a_skip_and_a_draft_can_still_be_cleared
+29 failed, 9 passed in 42.45s
+----
+=========================== short test summary info ============================
+ERROR tests/unit/test_writing_rules.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.29s

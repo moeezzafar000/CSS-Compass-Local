@@ -1,0 +1,16 @@
+# A1.3 live restore rehearsal (FT-22, BRT-10, IT-08): real mongodump / mongorestore, MongoDB 6.0.4 + database tools 100.6.1
+# Throwaway database css_compass_a13_live, synthetic users A (deleted) and B (kept). 26 Dec 2026.
+# Steps: seed -> mongodump (backup holds A) -> DELETE /me as A -> python -m app.worker --once -> mongorestore --drop -> python -m app.worker --replay-deletions
+# Note: a first mongorestore with the database name in --uri restored nothing (it printed no error); restoring with
+#   mongorestore --drop --uri mongodb://localhost:27017 --nsInclude 'css_compass_a13_live.*' --dir <dump>
+# worked (8 documents restored). Steps 5 to 7 below are from that run.
+
+1 seeded           A {'users': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1} B {'users': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1} ledger rows 0
+2 mongodump taken (backup holds the account)
+3 DELETE /me -> 202
+4 after purge      A {'users': 0, 'bookmarks': 0, 'attempts': 0, 'evaluations': 0} B {'users': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1} ledger rows 1
+5 after mongorestore --drop A {'users': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1} B {'users': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1} ledger rows 0
+6 python -m app.worker --replay-deletions exit code 0
+   2026-12-26 15:04:02,412 INFO Deletion replay: 1 requests, 1 ledger rows restored, removed {'bookmarks': 1, 'evaluations': 1, 'attempts': 1, 'users': 1}
+   2026-12-26 15:04:02,413 INFO Deletion replay finished: ReplayReport(requests=1, rows_restored=1, records_removed={'bookmarks': 1, 'evaluations': 1, 'attempts': 1, 'users': 1}, compacted=0)
+7 after replay A {'users': 0, 'bookmarks': 0, 'attempts': 0, 'evaluations': 0} B {'users': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1} ledger rows 1

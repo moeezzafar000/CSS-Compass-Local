@@ -1,0 +1,39 @@
+A1.5 real-browser and live-API check (26 Dec 2026)
+
+Setup: a real API process (uvicorn, port 8000) and the Vite dev server (port 5173) in front of a throwaway database
+`css_compass_a15_demo` (seed script, `--reset`), never `css_compass`. The Browser pane drove the real screens. Both
+servers were stopped afterwards. Demo accounts only (admin@example.test, student1@example.test), seed placeholder data.
+
+Before the edit (API, signed in as the demo admin)
+  Pakistan Affairs trends: 3 papers (2021, 2022, 2023), 4 questions. Question "In which year did the Muslim League
+  pass the Lahore Resolution?" is version 1, PUBLISHED, past_paper {year 2021, question_no 1}.
+
+Admin screen, edit, save, publish
+  /admin/questions/<id>: the read view lists "Past paper: 2021, question 1".
+  Revise: the form opens with "Examination year" 2021 and "Question number in the paper" 1 already filled
+  (browser-admin-form-prefilled.jpg). Appended " (reworded in the admin form)" to the question.
+  Blanked the year and pressed Save: refused in the browser, "Enter the examination year, 1950 to 2100." (no request).
+  Typed 2021 back and saved: "Saved as draft version 2."; the read view of version 2 still says "2021, question 1".
+  Submit for review -> Pending review -> Approve -> Published.
+
+After (API)
+  version 1: WITHDRAWN, past_paper {2021, 1}  (kept as history)
+  version 2: PUBLISHED, past_paper {2021, 1}
+  Pakistan Affairs trends: still 3 papers and **4 questions** (the audit saw 4 become 3 after one edit).
+
+Student screen /trends, Pakistan Affairs (signed in as student1; browser-trends-after-edit.jpg)
+  "Based on 3 Pakistan Affairs papers, 2021-2023, 4 tagged questions." Topics list the source questions
+  ("Freedom movement 2021 Q1", "Constitutional development 2021 Q2, 2023 Q5", "Foreign policy 2022 Q1").
+  "What was counted": 2021 = 2, 2022 = 1, 2023 = 1 questions recorded, with the sentence that the system does not know
+  how many questions each real paper had, and "Fewer than 5 papers are recorded (3), so topics are not ranked."
+  English (Essay) with no data: "No past-paper questions are tagged for this subject yet." plus the same limits box.
+
+Student screen /study/past-papers (past-paper resources, FR-007)
+  Topic filter is disabled with "Choose a subject first"; after choosing Pakistan Affairs it lists that subject's topics.
+  Pakistan Affairs + Freedom movement + 2022 -> "Showing 1 of 1" (the 2022 paper, tagged Freedom movement and
+  Constitutional development).
+  Pakistan Affairs + Foreign policy + 2022 -> "No past papers match these filters." (browser-past-papers-empty-filter.jpg).
+
+Not covered by the browser check (covered by automated tests instead): duplicate subject/year/number (409), the server
+refusing a bad year, authorization (student 403, visitor 401), the snapshot of a started attempt, republishing several
+times in a row. The check was driven by hand, not by a Playwright script.

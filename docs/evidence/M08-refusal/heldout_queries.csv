@@ -1,0 +1,83 @@
+query_id,family_id,split,subject,topic,query,relevant_resource_keys,answerable
+A-PA-01-NOTE-2-q1,A-PA-01-NOTE-2,TEST,PA,PA-01,How did Muslim League demands change from separate electorates in 1906 to 1940?,RES-PA-01-NOTE-2,1
+A-PA-01-NOTE-2-q2,A-PA-01-NOTE-2,TEST,PA,PA-01,What were Jinnah's Fourteen Points of 1929 asking for?,RES-PA-01-NOTE-2,1
+A-PA-01-NOTE-3-q1,A-PA-01-NOTE-3,TEST,PA,PA-01,How did the Muslim League go from 104 seats in 1937 to winning all Muslim seats in 1945?,RES-PA-01-NOTE-3,1
+A-PA-01-NOTE-3-q2,A-PA-01-NOTE-3,TEST,PA,PA-01,Why did support for the League grow so much between 1937 and 1946?,RES-PA-01-NOTE-3,1
+A-PA-01-NOTE-6-q1,A-PA-01-NOTE-6,TEST,PA,PA-01,What was the Aligarh Movement and what did it achieve?,RES-PA-01-NOTE-6,1
+A-PA-01-NOTE-6-q2,A-PA-01-NOTE-6,TEST,PA,PA-01,When did the Muhammadan Anglo-Oriental College become a university?,RES-PA-01-NOTE-6,1
+A-PA-01-NOTE-7-q1,A-PA-01-NOTE-7,TEST,PA,PA-01,Why was the partition of Bengal in 1905 annulled and how did Muslims react?,RES-PA-01-NOTE-7,1
+A-PA-01-NOTE-7-q2,A-PA-01-NOTE-7,TEST,PA,PA-01,How did Muslims of East Bengal view the new province created in 1905?,RES-PA-01-NOTE-7,1
+A-PA-02-NOTE-1-q1,A-PA-02-NOTE-1,TEST,PA,PA-02,What is the two-nation theory?,RES-PA-02-NOTE-1,1
+A-PA-02-NOTE-1-q2,A-PA-02-NOTE-1,TEST,PA,PA-02,Who opposed the idea that Hindus and Muslims were separate nations?,RES-PA-02-NOTE-1,1
+A-PA-02-NOTE-3-q1,A-PA-02-NOTE-3,TEST,PA,PA-02,What did Jinnah say in his 11 August 1947 speech to the Constituent Assembly?,RES-PA-02-NOTE-3,1
+A-PA-02-NOTE-3-q2,A-PA-02-NOTE-3,TEST,PA,PA-02,Did Jinnah want Pakistan to be a secular state or a theocracy?,RES-PA-02-NOTE-3,1
+A-PA-02-NOTE-4-q1,A-PA-02-NOTE-4,TEST,PA,PA-02,What is the Objectives Resolution of 1949?,RES-PA-02-NOTE-4,1
+A-PA-02-NOTE-4-q2,A-PA-02-NOTE-4,TEST,PA,PA-02,What changed when the Objectives Resolution became Article 2A?,RES-PA-02-NOTE-4,1
+A-PA-03-NOTE-1-q1,A-PA-03-NOTE-1,TEST,PA,PA-03,Where in the Constitution is the rule that the CCI must meet every ninety days?,RES-PA-03-NOTE-1,1
+A-PA-03-NOTE-1-q2,A-PA-03-NOTE-1,TEST,PA,PA-03,How should I read a constitutional amendment for an exam answer?,RES-PA-03-NOTE-1,1
+A-PA-04-NOTE-1-q1,A-PA-04-NOTE-1,TEST,PA,PA-04,What evidence would show that Gwadar airport increased regional trade?,RES-PA-04-NOTE-1,1
+A-PA-04-NOTE-1-q2,A-PA-04-NOTE-1,TEST,PA,PA-04,When did the new Gwadar airport start operating?,RES-PA-04-NOTE-1,1
+A-PA-05-NOTE-3-q1,A-PA-05-NOTE-3,TEST,PA,PA-05,What is disinflation and why do families still struggle when inflation falls?,RES-PA-05-NOTE-3,1
+A-PA-05-NOTE-3-q2,A-PA-05-NOTE-3,TEST,PA,PA-05,How does the consumer price index measure the cost of living?,RES-PA-05-NOTE-3,1
+A-PA-06-NOTE-1-q1,A-PA-06-NOTE-1,TEST,PA,PA-06,Did crop output fall in FY2024-25 because of less area or lower yield?,RES-PA-06-NOTE-1,1
+A-PA-06-NOTE-1-q2,A-PA-06-NOTE-1,TEST,PA,PA-06,How is crop production related to cultivated area and yield per hectare?,RES-PA-06-NOTE-1,1
+A-PA-06-NOTE-3-q1,A-PA-06-NOTE-3,TEST,PA,PA-06,Why can floods and irrigation shortages happen in the same year?,RES-PA-06-NOTE-3,1
+A-PA-06-NOTE-3-q2,A-PA-06-NOTE-3,TEST,PA,PA-06,How does the timing of river flows affect water for farming in Pakistan?,RES-PA-06-NOTE-3,1
+A-CA-01-NOTE-2-q1,A-CA-01-NOTE-2,TEST,CA,CA-01,How many children are out of school in Pakistan?,RES-CA-01-NOTE-2,1
+A-CA-01-NOTE-2-q2,A-CA-01-NOTE-2,TEST,CA,CA-01,What should be measured to judge a programme that brings children back to school?,RES-CA-01-NOTE-2,1
+A-CA-01-NOTE-3-q1,A-CA-01-NOTE-3,TEST,CA,CA-01,How many families received cash transfers after the 2022 floods?,RES-CA-01-NOTE-3,1
+A-CA-01-NOTE-3-q2,A-CA-01-NOTE-3,TEST,CA,CA-01,Why might a poverty registry miss some households after a disaster?,RES-CA-01-NOTE-3,1
+A-CA-02-NOTE-2-q1,A-CA-02-NOTE-2,TEST,CA,CA-02,Has CPEC been extended to Afghanistan?,RES-CA-02-NOTE-2,1
+A-CA-02-NOTE-2-q2,A-CA-02-NOTE-2,TEST,CA,CA-02,"What did China, Afghanistan and Pakistan agree at their trilateral dialogue in 2023?",RES-CA-02-NOTE-2,1
+A-CA-05-NOTE-1-q1,A-CA-05-NOTE-1,TEST,CA,CA-05,What are the temperature goals of the Paris Agreement?,RES-CA-05-NOTE-1,1
+A-CA-05-NOTE-1-q2,A-CA-05-NOTE-1,TEST,CA,CA-05,What is the difference between climate mitigation and adaptation?,RES-CA-05-NOTE-1;RES-CA-05-NOTE-3,1
+A-CA-05-NOTE-2-q1,A-CA-05-NOTE-2,TEST,CA,CA-05,What is a nationally determined contribution?,RES-CA-05-NOTE-2,1
+A-CA-05-NOTE-2-q2,A-CA-05-NOTE-2,TEST,CA,CA-05,How can two countries' climate pledges be compared fairly?,RES-CA-05-NOTE-2,1
+A-CA-05-NOTE-3-q1,A-CA-05-NOTE-3,TEST,CA,CA-05,How much climate investment does Pakistan need according to the World Bank?,RES-CA-05-NOTE-3,1
+A-CA-05-NOTE-3-q2,A-CA-05-NOTE-3,TEST,CA,CA-05,Is the 348 billion dollar figure Pakistan's adaptation financing gap?,RES-CA-05-NOTE-3,1
+A-ESS-01-NOTE-1-q1,A-ESS-01-NOTE-1,TEST,ENG-ESSAY,ESS-01,How should I answer counterarguments in an essay?,RES-ESS-01-NOTE-1,1
+A-ESS-01-NOTE-1-q2,A-ESS-01-NOTE-1,TEST,ENG-ESSAY,ESS-01,What should I do with the strongest objection to my argument?,RES-ESS-01-NOTE-1,1
+A-PC-01-NOTE-1-q1,A-PC-01-NOTE-1,TEST,ENG-PC,PC-01,How do I write a precis without changing the author's argument?,RES-PC-01-NOTE-1,1
+A-PC-01-NOTE-1-q2,A-PC-01-NOTE-1,TEST,ENG-PC,PC-01,What should I remove when summarizing a passage?,RES-PC-01-NOTE-1,1
+A-GSA-03-NOTE-1-q1,A-GSA-03-NOTE-1,TEST,GSA,GSA-03,How does paving increase rainfall runoff?,RES-GSA-03-NOTE-1,1
+A-GSA-03-NOTE-1-q2,A-GSA-03-NOTE-1,TEST,GSA,GSA-03,How do I calculate the volume of rain collected from a roof?,RES-GSA-03-NOTE-1,1
+A-GSA-04-NOTE-1-q1,A-GSA-04-NOTE-1,TEST,GSA,GSA-04,How do I calculate percentage change?,RES-GSA-04-NOTE-1,1
+A-GSA-04-NOTE-1-q2,A-GSA-04-NOTE-1,TEST,GSA,GSA-04,What is the difference between percentage points and percent change?,RES-GSA-04-NOTE-1,1
+A-ISL-01-NOTE-1-q1,A-ISL-01-NOTE-1,TEST,ISL,ISL-01,What does Surah An-Nisa 4:58 say about trust and justice?,RES-ISL-01-NOTE-1,1
+A-ISL-01-NOTE-1-q2,A-ISL-01-NOTE-1,TEST,ISL,ISL-01,How does the Quranic command to return trusts apply to a committee handling funds?,RES-ISL-01-NOTE-1,1
+A-ISL-02-NOTE-1-q1,A-ISL-02-NOTE-1,TEST,ISL,ISL-02,What happened at Hudaybiyyah when the companions hesitated to sacrifice?,RES-ISL-02-NOTE-1,1
+A-ISL-02-NOTE-1-q2,A-ISL-02-NOTE-1,TEST,ISL,ISL-02,What advice did Umm Salama give the Prophet?,RES-ISL-02-NOTE-1,1
+A-ISL-04-NOTE-1-q1,A-ISL-04-NOTE-1,TEST,ISL,ISL-04,What does Surah Al-Baqarah 2:282 say about recording debts?,RES-ISL-04-NOTE-1,1
+A-ISL-04-NOTE-1-q2,A-ISL-04-NOTE-1,TEST,ISL,ISL-04,Why should a loan with a future repayment date be written down?,RES-ISL-04-NOTE-1,1
+U-PA-01-01-near-q1,U-PA-01-01-near,TEST,PA,PA-01,What was decided at the Simla Conference of 1945?,,0
+U-PA-01-01-near-q2,U-PA-01-01-near,TEST,PA,PA-01,Why did the Simla talks under Lord Wavell fail?,,0
+U-PA-01-02-near-q1,U-PA-01-02-near,TEST,PA,PA-01,What was the role of the Radcliffe Award in drawing the Punjab boundary?,,0
+U-PA-01-02-near-q2,U-PA-01-02-near,TEST,PA,PA-01,How did Radcliffe decide the border between India and Pakistan?,,0
+U-PA-02-04-near-q1,U-PA-02-04-near,TEST,PA,PA-02,What were the main features of the 1956 Constitution?,,0
+U-PA-02-04-near-q2,U-PA-02-04-near,TEST,PA,PA-02,Why was the 1956 constitution abrogated?,,0
+U-PA-02-05-near-q1,U-PA-02-05-near,TEST,PA,PA-02,What was Allama Mashriqi's Khaksar movement?,,0
+U-PA-02-05-near-q2,U-PA-02-05-near,TEST,PA,PA-02,What did the Khaksar Tehreek want?,,0
+U-PA-03-07-near-q1,U-PA-03-07-near,TEST,PA,PA-03,How is the Chief Justice of Pakistan appointed?,,0
+U-PA-03-07-near-q2,U-PA-03-07-near,TEST,PA,PA-03,What is the role of the Judicial Commission in appointing judges?,,0
+U-PA-05-09-near-q1,U-PA-05-09-near,TEST,PA,PA-05,What is the State Bank's current policy rate?,,0
+U-PA-05-09-near-q2,U-PA-05-09-near,TEST,PA,PA-05,Why does the State Bank raise interest rates to fight inflation?,,0
+U-PA-05-10-near-q1,U-PA-05-10-near,TEST,PA,PA-05,How does the IMF Extended Fund Facility work for Pakistan?,,0
+U-PA-05-10-near-q2,U-PA-05-10-near,TEST,PA,PA-05,What conditions did the IMF attach to its loan programme?,,0
+U-CA-02-14-near-q1,U-CA-02-14-near,TEST,CA,CA-02,What was agreed in the latest Pakistan-United States strategic dialogue?,,0
+U-CA-02-14-near-q2,U-CA-02-14-near,TEST,CA,CA-02,How are Pakistan's relations with the United States changing?,,0
+U-CA-05-18-off-q1,U-CA-05-18-off,TEST,CA,CA-05,"What is the best laptop for students under 100,000 rupees?",,0
+U-CA-05-18-off-q2,U-CA-05-18-off,TEST,CA,CA-05,Which laptop should I buy for CSS preparation?,,0
+U-ESS-03-20-near-q1,U-ESS-03-20-near,TEST,ENG-ESSAY,ESS-03,How do I write a strong conclusion for an essay?,,0
+U-ESS-03-20-near-q2,U-ESS-03-20-near,TEST,ENG-ESSAY,ESS-03,What should the last paragraph of an essay contain?,,0
+U-PC-01-23-near-q1,U-PC-01-23-near,TEST,ENG-PC,PC-01,How do I change a sentence from active to passive voice?,,0
+U-PC-01-23-near-q2,U-PC-01-23-near,TEST,ENG-PC,PC-01,Change into passive voice: the committee approved the plan.,,0
+U-PC-02-24-near-q1,U-PC-02-24-near,TEST,ENG-PC,PC-02,What does the idiom 'to bury the hatchet' mean?,,0
+U-PC-02-24-near-q2,U-PC-02-24-near,TEST,ENG-PC,PC-02,How do I prepare idioms and phrasal verbs for the English paper?,,0
+U-PC-03-25-near-q1,U-PC-03-25-near,TEST,ENG-PC,PC-03,When should I use 'who' and when 'whom'?,,0
+U-PC-03-25-near-q2,U-PC-03-25-near,TEST,ENG-PC,PC-03,Is it correct to say 'whom should I ask' or 'who should I ask'?,,0
+U-GSA-01-27-off-q1,U-GSA-01-27-off,TEST,GSA,GSA-01,Who wrote the novel Pride and Prejudice?,,0
+U-GSA-01-27-off-q2,U-GSA-01-27-off,TEST,GSA,GSA-01,Which author wrote Pride and Prejudice?,,0
+U-ISL-01-30-near-q1,U-ISL-01-30-near,TEST,ISL,ISL-01,What are the five pillars of Islam?,,0
+U-ISL-01-30-near-q2,U-ISL-01-30-near,TEST,ISL,ISL-01,What is the significance of zakat as a pillar of Islam?,,0
+U-ISL-04-33-off-q1,U-ISL-04-33-off,TEST,ISL,ISL-04,How do I reset my password on this website?,,0
+U-ISL-04-33-off-q2,U-ISL-04-33-off,TEST,ISL,ISL-04,"I forgot my login password, how can I change it?",,0

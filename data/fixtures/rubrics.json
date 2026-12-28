@@ -1,0 +1,758 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot. These are project practice rubrics, not official FPSC marking schemes.",
+    "description": "Rubric versions (M05). Concept rubrics (DESCRIPTIVE) only for Pakistan Affairs and Current Affairs; ESSAY and PRECIS rubrics are human criteria only (SRS 4.9, Appendix I.2). Questions name a rubric by 'key'. Fields follow app/schemas/rubrics.py RubricCreate, with subject/sources given as fixture keys.",
+    "concept_links": "A concept's 'resources' lists resource keys: the notes a student is sent to when the point is not detected. RES-*-NOTE keys are the placeholder notes in resources.json; RES-<topic>-NOTE-<n> keys are real notes in the approved content batches (backend/storage/content-batches, not in Git). A link shows only while its note is PUBLISHED; a point with no fitting note has none."
+  },
+  "rubrics": [
+    {
+      "key": "PA-DESC-1",
+      "question_type": "DESCRIPTIVE",
+      "subject": "PA",
+      "title": "Lahore Resolution (1940)",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "model_answer": "The Lahore Resolution of 1940 gave the Muslim League a clear political goal: separate Muslim-majority states in the north-west and east of British India. It shifted Muslim politics from safeguards within one India to a demand for self-determination, and it energised mass support in the 1940s.",
+      "concepts": [
+        {
+          "id": "c1",
+          "description": "States the demand for separate Muslim-majority states",
+          "aliases": [
+            "separate homeland",
+            "independent states"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-PA-NOTE",
+            "RES-PA-01-NOTE-1"
+          ]
+        },
+        {
+          "id": "c2",
+          "description": "Places it in the 1940 Muslim League session at Lahore",
+          "aliases": [
+            "Lahore session",
+            "1940"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c2-wrong-1",
+              "kind": "NUMERIC_VARIANT",
+              "phrase": "passed in 1930"
+            },
+            {
+              "id": "c2-wrong-2",
+              "kind": "NUMERIC_VARIANT",
+              "phrase": "March 1930"
+            },
+            {
+              "id": "c2-wrong-3",
+              "kind": "NUMERIC_VARIANT",
+              "phrase": "passed in 1946"
+            },
+            {
+              "id": "c2-wrong-4",
+              "kind": "NUMERIC_VARIANT",
+              "phrase": "passed in 1947"
+            },
+            {
+              "id": "c2-wrong-5",
+              "kind": "NEGATION",
+              "phrase": "presented by the Congress"
+            },
+            {
+              "id": "c2-wrong-6",
+              "kind": "NEGATION",
+              "phrase": "presented by Congress"
+            },
+            {
+              "id": "c2-wrong-7",
+              "kind": "NEGATION",
+              "phrase": "passed by the Congress"
+            },
+            {
+              "id": "c2-wrong-8",
+              "kind": "NEGATION",
+              "phrase": "passed by Congress"
+            },
+            {
+              "id": "c2-wrong-9",
+              "kind": "NEGATION",
+              "phrase": "Congress presented the resolution"
+            },
+            {
+              "id": "c2-wrong-10",
+              "kind": "NEGATION",
+              "phrase": "Congress passed the resolution"
+            }
+          ],
+          "resources": [
+            "RES-PA-NOTE",
+            "RES-PA-01-NOTE-1"
+          ]
+        },
+        {
+          "id": "c3",
+          "description": "Explains the shift from safeguards to self-determination",
+          "aliases": [
+            "self-determination",
+            "political goal"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-PA-NOTE",
+            "RES-PA-01-NOTE-2",
+            "RES-PA-01-NOTE-1"
+          ]
+        },
+        {
+          "id": "c4",
+          "description": "Links it to mass mobilisation before 1947",
+          "aliases": [
+            "mass support",
+            "1946 elections"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-PA-NOTE",
+            "RES-PA-01-NOTE-3"
+          ]
+        }
+      ],
+      "human_criteria": [
+        {
+          "id": "h1",
+          "name": "Structure and clarity",
+          "max": 2,
+          "anchors": {
+            "0": "No structure",
+            "1": "Some structure",
+            "2": "Clear introduction, body and conclusion"
+          }
+        },
+        {
+          "id": "h2",
+          "name": "Use of evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No evidence",
+            "1": "Some evidence",
+            "2": "Relevant, specific evidence"
+          }
+        }
+      ]
+    },
+    {
+      "key": "PA-DESC-2",
+      "question_type": "DESCRIPTIVE",
+      "subject": "PA",
+      "title": "Constitution of Pakistan, 1973",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "model_answer": "The 1973 Constitution established a federal parliamentary system with a bicameral legislature, an independent judiciary, fundamental rights, and Islam as the state religion with provisions that laws conform to Islamic injunctions. It has been amended many times, shaping the balance between the president, prime minister and provinces.",
+      "concepts": [
+        {
+          "id": "c1",
+          "description": "Federal parliamentary system",
+          "aliases": [
+            "parliamentary democracy",
+            "federation"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c1-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "1973 Constitution established a presidential"
+            },
+            {
+              "id": "c1-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "1973 Constitution introduced a presidential"
+            },
+            {
+              "id": "c1-wrong-3",
+              "kind": "NEGATION",
+              "phrase": "1973 Constitution created a presidential"
+            },
+            {
+              "id": "c1-wrong-4",
+              "kind": "NEGATION",
+              "phrase": "1973 Constitution set up a presidential"
+            }
+          ],
+          "resources": [
+            "RES-PA-03-NOTE-2",
+            "RES-PA-03-NOTE-3"
+          ]
+        },
+        {
+          "id": "c2",
+          "description": "Bicameral legislature",
+          "aliases": [
+            "Senate and National Assembly",
+            "two houses"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "c3",
+          "description": "Fundamental rights and an independent judiciary",
+          "aliases": [
+            "bill of rights",
+            "judicial independence"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "c4",
+          "description": "Islamic provisions and later amendments",
+          "aliases": [
+            "state religion",
+            "amendments"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c4-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "declares Pakistan a secular state"
+            },
+            {
+              "id": "c4-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "made Pakistan a secular state"
+            }
+          ],
+          "resources": [
+            "RES-PA-02-NOTE-4",
+            "RES-PA-03-NOTE-1"
+          ]
+        }
+      ],
+      "human_criteria": [
+        {
+          "id": "h1",
+          "name": "Structure and clarity",
+          "max": 2,
+          "anchors": {
+            "0": "No structure",
+            "1": "Some structure",
+            "2": "Clear introduction, body and conclusion"
+          }
+        },
+        {
+          "id": "h2",
+          "name": "Use of evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No evidence",
+            "1": "Some evidence",
+            "2": "Relevant, specific evidence"
+          }
+        }
+      ]
+    },
+    {
+      "key": "PA-DESC-3",
+      "question_type": "DESCRIPTIVE",
+      "subject": "PA",
+      "title": "Factors shaping Pakistan's foreign policy",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "model_answer": "Pakistan's foreign policy has been shaped by security concerns about its eastern neighbour, the Kashmir dispute, alliance choices during the Cold War, relations with China and the Muslim world, and economic needs. Regional change after 2001 and shifting great-power competition keep adjusting its priorities.",
+      "concepts": [
+        {
+          "id": "c1",
+          "description": "Security concerns and the Kashmir dispute",
+          "aliases": [
+            "Kashmir",
+            "India"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "c2",
+          "description": "Cold War alliances and later shifts",
+          "aliases": [
+            "SEATO",
+            "CENTO",
+            "alliances"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c2-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "joined the Warsaw Pact"
+            },
+            {
+              "id": "c2-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "joined the Soviet bloc"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "description": "Relations with China and the Muslim world",
+          "aliases": [
+            "China",
+            "OIC"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-PA-04-NOTE-1"
+          ]
+        },
+        {
+          "id": "c4",
+          "description": "Economic needs and changing global order",
+          "aliases": [
+            "economic diplomacy",
+            "great-power competition"
+          ],
+          "weight": 0.25
+        }
+      ],
+      "human_criteria": [
+        {
+          "id": "h1",
+          "name": "Structure and clarity",
+          "max": 2,
+          "anchors": {
+            "0": "No structure",
+            "1": "Some structure",
+            "2": "Clear introduction, body and conclusion"
+          }
+        },
+        {
+          "id": "h2",
+          "name": "Use of evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No evidence",
+            "1": "Some evidence",
+            "2": "Relevant, specific evidence"
+          }
+        }
+      ]
+    },
+    {
+      "key": "CA-DESC-1",
+      "question_type": "DESCRIPTIVE",
+      "subject": "CA",
+      "title": "Global slowdown and Pakistan's economy",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "model_answer": "A global slowdown lowers demand for exports such as textiles, can reduce remittances, tightens external financing and puts pressure on the exchange rate and reserves. Policy responses include diversifying exports, improving competitiveness and managing the external account.",
+      "concepts": [
+        {
+          "id": "c1",
+          "description": "Lower export demand",
+          "aliases": [
+            "falling exports",
+            "textile exports"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c1-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "increases demand for exports"
+            },
+            {
+              "id": "c1-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "increases the demand for exports"
+            },
+            {
+              "id": "c1-wrong-3",
+              "kind": "NEGATION",
+              "phrase": "raises demand for exports"
+            },
+            {
+              "id": "c1-wrong-4",
+              "kind": "NEGATION",
+              "phrase": "raises the demand for exports"
+            }
+          ],
+          "resources": [
+            "RES-CA-04-NOTE-1"
+          ]
+        },
+        {
+          "id": "c2",
+          "description": "Pressure on remittances and external financing",
+          "aliases": [
+            "remittances",
+            "foreign loans"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-CA-04-NOTE-1"
+          ]
+        },
+        {
+          "id": "c3",
+          "description": "Exchange rate and reserves pressure",
+          "aliases": [
+            "rupee",
+            "reserves"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c3-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "rupee gains value"
+            },
+            {
+              "id": "c3-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "rupee becomes stronger"
+            }
+          ],
+          "resources": [
+            "RES-CA-04-NOTE-2"
+          ]
+        },
+        {
+          "id": "c4",
+          "description": "Policy responses such as export diversification",
+          "aliases": [
+            "diversification",
+            "competitiveness"
+          ],
+          "weight": 0.25
+        }
+      ],
+      "human_criteria": [
+        {
+          "id": "h1",
+          "name": "Structure and clarity",
+          "max": 2,
+          "anchors": {
+            "0": "No structure",
+            "1": "Some structure",
+            "2": "Clear introduction, body and conclusion"
+          }
+        },
+        {
+          "id": "h2",
+          "name": "Use of evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No evidence",
+            "1": "Some evidence",
+            "2": "Relevant, specific evidence"
+          }
+        }
+      ]
+    },
+    {
+      "key": "CA-DESC-2",
+      "question_type": "DESCRIPTIVE",
+      "subject": "CA",
+      "title": "Regional organisations in Pakistan's diplomacy",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "model_answer": "Regional organisations give Pakistan platforms for trade, connectivity and security cooperation. The SCO and ECO support Central Asian links, while SAARC has been limited by regional tensions. Their value depends on political will and practical projects.",
+      "concepts": [
+        {
+          "id": "c1",
+          "description": "Platforms for trade and connectivity",
+          "aliases": [
+            "connectivity",
+            "regional trade"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-CA-02-NOTE-2"
+          ]
+        },
+        {
+          "id": "c2",
+          "description": "SCO and ECO links with Central Asia",
+          "aliases": [
+            "Central Asia",
+            "Shanghai Cooperation"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-CA-NOTE"
+          ]
+        },
+        {
+          "id": "c3",
+          "description": "Limits of SAARC due to regional tensions",
+          "aliases": [
+            "SAARC",
+            "tensions"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c3-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "SAARC has been very successful"
+            },
+            {
+              "id": "c3-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "SAARC is very successful"
+            }
+          ],
+          "resources": [
+            "RES-CA-NOTE"
+          ]
+        },
+        {
+          "id": "c4",
+          "description": "Value depends on political will",
+          "aliases": [
+            "political will",
+            "practical projects"
+          ],
+          "weight": 0.25
+        }
+      ],
+      "human_criteria": [
+        {
+          "id": "h1",
+          "name": "Structure and clarity",
+          "max": 2,
+          "anchors": {
+            "0": "No structure",
+            "1": "Some structure",
+            "2": "Clear introduction, body and conclusion"
+          }
+        },
+        {
+          "id": "h2",
+          "name": "Use of evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No evidence",
+            "1": "Some evidence",
+            "2": "Relevant, specific evidence"
+          }
+        }
+      ]
+    },
+    {
+      "key": "CA-DESC-3",
+      "question_type": "DESCRIPTIVE",
+      "subject": "CA",
+      "title": "Climate change challenges for Pakistan",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "model_answer": "Pakistan faces more intense floods, heatwaves and drought, glacier melt in the north, pressure on agriculture and water, and displacement of communities. Responses include adaptation planning, early warning, resilient infrastructure and international climate finance.",
+      "concepts": [
+        {
+          "id": "c1",
+          "description": "Floods, heatwaves and drought",
+          "aliases": [
+            "extreme weather",
+            "floods"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-CA-05-NOTE-3"
+          ]
+        },
+        {
+          "id": "c2",
+          "description": "Glacier melt and water stress",
+          "aliases": [
+            "glaciers",
+            "water security"
+          ],
+          "weight": 0.25,
+          "caution_rules": [
+            {
+              "id": "c2-wrong-1",
+              "kind": "NEGATION",
+              "phrase": "glaciers are growing"
+            },
+            {
+              "id": "c2-wrong-2",
+              "kind": "NEGATION",
+              "phrase": "glaciers are expanding"
+            }
+          ],
+          "resources": [
+            "RES-PA-06-NOTE-3"
+          ]
+        },
+        {
+          "id": "c3",
+          "description": "Impact on agriculture and livelihoods",
+          "aliases": [
+            "agriculture",
+            "food security"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-PA-06-NOTE-3",
+            "RES-CA-01-NOTE-3"
+          ]
+        },
+        {
+          "id": "c4",
+          "description": "Adaptation, early warning and climate finance",
+          "aliases": [
+            "adaptation",
+            "climate finance"
+          ],
+          "weight": 0.25,
+          "resources": [
+            "RES-CA-05-NOTE-3"
+          ]
+        }
+      ],
+      "human_criteria": [
+        {
+          "id": "h1",
+          "name": "Structure and clarity",
+          "max": 2,
+          "anchors": {
+            "0": "No structure",
+            "1": "Some structure",
+            "2": "Clear introduction, body and conclusion"
+          }
+        },
+        {
+          "id": "h2",
+          "name": "Use of evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No evidence",
+            "1": "Some evidence",
+            "2": "Relevant, specific evidence"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ESSAY-HUMAN-1",
+      "question_type": "ESSAY",
+      "subject": "ENG-ESSAY",
+      "title": "Essay practice rubric (human-marked)",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "human_criteria": [
+        {
+          "id": "thesis",
+          "name": "Thesis and relevance",
+          "max": 2,
+          "anchors": {
+            "0": "No identifiable relevant position",
+            "1": "Position is present but unclear or inconsistent",
+            "2": "Clear position that addresses the chosen prompt"
+          }
+        },
+        {
+          "id": "argument",
+          "name": "Argument",
+          "max": 2,
+          "anchors": {
+            "0": "Unsupported or disconnected assertions",
+            "1": "Some developed reasons, with gaps",
+            "2": "Developed reasoning and a relevant counterpoint"
+          }
+        },
+        {
+          "id": "evidence",
+          "name": "Evidence",
+          "max": 2,
+          "anchors": {
+            "0": "No relevant support or major unaddressed factual issues",
+            "1": "Some relevant support that needs clarification",
+            "2": "Relevant, traceable examples that support the argument"
+          }
+        },
+        {
+          "id": "organization",
+          "name": "Organization",
+          "max": 2,
+          "anchors": {
+            "0": "Order prevents understanding",
+            "1": "Recognisable structure with weak links",
+            "2": "Clear progression and useful transitions"
+          }
+        },
+        {
+          "id": "language",
+          "name": "Language",
+          "max": 2,
+          "anchors": {
+            "0": "Errors frequently prevent meaning",
+            "1": "Meaning understandable despite errors",
+            "2": "Meaning expressed clearly with few disruptive errors"
+          }
+        }
+      ]
+    },
+    {
+      "key": "PRECIS-HUMAN-1",
+      "question_type": "PRECIS",
+      "subject": "ENG-PC",
+      "title": "Précis practice rubric (human-marked)",
+      "sources": [
+        "TEAM-PLACEHOLDER"
+      ],
+      "human_criteria": [
+        {
+          "id": "meaning",
+          "name": "Meaning preservation",
+          "max": 2,
+          "anchors": {
+            "0": "Main idea missing or distorted",
+            "1": "Main idea kept but some key points lost",
+            "2": "Main idea and key points kept accurately"
+          }
+        },
+        {
+          "id": "concision",
+          "name": "Concision",
+          "max": 2,
+          "anchors": {
+            "0": "Far from the target length or padded",
+            "1": "Near the target length with some padding",
+            "2": "Within the target length with no padding"
+          }
+        },
+        {
+          "id": "wording",
+          "name": "Own wording",
+          "max": 2,
+          "anchors": {
+            "0": "Mostly copied from the passage",
+            "1": "Partly rephrased, some copied phrases",
+            "2": "Expressed in the writer's own words"
+          }
+        },
+        {
+          "id": "language",
+          "name": "Language",
+          "max": 2,
+          "anchors": {
+            "0": "Errors frequently prevent meaning",
+            "1": "Meaning understandable despite errors",
+            "2": "Clear and correct with few disruptive errors"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "notice": "TUNING SPLIT. Approved notes, but the queries and relevance labels were written by an AI (Claude), not by a person, and no person has reviewed them. Tuned on the same queries it reports, so not a held-out result.",
+  "data_kind": "ai-written",
+  "split": "DEV",
+  "created_at": "2026-12-27T19:39:14+00:00",
+  "inputs": {
+    "notes": {
+      "file": "notes.json",
+      "sha256": "c27ed67405653eae90342a19702096d78bc41f93cc7542606cc4fac3011687d3"
+    },
+    "queries": {
+      "file": "tuning_queries.csv",
+      "sha256": "71b451103243eb11a88ce9867b79104d2518bf0cdb743ed32d0d489840d1660e"
+    }
+  },
+  "counts": {
+    "notes": 51,
+    "chunks": 101,
+    "queries": 86,
+    "answerable": 52,
+    "unsupported": 34,
+    "families": 43,
+    "largest_pool": {
+      "topic": 9,
+      "subject": 27,
+      "all": 51
+    },
+    "model_hash": "f3468982696f5a7b",
+    "encoder_model_id": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "app": {
+    "threshold_in_use": 0.45,
+    "chunk_tokens": 180,
+    "chunker_version": 2,
+    "max_results": 5
+  },
+  "model": {
+    "encoder_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "files_sha256": {
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "tokens": "[^\\W_]+"
+  },
+  "grids": {
+    "minilm": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "bm25": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ]
+  },
+  "suggestion_rule": "highest mean of Recall@5 and rejection; then higher MRR@5; then the threshold closest to the app's current one (lowest for BM25). Suggestion only, not applied.",
+  "suggestions": [
+    {
+      "system": "minilm",
+      "scope": "topic",
+      "threshold": 0.45,
+      "recall5": 0.9423,
+      "mrr5": 0.9423,
+      "rejection": 0.8824,
+      "false_refusal": 0.0577,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 9
+    },
+    {
+      "system": "minilm",
+      "scope": "subject",
+      "threshold": 0.45,
+      "recall5": 0.9423,
+      "mrr5": 0.9423,
+      "rejection": 0.7941,
+      "false_refusal": 0.0577,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 27
+    },
+    {
+      "system": "minilm",
+      "scope": "all",
+      "threshold": 0.5,
+      "recall5": 0.8462,
+      "mrr5": 0.8462,
+      "rejection": 0.8824,
+      "false_refusal": 0.1538,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 51
+    },
+    {
+      "system": "bm25-note",
+      "scope": "topic",
+      "threshold": 3.0,
+      "recall5": 0.8846,
+      "mrr5": 0.875,
+      "rejection": 0.9412,
+      "false_refusal": 0.1154,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 9
+    },
+    {
+      "system": "bm25-note",
+      "scope": "subject",
+      "threshold": 6.0,
+      "recall5": 0.9038,
+      "mrr5": 0.9038,
+      "rejection": 0.8529,
+      "false_refusal": 0.0962,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 27
+    },
+    {
+      "system": "bm25-note",
+      "scope": "all",
+      "threshold": 10.0,
+      "recall5": 0.9808,
+      "mrr5": 0.9808,
+      "rejection": 0.9412,
+      "false_refusal": 0.0192,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 51
+    },
+    {
+      "system": "bm25-chunk",
+      "scope": "topic",
+      "threshold": 4.0,
+      "recall5": 0.8654,
+      "mrr5": 0.8558,
+      "rejection": 0.9706,
+      "false_refusal": 0.1346,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 9
+    },
+    {
+      "system": "bm25-chunk",
+      "scope": "subject",
+      "threshold": 8.0,
+      "recall5": 0.8654,
+      "mrr5": 0.8654,
+      "rejection": 0.9412,
+      "false_refusal": 0.1346,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 27
+    },
+    {
+      "system": "bm25-chunk",
+      "scope": "all",
+      "threshold": 10.0,
+      "recall5": 0.9808,
+      "mrr5": 0.9808,
+      "rejection": 0.9118,
+      "false_refusal": 0.0192,
+      "n_answerable": 52,
+      "n_unsupported": 34,
+      "max_pool": 51
+    }
+  ],
+  "scripts_sha256": "ad199b76b9b9ea8e49170f4604dad7f6836b533718952bb9409da820c0e37dd7",
+  "git_commit": "0f2a048f895bf63d1ddccdbfeb60f8d0e0bdb3ba",
+  "python": "3.12.16"
+}

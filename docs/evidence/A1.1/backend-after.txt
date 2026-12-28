@@ -1,0 +1,16 @@
+# A1.1 backend checks, branch fix/M03-unsaved-answers @ 6ab6781, 2026-12-26
+# MongoDB 6.0.4, Python 3.12.16, separate test database (MONGODB_URI=mongodb://localhost:27017/css_compass_a11, the tests append _test)
+
+$ cd backend && uv run ruff check . && uv run ruff format --check .
+All checks passed!
+208 files already formatted
+
+$ cd backend && uv run pytest -q   (whole suite)
+. [ 98%]
+.                                                           [100%]
+855 passed, 23 skipped in 655.29s (0:10:55)
+(23 skipped: the three *_minilm.py files, which skip because sentence-transformers is not installed here (uv sync --group semantic). Confirmed: those three files give 23 skipped on their own.)
+
+$ cd backend && uv run pytest tests/test_attempts_answers.py -k "lost_reply or cleared_answer"   (the two new contract tests)
+..                                                                       [100%]
+2 passed, 21 deselected in 1.81s

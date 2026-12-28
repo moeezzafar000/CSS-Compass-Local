@@ -1,0 +1,41 @@
+
+> css-compass-frontend@0.1.0 lint
+> eslint .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> css-compass-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/ahmedkiani/Code/FYP/CSS-Compass-AI/frontend
+
+
+ Test Files  33 passed (33)
+      Tests  299 passed (299)
+   Start at  00:25:18
+   Duration  12.20s (tests 43%, environment 25%, import 21%, transform 7%, setup 5%)
+
+    Isolate  33 workers spawned · ~701ms startup each (spawn + environment, per file)
+             at least ~2.60s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> css-compass-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 898 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.15 kB │ gzip:   0.61 kB
+dist/assets/index-B4FLnEhJ.css   30.19 kB │ gzip:   6.68 kB
+dist/assets/index-CPwFKi6d.js   962.00 kB │ gzip: 275.22 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 290ms

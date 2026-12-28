@@ -1,0 +1,4 @@
+     × sends typing at once in the last seconds, since the server takes no late save (issue 42) 1065ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/practice/unsavedAnswers.test.tsx > the server deadline and what was saved > sends typing at once in the last seconds, since the server takes no late save (issue 42)
+      Tests  1 failed | 24 passed (25)

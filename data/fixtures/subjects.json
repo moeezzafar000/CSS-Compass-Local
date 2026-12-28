@@ -1,0 +1,218 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "The 6 CSS compulsory subjects with a placeholder topic list each (syllabus_version below)."
+  },
+  "syllabus_version": "2026",
+  "subjects": [
+    {
+      "code": "ENG-ESSAY",
+      "name": "English (Essay)",
+      "group": "COMPULSORY",
+      "display_order": 1,
+      "topics": [
+        {
+          "code": "ESS-01",
+          "name": "Argumentative essays",
+          "display_order": 1
+        },
+        {
+          "code": "ESS-02",
+          "name": "Descriptive and narrative essays",
+          "display_order": 2
+        },
+        {
+          "code": "ESS-03",
+          "name": "Thesis statements and outlining",
+          "display_order": 3
+        },
+        {
+          "code": "ESS-04",
+          "name": "Paragraph structure and cohesion",
+          "display_order": 4
+        },
+        {
+          "code": "ESS-05",
+          "name": "Current-issue essay topics",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "code": "ENG-PC",
+      "name": "English (Precis and Composition)",
+      "group": "COMPULSORY",
+      "display_order": 2,
+      "topics": [
+        {
+          "code": "PC-01",
+          "name": "Precis writing",
+          "display_order": 1
+        },
+        {
+          "code": "PC-02",
+          "name": "Comprehension",
+          "display_order": 2
+        },
+        {
+          "code": "PC-03",
+          "name": "Grammar and usage",
+          "display_order": 3
+        },
+        {
+          "code": "PC-04",
+          "name": "Vocabulary and idioms",
+          "display_order": 4
+        },
+        {
+          "code": "PC-05",
+          "name": "Sentence correction and pairs of words",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "code": "GSA",
+      "name": "General Science and Ability",
+      "group": "COMPULSORY",
+      "display_order": 3,
+      "topics": [
+        {
+          "code": "GSA-01",
+          "name": "Physical sciences basics",
+          "display_order": 1
+        },
+        {
+          "code": "GSA-02",
+          "name": "Life sciences and health",
+          "display_order": 2
+        },
+        {
+          "code": "GSA-03",
+          "name": "Environment and ecology",
+          "display_order": 3
+        },
+        {
+          "code": "GSA-04",
+          "name": "Quantitative ability",
+          "display_order": 4
+        },
+        {
+          "code": "GSA-05",
+          "name": "Logical reasoning",
+          "display_order": 5
+        },
+        {
+          "code": "GSA-06",
+          "name": "Information technology",
+          "display_order": 6
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Current Affairs",
+      "group": "COMPULSORY",
+      "display_order": 4,
+      "topics": [
+        {
+          "code": "CA-01",
+          "name": "Pakistan domestic affairs",
+          "display_order": 1
+        },
+        {
+          "code": "CA-02",
+          "name": "Pakistan foreign relations",
+          "display_order": 2
+        },
+        {
+          "code": "CA-03",
+          "name": "International organisations",
+          "display_order": 3
+        },
+        {
+          "code": "CA-04",
+          "name": "Economy and trade",
+          "display_order": 4
+        },
+        {
+          "code": "CA-05",
+          "name": "Global issues",
+          "display_order": 5
+        }
+      ]
+    },
+    {
+      "code": "PA",
+      "name": "Pakistan Affairs",
+      "group": "COMPULSORY",
+      "display_order": 5,
+      "topics": [
+        {
+          "code": "PA-01",
+          "name": "Freedom movement",
+          "display_order": 1
+        },
+        {
+          "code": "PA-02",
+          "name": "Ideology of Pakistan",
+          "display_order": 2
+        },
+        {
+          "code": "PA-03",
+          "name": "Constitutional development",
+          "display_order": 3
+        },
+        {
+          "code": "PA-04",
+          "name": "Foreign policy",
+          "display_order": 4
+        },
+        {
+          "code": "PA-05",
+          "name": "Economy of Pakistan",
+          "display_order": 5
+        },
+        {
+          "code": "PA-06",
+          "name": "Geography and resources",
+          "display_order": 6
+        }
+      ]
+    },
+    {
+      "code": "ISL",
+      "name": "Islamic Studies",
+      "group": "COMPULSORY",
+      "display_order": 6,
+      "topics": [
+        {
+          "code": "ISL-01",
+          "name": "Quran and Hadith",
+          "display_order": 1
+        },
+        {
+          "code": "ISL-02",
+          "name": "Seerah",
+          "display_order": 2
+        },
+        {
+          "code": "ISL-03",
+          "name": "Islamic law and jurisprudence",
+          "display_order": 3
+        },
+        {
+          "code": "ISL-04",
+          "name": "Islamic economics",
+          "display_order": 4
+        },
+        {
+          "code": "ISL-05",
+          "name": "Muslim history and thought",
+          "display_order": 5
+        }
+      ]
+    }
+  ]
+}

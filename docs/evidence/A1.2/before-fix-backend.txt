@@ -1,0 +1,53 @@
+# A1.2 before the fix: develop at c4ad7b7 code, new tests only (2026-12-26 14:19 PKT)
+$ uv run pytest tests/unit/test_assessment_rules.py -k "short" tests/test_results.py::test_unmatched_short_answer_is_held_for_review_not_zero -q
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:116: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+tests/unit/test_assessment_rules.py:114: AssertionError
+E       AssertionError: assert ['Does not ma...pted answer.'] == ['Not an accepted value.']
+tests/unit/test_assessment_rules.py:135: AssertionError
+E       AssertionError: assert ['Does not ma...pted answer.'] == ['Not an accepted value.']
+tests/unit/test_assessment_rules.py:135: AssertionError
+E       AssertionError: assert ['Does not ma...pted answer.'] == ['Not an accepted value.']
+tests/unit/test_assessment_rules.py:135: AssertionError
+E       AssertionError: assert ['Does not ma...pted answer.'] == ['Not an accepted value.']
+tests/unit/test_assessment_rules.py:135: AssertionError
+E       AssertionError: assert ['Does not ma...pted answer.'] == ['Not an accepted value.']
+tests/unit/test_assessment_rules.py:135: AssertionError
+tests/unit/test_assessment_rules.py:150: AssertionError
+tests/unit/test_assessment_rules.py:150: AssertionError
+tests/unit/test_assessment_rules.py:150: AssertionError
+E       AssertionError: assert ('COMPLETED' == 'COMPLETED_PARTIAL'
+tests/test_results.py:79: AssertionError
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted0-M. A. Jinnah]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted1-Jinnah]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted2-Quaid-e-Azam]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted3-Quaid-i-Azam]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted4-Economic Cooperation Organization]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted5-cheerful]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted6-sad]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted7-He has lived here since 2010.]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted8-to beat about the bush]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted9-nineteen forty-seven]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted10-10 newtons]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted11-1/2]
+FAILED tests/unit/test_assessment_rules.py::test_short_unmatched_answers_go_to_review_not_zero[accepted12-1947]
+FAILED tests/unit/test_assessment_rules.py::test_short_wrong_single_number_against_a_numeric_key_is_zero[accepted0-1948]
+FAILED tests/unit/test_assessment_rules.py::test_short_wrong_single_number_against_a_numeric_key_is_zero[accepted1-12]
+FAILED tests/unit/test_assessment_rules.py::test_short_wrong_single_number_against_a_numeric_key_is_zero[accepted2-999]
+FAILED tests/unit/test_assessment_rules.py::test_short_wrong_single_number_against_a_numeric_key_is_zero[accepted3--0.5]
+FAILED tests/unit/test_assessment_rules.py::test_short_wrong_single_number_against_a_numeric_key_is_zero[accepted4-1948]
+FAILED tests/unit/test_assessment_rules.py::test_short_negation_never_matches_and_never_zeroes[accepted2-valid]
+FAILED tests/unit/test_assessment_rules.py::test_short_negation_never_matches_and_never_zeroes[accepted3-isn't valid]
+FAILED tests/unit/test_assessment_rules.py::test_short_negation_never_matches_and_never_zeroes[accepted4-always]
+FAILED tests/test_results.py::test_unmatched_short_answer_is_held_for_review_not_zero
+22 failed, 18 passed, 13 deselected in 1.43s

@@ -1,0 +1,7 @@
+# A1.2 before the fix (frontend), new test only (2026-12-26 14:19 PKT)
+$ npx vitest run src/features/practice/practice.test.tsx -t "unmatched short answer"
+ ❯ src/features/practice/practice.test.tsx (11 tests | 1 failed | 10 skipped) 1041ms
+     × shows an unmatched short answer as needing review, with the accepted answers 1039ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/practice/practice.test.tsx > outcome and history > shows an unmatched short answer as needing review, with the accepted answers
+TestingLibraryElementError: Unable to find an element with the text: Needs review. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.

@@ -1,0 +1,42 @@
+A1.4 real-browser and live-API check (26 Dec 2026)
+
+Setup: a real API process (uvicorn, port 8000) and the Vite dev server (port 5173) in front of a throwaway
+database `css_compass_a14_demo` (seed script, `--reset`), never `css_compass`. Signed in as the seeded demo
+student in the Browser pane. Three synthetic questions were added to the demo database (an essay, a precis and a
+descriptive, none with a word_limit) next to a seeded descriptive that stores word_limit 400. All text is the
+word "word" repeated. Text was inserted with the textarea's native value setter plus an input event (a paste).
+
+Screen, real server (Question 1 = seeded descriptive, limit 400)
+  open with nothing answered -> "Review and submit" shows: "You have not answered any question yet. Answer at
+                                least one before you submit." and the "Submit answers" button is disabled
+  401 words  -> "401 words of 400. 1 word over the 400-word limit. This version is not saved: shorten it to save
+                it.", box marked invalid, text still in the box, server answered 422 LIMIT_EXCEEDED, the page listed
+                "Question 1: the server did not accept this answer. The answer is over the 400-word limit."
+  400 words  -> "400 words of 400. Saved automatically as you pause." and "Answered and saved"
+
+Defaults shown for questions that store no limit (the counter and the marking note come from the server)
+  essay        "0 words of 3,000"  Reviewer assessed: you get length and layout checks, but no automatic mark.
+  descriptive  "0 words of 600"    Feedback only: you get concept feedback and writing checks, but no automatic mark.
+  precis       "0 words of 500"    Reviewer assessed: ...
+  MCQ          (no counter)        Marked automatically against the answer key.
+
+Boundaries on the live server (limit-less questions)
+  precis       500 words saved, 501 refused ("over the 500-word limit")
+  essay        3,000 words saved, 3,001 refused ("over the 3000-word limit")
+  descriptive  600 words saved, 601 refused ("over the 600-word limit")
+
+Reopen (page reload): Q1 400 words, essay 3,000, descriptive 600, precis 500 all came back as saved; the refused 501 and
+3,001 and 601 versions were not stored (the server still held the last valid draft). "Review and submit" then
+showed "answered 4 of 6" and Submit answers worked: the attempt became SUBMITTED / MANUAL.
+
+Live API, from the signed-in page (fetch with the CSRF token)
+  new practice attempt, submit with nothing answered            -> 422 VALIDATION_FAILED answers / blank_submission
+  save "  \n\t <nbsp> <ideographic space>" as the essay answer  -> 200 (clears the draft), submit again -> 422 blank_submission
+  save 3,001 one-word lines                                     -> 422 LIMIT_EXCEEDED answer_text / word_limit_exceeded
+  save 3,000 one-word lines, then submit                        -> 200, then 202 SUBMITTED / MANUAL
+  mock paper (PA), submit with every question skipped           -> 202 SUBMITTED / MANUAL
+  mock paper review dialog: "You have not answered any question. If you hand the paper in now, every question is
+  recorded as skipped." plus "Part I (MCQs): 0 answered of 5, 5 skipped"; Submit answers is enabled.
+
+Not done in the browser: a full mock-paper run with the Part I timer, a refused submit caused by a second tab, and a
+dark/light or mobile layout review (the new text reuses the existing hint, error and alert styles).

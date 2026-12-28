@@ -1,0 +1,115 @@
+{
+  "database": "css_compass_a21_scratch",
+  "hardware": {
+    "machine": "arm64",
+    "cpu": "Apple M1",
+    "cores": "8",
+    "memory_gb": "8.0",
+    "os": "Darwin 26.6.2",
+    "python": "3.12.16",
+    "load_average_at_start": "2.25 2.44 2.58",
+    "note": "API, worker, MongoDB and the load clients all ran on this one machine.",
+    "load_average_at_end": "2.70 2.54 2.60"
+  },
+  "data": {
+    "published_resources": 317,
+    "published_questions": 88,
+    "subjects": 6,
+    "users": 15,
+    "resource_chunks": 6,
+    "generated": {
+      "notes": 300,
+      "mcqs": 30,
+      "descriptive_word_limit": 600
+    }
+  },
+  "worker_models": "loaded",
+  "worker_poll_seconds": 2.0,
+  "nfr02_mcq": {
+    "submissions": 50,
+    "questions_per_attempt": 30,
+    "clients": 10,
+    "submit_ack": {
+      "n": 50,
+      "min": 0.004,
+      "p50": 0.011,
+      "p90": 0.014,
+      "p95": 0.016,
+      "max": 0.02,
+      "mean": 0.011
+    },
+    "submit_to_completed_result": {
+      "n": 50,
+      "min": 1.063,
+      "p50": 1.988,
+      "p90": 2.027,
+      "p95": 2.19,
+      "max": 2.242,
+      "mean": 1.834
+    },
+    "target_p95_seconds": 3.0,
+    "server": {
+      "attempt_status": {
+        "COMPLETED": 50
+      },
+      "item_status": {
+        "MARKED": 1500
+      },
+      "queue_wait": {
+        "n": 50,
+        "min": 1.038,
+        "p50": 1.904,
+        "p90": 1.926,
+        "p95": 2.131,
+        "max": 2.145,
+        "mean": 1.749
+      },
+      "compute": {
+        "n": 50,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.001,
+        "p95": 0.001,
+        "max": 0.001,
+        "mean": 0.0
+      }
+    }
+  },
+  "indexing": {
+    "still_indexing_when_mcq_started": true,
+    "still_indexing_when_mcq_ended": true,
+    "seconds_from_mcq_start_to_search_data_done": 73.383,
+    "worker_search_lines": [
+      "2026-12-27 14:11:11,192 INFO Search data in progress: 3 resources indexed so far, 308 left",
+      "2026-12-27 14:11:13,761 INFO Search data in progress: 12 resources indexed so far, 299 left",
+      "2026-12-27 14:11:16,350 INFO Search data in progress: 21 resources indexed so far, 290 left",
+      "2026-12-27 14:11:18,966 INFO Search data in progress: 31 resources indexed so far, 280 left",
+      "2026-12-27 14:11:21,581 INFO Search data in progress: 41 resources indexed so far, 270 left",
+      "2026-12-27 14:11:24,164 INFO Search data in progress: 52 resources indexed so far, 259 left",
+      "2026-12-27 14:11:26,691 INFO Search data in progress: 64 resources indexed so far, 247 left",
+      "2026-12-27 14:11:29,211 INFO Search data in progress: 75 resources indexed so far, 236 left",
+      "2026-12-27 14:11:31,762 INFO Search data in progress: 87 resources indexed so far, 224 left",
+      "2026-12-27 14:11:34,276 INFO Search data in progress: 96 resources indexed so far, 215 left",
+      "2026-12-27 14:11:36,820 INFO Search data in progress: 108 resources indexed so far, 203 left",
+      "2026-12-27 14:11:39,356 INFO Search data in progress: 118 resources indexed so far, 193 left",
+      "2026-12-27 14:11:41,878 INFO Search data in progress: 129 resources indexed so far, 182 left",
+      "2026-12-27 14:11:44,421 INFO Search data in progress: 139 resources indexed so far, 172 left",
+      "2026-12-27 14:11:46,952 INFO Search data in progress: 149 resources indexed so far, 162 left",
+      "2026-12-27 14:11:49,472 INFO Search data in progress: 160 resources indexed so far, 151 left",
+      "2026-12-27 14:11:52,003 INFO Search data in progress: 172 resources indexed so far, 139 left",
+      "2026-12-27 14:11:54,524 INFO Search data in progress: 183 resources indexed so far, 128 left",
+      "2026-12-27 14:11:57,053 INFO Search data in progress: 193 resources indexed so far, 118 left",
+      "2026-12-27 14:11:59,571 INFO Search data in progress: 204 resources indexed so far, 107 left",
+      "2026-12-27 14:12:02,111 INFO Search data in progress: 215 resources indexed so far, 96 left",
+      "2026-12-27 14:12:04,656 INFO Search data in progress: 227 resources indexed so far, 84 left",
+      "2026-12-27 14:12:07,172 INFO Search data in progress: 238 resources indexed so far, 73 left",
+      "2026-12-27 14:12:09,698 INFO Search data in progress: 248 resources indexed so far, 63 left",
+      "2026-12-27 14:12:12,242 INFO Search data in progress: 259 resources indexed so far, 52 left",
+      "2026-12-27 14:12:14,774 INFO Search data in progress: 270 resources indexed so far, 41 left",
+      "2026-12-27 14:12:17,302 INFO Search data in progress: 280 resources indexed so far, 31 left",
+      "2026-12-27 14:12:19,818 INFO Search data in progress: 289 resources indexed so far, 22 left",
+      "2026-12-27 14:12:22,355 INFO Search data in progress: 300 resources indexed so far, 11 left",
+      "2026-12-27 14:12:24,907 INFO Search data: 311 resources indexed (827 chunks), 0 stale chunks removed"
+    ]
+  }
+}

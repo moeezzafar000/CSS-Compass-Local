@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "6 placeholder descriptive prompts (3 Pakistan Affairs, 3 Current Affairs). 'rubric' names a rubric key in rubrics.json; the question's model answer comes from that rubric."
+  },
+  "questions": [
+    {
+      "key": "PA-DESC-1",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Discuss the significance of the Lahore Resolution (1940) in the Pakistan Movement.",
+      "max_mark": 20,
+      "word_limit": 400,
+      "rubric": "PA-DESC-1"
+    },
+    {
+      "key": "PA-DESC-2",
+      "subject": "PA",
+      "topics": [
+        "PA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Examine the main features of the Constitution of Pakistan, 1973.",
+      "max_mark": 20,
+      "word_limit": 400,
+      "rubric": "PA-DESC-2"
+    },
+    {
+      "key": "PA-DESC-3",
+      "subject": "PA",
+      "topics": [
+        "PA-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Evaluate the main factors that have shaped Pakistan's foreign policy since 1947.",
+      "max_mark": 20,
+      "word_limit": 400,
+      "rubric": "PA-DESC-3"
+    },
+    {
+      "key": "CA-DESC-1",
+      "subject": "CA",
+      "topics": [
+        "CA-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Analyse how a global economic slowdown can affect Pakistan's trade and growth.",
+      "max_mark": 20,
+      "word_limit": 400,
+      "rubric": "CA-DESC-1"
+    },
+    {
+      "key": "CA-DESC-2",
+      "subject": "CA",
+      "topics": [
+        "CA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Discuss the role of regional organisations such as SCO, ECO and SAARC in Pakistan's diplomacy.",
+      "max_mark": 20,
+      "word_limit": 400,
+      "rubric": "CA-DESC-2"
+    },
+    {
+      "key": "CA-DESC-3",
+      "subject": "CA",
+      "topics": [
+        "CA-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Assess the main challenges that climate change poses for Pakistan.",
+      "max_mark": 20,
+      "word_limit": 400,
+      "rubric": "CA-DESC-3"
+    }
+  ]
+}

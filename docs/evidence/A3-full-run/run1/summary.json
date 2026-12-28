@@ -1,0 +1,90 @@
+{
+  "when": "2026-12-27T22:31:30.864Z",
+  "steps": [
+    {
+      "step": "01 sign in as student1",
+      "ok": true,
+      "seconds": 2.33,
+      "note": "MONDAY 28 DECEMBER | Welcome, Demo Student 1 | Signed in as student1@example.tes"
+    },
+    {
+      "step": "02 start a Pakistan Affairs practice set (Freedom movement)",
+      "ok": true,
+      "seconds": 2.57,
+      "note": ""
+    },
+    {
+      "step": "03 answer the four questions (first, thin written answer)",
+      "ok": true,
+      "seconds": 6.74,
+      "note": "MCQ,WRITTEN,MCQ,SHORT"
+    },
+    {
+      "step": "04 submit and wait for the checked result",
+      "ok": true,
+      "seconds": 5.4,
+      "note": "submit to result 4.1 s"
+    },
+    {
+      "step": "05 read the written-answer feedback",
+      "ok": true,
+      "seconds": 1.49,
+      "note": "2 of 4 key points detected, 0 uncertain, 2 not detected; detected: States the demand for separate Muslim-majority states / Places it in the 1940 Muslim League session at Lahore"
+    },
+    {
+      "step": "06 progress and study-next after the first attempt",
+      "ok": true,
+      "seconds": 2.89,
+      "note": "Pakistan Affairs · Economy of Pakistan | This topic is in the syllabus and you have no marked practice on it yet. | Next: read Inflation and household purchasing power (Note). "
+    },
+    {
+      "step": "07 open the Freedom movement notes from the library and save one",
+      "ok": true,
+      "seconds": 6.09,
+      "note": "note text: 28 Dec 2026 | The Lahore Resolution set a new direction for Muslim politics in British India. Fazlul Huq moved it at the All-India Muslim L"
+    },
+    {
+      "step": "08 practise again with a fuller answer",
+      "ok": true,
+      "seconds": 9.23,
+      "note": "MCQ,WRITTEN,SHORT,MCQ"
+    },
+    {
+      "step": "09 submit second attempt, read the new feedback",
+      "ok": true,
+      "seconds": 5.5,
+      "note": "submit to result 4.1 s; 2 of 4 key points detected, 2 uncertain, 0 not detected; detected: States the demand for separate Muslim-majority states / Places it in the 1940 Muslim League session at Lahore"
+    },
+    {
+      "step": "10 progress after two attempts",
+      "ok": true,
+      "seconds": 1.5,
+      "note": "Pakistan Affairs | 4 of 36 questions attempted"
+    },
+    {
+      "step": "11 assistant: a question the notes cover",
+      "ok": true,
+      "seconds": 10.47,
+      "note": "answer in 8.6 s:  | Pakistan Affairs · Freedom movement | 3 approved passages from “Freedom movement” matched your question. | Passages from approved material | The Lahore Resolution set a new direction for Muslim politics in British Ind"
+    },
+    {
+      "step": "12 assistant: a question the notes do not cover",
+      "ok": true,
+      "seconds": 1.65,
+      "note": "in 1.6 s:  | 35 of 1000 characters | Ask | Retrieved guidance | Pakistan Affairs · Freedom movement | Insufficient evidence | Not enough approved material in “Freedom movement” matches your question, so no passages are shown. Try other words, or open the topic's study m"
+    },
+    {
+      "step": "13 sign out",
+      "ok": true,
+      "seconds": 0.83,
+      "note": "http://localhost:5173/login"
+    }
+  ],
+  "problems": [
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "clientErrorResponses": [
+    "HTTP 401 GET http://localhost:5173/api/v1/me"
+  ],
+  "firstAttempt": "recorded"
+}

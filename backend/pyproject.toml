@@ -1,0 +1,59 @@
+[project]
+name = "css-compass-backend"
+version = "0.1.0"
+description = "CSS Compass AI backend (FastAPI)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pymongo>=4.10",
+    "pwdlib[argon2]>=0.4.2",
+    "email-validator>=2.4.0",
+    "python-multipart>=0.0.34",
+    "spacy>=3.8,<3.9",
+    "en-core-web-sm",
+    "numpy>=1.26",
+    "pypdf>=7.4.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx2>=2.18",
+    "ruff>=0.8",
+]
+experiments = [
+    "scikit-learn==1.9.1",
+]
+semantic = [
+    "sentence-transformers>=3.3",
+]
+
+[tool.uv]
+package = false
+# fastapi 0.165 calls opentelemetry _logs.get_logger positionally; 1.46 made those
+# arguments keyword-only. Drop this cap once fastapi ships a fix.
+constraint-dependencies = ["opentelemetry-api<1.46"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "semantic: needs the MiniLM model (uv sync --group semantic); skipped when it is missing",
+]

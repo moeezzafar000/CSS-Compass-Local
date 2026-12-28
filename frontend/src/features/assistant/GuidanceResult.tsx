@@ -1,0 +1,118 @@
+import { Link } from 'react-router'
+
+import type { Citation, Guidance } from '@/api/assistant'
+import { Alert } from '@/components/ui/Alert'
+import { Badge } from '@/components/ui/Badge'
+import { Card } from '@/components/ui/Card'
+
+function SourceLink({ citation }: { citation: Citation }) {
+  return (
+    <Link
+      to={`/study/materials/${citation.resource_id}`}
+      className="text-[13px] font-medium text-action underline underline-offset-2"
+    >
+      Source: {citation.title}
+    </Link>
+  )
+}
+
+/** Notes are markdown and excerpts are shown as plain text: drop heading and bold marks. */
+function withoutMarkdownMarks(excerpt: string): string {
+  return excerpt.replace(/^#{1,6}[ \t]+/gm, '').replace(/(\*{1,2})(?=\S)([^*\n]+?)(?<=\S)\1/g, '$2')
+}
+
+/** One API-25 answer. Labelled "Retrieved guidance" because nothing is generated (FR-042). */
+export function GuidanceResult({ guidance }: { guidance: Guidance }) {
+  const noContext = guidance.status === 'NO_CONTEXT'
+  return (
+    <section aria-label="Guidance" className="space-y-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <Badge tone="info">{guidance.output_label}</Badge>
+        <span className="text-[15px] text-muted">
+          {guidance.topic.subject_name ? `${guidance.topic.subject_name} · ` : ''}
+          {guidance.topic.name}
+        </span>
+      </div>
+      {noContext ? (
+        <Alert tone="warning">
+          <strong className="block">Insufficient evidence</strong>
+          {guidance.guidance}
+        </Alert>
+      ) : (
+        <p className="text-[15px] text-ink">{guidance.guidance}</p>
+      )}
+
+      {guidance.lead && guidance.passages[0] && (
+        <section className="panel space-y-3">
+          <p className="eyebrow">From the closest reading</p>
+          <blockquote className="font-serif text-xl">
+            {withoutMarkdownMarks(guidance.lead)}
+          </blockquote>
+          <SourceLink citation={guidance.passages[0]} />
+        </section>
+      )}
+      {guidance.suggestions.length > 0 && (
+        <div className="space-y-3">
+          <h2>Suggestions for your draft</h2>
+          <p className="text-[13px] text-muted">
+            Use these prompts to revise your own work. Your draft was not saved or changed.
+          </p>
+          <ul className="space-y-3">
+            {guidance.suggestions.map((s, i) => (
+              <li key={i}>
+                <Card className="space-y-1.5">
+                  <span className="block font-medium text-heading">{s.title}</span>
+                  <p className="text-[15px] text-ink">{s.message}</p>
+                  {s.resource && <SourceLink citation={s.resource} />}
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {guidance.outline && (
+        <Card className="space-y-4">
+          <div className="space-y-1">
+            <h2>{guidance.outline.title}</h2>
+            <p className="text-[13px] text-muted">{guidance.outline.note}</p>
+          </div>
+          <ol className="list-decimal space-y-3 pl-5">
+            {guidance.outline.sections.map((section) => (
+              <li key={section.heading} className="space-y-1">
+                <span className="font-medium text-heading">{section.heading}</span>
+                <p className="text-[15px] text-muted">{section.guidance}</p>
+                {section.points.length > 0 && (
+                  <ul className="space-y-2 pt-1">
+                    {section.points.map((point, index) => (
+                      <li key={`${point.citation.resource_id}-${index}`}>
+                        <p className="text-[15px] text-ink">“{point.text}”</p>
+                        <SourceLink citation={point.citation} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </Card>
+      )}
+
+      {guidance.passages.length > 0 && (
+        <details className="panel">
+          <summary className="font-medium">
+            Passages from approved material ({guidance.passages.length})
+          </summary>
+          {guidance.passages.map((p, i) => (
+            <div className="space-y-3 border-t border-line py-4" key={i}>
+              <blockquote className="whitespace-pre-line">
+                {withoutMarkdownMarks(p.excerpt)}
+              </blockquote>
+              <SourceLink citation={p} />
+            </div>
+          ))}
+        </details>
+      )}
+    </section>
+  )
+}

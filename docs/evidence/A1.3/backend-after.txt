@@ -1,0 +1,7 @@
+# After the fix, MongoDB 6.0.4, database css_compass_a13_test (dropped at the end). 23 skips: MiniLM tests, sentence-transformers not installed.
+## uv run ruff check . && uv run ruff format --check . && uv run pytest -q
+All checks passed!
+211 files already formatted
+sss...................ssssssssssssssss.................................. [ 76%]
+915 passed, 23 skipped in 828.56s (0:13:48)
+exit 0

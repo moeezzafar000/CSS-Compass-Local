@@ -1,0 +1,5 @@
+key,publisher,title,url,access_date,permission_basis,source_kind
+TEAM-PLACEHOLDER,CSS Compass AI team,[Placeholder] Team-authored study content,,2026-12-06,Placeholder: written by the team,TEAM_AUTHORED
+PAPER-2021,Official examination body,[Placeholder] CSS compulsory papers 2021 (title and year only),https://papers.example.test/css/2021,2026-12-06,"Placeholder: official paper, title and year only, no copied text",OFFICIAL_PAPER
+PAPER-2022,Official examination body,[Placeholder] CSS compulsory papers 2022 (title and year only),https://papers.example.test/css/2022,2026-12-06,"Placeholder: official paper, title and year only, no copied text",OFFICIAL_PAPER
+PAPER-2023,Official examination body,[Placeholder] CSS compulsory papers 2023 (title and year only),https://papers.example.test/css/2023,2026-12-06,"Placeholder: official paper, title and year only, no copied text",OFFICIAL_PAPER

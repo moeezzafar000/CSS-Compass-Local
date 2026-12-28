@@ -1,0 +1,13 @@
+# Before the fix (develop 09efa0d + new tests), MongoDB 6.0.4, database css_compass_a13_test
+## uv run pytest -q tests/test_me_delete.py
+E       AssertionError: assert {'_id', 'back...e', 'user_id'} == {'_id', 'back...sted_at', ...}
+E       ImportError: cannot import name 'deletion_ledger_copy' from 'app.repositories' (CSS-Compass-AI/backend/app/repositories/__init__.py)
+FAILED tests/test_me_delete.py::test_delete_me_records_the_request - Assertio...
+FAILED tests/test_me_delete.py::test_delete_me_keeps_the_account_if_the_ledger_copy_fails
+2 failed, 17 passed in 21.39s
+
+## uv run pytest -q tests/test_account_purge.py
+ImportError while importing test module 'CSS-Compass-AI/backend/tests/test_account_purge.py'.
+E   ImportError: cannot import name 'private_records' from 'app.repositories' (CSS-Compass-AI/backend/app/repositories/__init__.py)
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s

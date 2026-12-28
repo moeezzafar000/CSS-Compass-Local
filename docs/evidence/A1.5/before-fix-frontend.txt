@@ -1,0 +1,25 @@
+      Tests  11 failed | 35 passed (46)
+     × asks for the year of a past paper before sending 340ms
+     × checks the past-paper year and number before sending 1006ms
+     × creates a question from a past paper with its year and number 306ms
+     × filters past papers by subject, topic and year, and says when nothing matches 1009ms
+     × lists the papers counted, the gap and the limits, and names each question 1008ms
+     × opens a saved past-paper question with its year and keeps it on revision 1008ms
+     × refuses to blank the year of a saved past-paper question 30ms
+     × sends a corrected year and number together 22ms
+     × shows source questions on the ranked view and no gap notice for a full run 1009ms
+     × shows the paper on the list and says when the server finds a duplicate 1009ms
+     × still explains the limits when no paper is recorded 22ms
+ FAIL  src/features/admin/MaterialFormPage.test.tsx > material form > asks for the year of a past paper before sending
+ FAIL  src/features/admin/questions.test.tsx > question screens > checks the past-paper year and number before sending
+ FAIL  src/features/admin/questions.test.tsx > question screens > creates a question from a past paper with its year and number
+ FAIL  src/features/admin/questions.test.tsx > question screens > opens a saved past-paper question with its year and keeps it on revision
+ FAIL  src/features/admin/questions.test.tsx > question screens > refuses to blank the year of a saved past-paper question
+ FAIL  src/features/admin/questions.test.tsx > question screens > sends a corrected year and number together
+ FAIL  src/features/admin/questions.test.tsx > question screens > shows the paper on the list and says when the server finds a duplicate
+ FAIL  src/features/materials/materials.test.tsx > bookmarks > filters past papers by subject, topic and year, and says when nothing matches
+ FAIL  src/features/trends/trends.test.tsx > TrendsPage > lists the papers counted, the gap and the limits, and names each question
+ FAIL  src/features/trends/trends.test.tsx > TrendsPage > shows source questions on the ranked view and no gap notice for a full run
+ FAIL  src/features/trends/trends.test.tsx > TrendsPage > still explains the limits when no paper is recorded
+ Test Files  4 failed (4)
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯

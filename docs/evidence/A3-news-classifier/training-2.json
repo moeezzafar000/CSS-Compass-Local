@@ -1,0 +1,369 @@
+{
+  "chosen": {
+    "sources": "a",
+    "weight": 1,
+    "c": 1.0,
+    "macro_f1": 0.6409,
+    "limit": 0.45,
+    "hold_international_about_pakistan": false
+  },
+  "right_of_suggested": {
+    "without_rule": [
+      90,
+      101
+    ],
+    "with_rule": [
+      82,
+      93
+    ]
+  },
+  "limits": {
+    "0.3": [
+      161,
+      227
+    ],
+    "0.35": [
+      141,
+      186
+    ],
+    "0.4": [
+      109,
+      138
+    ],
+    "0.45": [
+      90,
+      101
+    ],
+    "0.5": [
+      68,
+      74
+    ],
+    "0.55": [
+      51,
+      53
+    ],
+    "0.6": [
+      33,
+      33
+    ],
+    "0.65": [
+      25,
+      25
+    ],
+    "0.7": [
+      13,
+      13
+    ],
+    "0.75": [
+      5,
+      5
+    ],
+    "0.8": [
+      2,
+      2
+    ],
+    "0.85": [
+      0,
+      0
+    ],
+    "0.9": [
+      0,
+      0
+    ]
+  },
+  "scored_items": 400,
+  "labelled": {
+    "pakistan": {
+      "ECONOMY": 115,
+      "ENVIRONMENT": 37,
+      "GOVERNANCE": 70,
+      "INTERNATIONAL": 72,
+      "NOT_RELEVANT": 178,
+      "PAKISTAN": 88,
+      "SCIENCE_TECH": 40
+    }
+  },
+  "other_sources": {
+    "huffpost": {
+      "ECONOMY": 2425,
+      "ENVIRONMENT": 2391,
+      "GOVERNANCE": 2383,
+      "INTERNATIONAL": 2410,
+      "NOT_RELEVANT": 2389,
+      "SCIENCE_TECH": 2443
+    },
+    "mnds": {
+      "ECONOMY": 892,
+      "ENVIRONMENT": 481,
+      "GOVERNANCE": 896,
+      "INTERNATIONAL": 738,
+      "NOT_RELEVANT": 2247,
+      "SCIENCE_TECH": 650
+    },
+    "nyt": {
+      "ECONOMY": 2748,
+      "ENVIRONMENT": 338,
+      "GOVERNANCE": 3000,
+      "INTERNATIONAL": 3000,
+      "NOT_RELEVANT": 3000,
+      "SCIENCE_TECH": 722
+    },
+    "sections": {
+      "ECONOMY": 278,
+      "INTERNATIONAL": 2875,
+      "NOT_RELEVANT": 273,
+      "SCIENCE_TECH": 43
+    },
+    "wikipedia": {
+      "ECONOMY": 3000,
+      "GOVERNANCE": 3000,
+      "INTERNATIONAL": 3000,
+      "NOT_RELEVANT": 3000,
+      "PAKISTAN": 542,
+      "SCIENCE_TECH": 2257
+    }
+  },
+  "options": [
+    {
+      "sources": "a",
+      "weight": 1,
+      "c": 0.3,
+      "macro_f1": 0.6024
+    },
+    {
+      "sources": "a",
+      "weight": 1,
+      "c": 1.0,
+      "macro_f1": 0.6409
+    },
+    {
+      "sources": "a",
+      "weight": 1,
+      "c": 3.0,
+      "macro_f1": 0.6285
+    },
+    {
+      "sources": "a",
+      "weight": 1,
+      "c": 10.0,
+      "macro_f1": 0.6247
+    },
+    {
+      "sources": "b",
+      "weight": 1,
+      "c": 0.3,
+      "macro_f1": 0.5113
+    },
+    {
+      "sources": "b",
+      "weight": 1,
+      "c": 1.0,
+      "macro_f1": 0.5278
+    },
+    {
+      "sources": "b",
+      "weight": 1,
+      "c": 3.0,
+      "macro_f1": 0.5221
+    },
+    {
+      "sources": "b",
+      "weight": 1,
+      "c": 10.0,
+      "macro_f1": 0.5081
+    },
+    {
+      "sources": "b",
+      "weight": 5,
+      "c": 0.3,
+      "macro_f1": 0.5802
+    },
+    {
+      "sources": "b",
+      "weight": 5,
+      "c": 1.0,
+      "macro_f1": 0.5858
+    },
+    {
+      "sources": "b",
+      "weight": 5,
+      "c": 3.0,
+      "macro_f1": 0.5786
+    },
+    {
+      "sources": "b",
+      "weight": 5,
+      "c": 10.0,
+      "macro_f1": 0.5544
+    },
+    {
+      "sources": "b",
+      "weight": 20,
+      "c": 0.3,
+      "macro_f1": 0.6049
+    },
+    {
+      "sources": "b",
+      "weight": 20,
+      "c": 1.0,
+      "macro_f1": 0.604
+    },
+    {
+      "sources": "b",
+      "weight": 20,
+      "c": 3.0,
+      "macro_f1": 0.5862
+    },
+    {
+      "sources": "b",
+      "weight": 20,
+      "c": 10.0,
+      "macro_f1": 0.572
+    },
+    {
+      "sources": "c",
+      "weight": 1,
+      "c": 0.3,
+      "macro_f1": 0.5064
+    },
+    {
+      "sources": "c",
+      "weight": 1,
+      "c": 1.0,
+      "macro_f1": 0.5103
+    },
+    {
+      "sources": "c",
+      "weight": 1,
+      "c": 3.0,
+      "macro_f1": 0.5102
+    },
+    {
+      "sources": "c",
+      "weight": 1,
+      "c": 10.0,
+      "macro_f1": 0.5206
+    },
+    {
+      "sources": "c",
+      "weight": 5,
+      "c": 0.3,
+      "macro_f1": 0.537
+    },
+    {
+      "sources": "c",
+      "weight": 5,
+      "c": 1.0,
+      "macro_f1": 0.5482
+    },
+    {
+      "sources": "c",
+      "weight": 5,
+      "c": 3.0,
+      "macro_f1": 0.546
+    },
+    {
+      "sources": "c",
+      "weight": 5,
+      "c": 10.0,
+      "macro_f1": 0.5411
+    },
+    {
+      "sources": "c",
+      "weight": 20,
+      "c": 0.3,
+      "macro_f1": 0.5876
+    },
+    {
+      "sources": "c",
+      "weight": 20,
+      "c": 1.0,
+      "macro_f1": 0.5891
+    },
+    {
+      "sources": "c",
+      "weight": 20,
+      "c": 3.0,
+      "macro_f1": 0.5926
+    },
+    {
+      "sources": "c",
+      "weight": 20,
+      "c": 10.0,
+      "macro_f1": 0.5969
+    },
+    {
+      "sources": "d",
+      "weight": 1,
+      "c": 0.3,
+      "macro_f1": 0.5113
+    },
+    {
+      "sources": "d",
+      "weight": 1,
+      "c": 1.0,
+      "macro_f1": 0.5297
+    },
+    {
+      "sources": "d",
+      "weight": 1,
+      "c": 3.0,
+      "macro_f1": 0.5307
+    },
+    {
+      "sources": "d",
+      "weight": 1,
+      "c": 10.0,
+      "macro_f1": 0.5187
+    },
+    {
+      "sources": "d",
+      "weight": 5,
+      "c": 0.3,
+      "macro_f1": 0.5639
+    },
+    {
+      "sources": "d",
+      "weight": 5,
+      "c": 1.0,
+      "macro_f1": 0.5664
+    },
+    {
+      "sources": "d",
+      "weight": 5,
+      "c": 3.0,
+      "macro_f1": 0.5437
+    },
+    {
+      "sources": "d",
+      "weight": 5,
+      "c": 10.0,
+      "macro_f1": 0.5401
+    },
+    {
+      "sources": "d",
+      "weight": 20,
+      "c": 0.3,
+      "macro_f1": 0.5976
+    },
+    {
+      "sources": "d",
+      "weight": 20,
+      "c": 1.0,
+      "macro_f1": 0.5911
+    },
+    {
+      "sources": "d",
+      "weight": 20,
+      "c": 3.0,
+      "macro_f1": 0.596
+    },
+    {
+      "sources": "d",
+      "weight": 20,
+      "c": 10.0,
+      "macro_f1": 0.5936
+    }
+  ],
+  "sha256": "0464f7a9a2bf4b3ed74ba2586e235aea0c731c517d59fbe3f374359164d5c584"
+}

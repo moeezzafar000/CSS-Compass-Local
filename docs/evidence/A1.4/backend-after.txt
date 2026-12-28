@@ -1,0 +1,13 @@
+$ uv run ruff check .
+All checks passed!
+
+$ uv run ruff format --check .
+214 files already formatted
+
+$ MONGODB_URI=mongodb://localhost:27017/css_compass_a14full uv run pytest -q   (MongoDB 6.0.4)
+........................................................................ [ 96%]
+.....................................                                    [100%]
+1022 passed, 23 skipped in 851.69s (0:14:11)
+
+The 23 skipped tests are the MiniLM model tests (sentence-transformers is not installed on this Mac), as in A1.1 to A1.3.
+MongoDB 8.0 was not run (not installed on this Mac); CI runs 6.0.

@@ -1,0 +1,15 @@
+# A1.3 live smoke: real API (uvicorn :8013) and real polling worker (python -m app.worker --interval 1)
+# MongoDB 6.0.4, throwaway database css_compass_a13_live, synthetic users, ledger copy in a temp folder. 26 Dec 2026.
+
+register live-a@example.test 201
+register live-b@example.test 201
+before  A {'users': 1, 'sessions': 1, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1}
+before  B {'users': 1, 'sessions': 0, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1}
+DELETE /me 202 {'deletion_request_id': '6b2f90cf189a0b63cab36324', 'state': 'REQUESTED', 'complete_by': '2027-01-02T10:02:55.311000Z'}
+GET /me with old cookie 401
+worker log (running polling worker):
+2026-12-26 15:02:55,933 INFO Deletion request 6b2f90cf189a0b63cab36324 done: {'sessions': 1, 'bookmarks': 1, 'activity_events': 0, 'consents': 0, 'review_requests': 0, 'evaluations': 1, 'attempts': 1, 'users': 1}
+2026-12-26 15:02:55,938 INFO Account deletions: DeletionReport(completed=1, retried=0, skipped=0)
+after   A {'users': 0, 'sessions': 0, 'bookmarks': 0, 'attempts': 0, 'evaluations': 0}
+after   B {'users': 1, 'sessions': 0, 'bookmarks': 1, 'attempts': 1, 'evaluations': 1}
+ledger {'user_id': ObjectId('6b2f90cf189a0b63cab36321'), 'requested_at': datetime.datetime(2026, 12, 26, 10, 2, 55, 311000, tzinfo=FixedOffset(datetime.timedelta(0), 'UTC')), 'completed_at': datetime.datetime(2026, 12, 26, 10, 2, 55, 895000, tzinfo=FixedOffset(datetime.timedelta(0), 'UTC')), 'backup_expiry_at': datetime.datetime(2027, 1, 30, 10, 2, 55, 895000, tzinfo=FixedOffset(datetime.timedelta(0), 'UTC')), 'state': 'DONE'}

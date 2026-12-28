@@ -1,0 +1,58 @@
+# Local test scratch
+.pytest_tmp/
+pytest-cache-files-*/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime storage (uploads, generated files)
+storage/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# AI model caches and weights (sentence-transformers, HF, spaCy, sklearn)
+.cache/
+models/
+model_cache/
+.hf_cache/
+hf_cache/
+sentence_transformers/
+*.pt
+*.bin
+*.safetensors
+*.onnx
+*.joblib
+*.pkl
+
+# Notebooks / experiments
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+/runtime/
+

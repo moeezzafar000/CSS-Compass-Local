@@ -1,0 +1,87 @@
+query_id,family_id,split,subject,topic,query,relevant_resource_keys,answerable
+A-PA-01-NOTE-1-q1,A-PA-01-NOTE-1,DEV,PA,PA-01,What did the Lahore Resolution of 1940 demand?,RES-PA-01-NOTE-1,1
+A-PA-01-NOTE-1-q2,A-PA-01-NOTE-1,DEV,PA,PA-01,"Which areas did the 1940 Muslim League resolution want grouped into independent states, and did it use the word Pakistan?",RES-PA-01-NOTE-1,1
+A-PA-01-NOTE-4-q1,A-PA-01-NOTE-4,DEV,PA,PA-01,What did the Cabinet Mission Plan of 1946 propose?,RES-PA-01-NOTE-4,1
+A-PA-01-NOTE-4-q2,A-PA-01-NOTE-4,DEV,PA,PA-01,Why did the grouping of provinces cause a dispute between Congress and the League?,RES-PA-01-NOTE-4,1
+A-PA-01-NOTE-5-q1,A-PA-01-NOTE-5,DEV,PA,PA-01,What were the causes of the war of independence of 1857?,RES-PA-01-NOTE-5,1
+A-PA-01-NOTE-5-q2,A-PA-01-NOTE-5,DEV,PA,PA-01,Why did Sir Syed think the 1857 revolt happened?,RES-PA-01-NOTE-5,1
+A-PA-01-NOTE-8-q1,A-PA-01-NOTE-8,DEV,PA,PA-01,What was the Khilafat Movement?,RES-PA-01-NOTE-8,1
+A-PA-01-NOTE-8-q2,A-PA-01-NOTE-8,DEV,PA,PA-01,Why did Khilafat leaders feel betrayed when Gandhi ended non-cooperation in 1922?,RES-PA-01-NOTE-8,1
+A-PA-01-NOTE-9-q1,A-PA-01-NOTE-9,DEV,PA,PA-01,What were Muslim complaints against Congress rule from 1937 to 1939?,RES-PA-01-NOTE-9,1
+A-PA-01-NOTE-9-q2,A-PA-01-NOTE-9,DEV,PA,PA-01,Why did Jinnah call for a Day of Deliverance?,RES-PA-01-NOTE-9,1
+A-PA-02-NOTE-2-q1,A-PA-02-NOTE-2,DEV,PA,PA-02,What did Iqbal propose in his Allahabad address?,RES-PA-02-NOTE-2,1
+A-PA-02-NOTE-2-q2,A-PA-02-NOTE-2,DEV,PA,PA-02,Did Iqbal include Bengal in his 1930 plan for a Muslim state?,RES-PA-02-NOTE-2,1
+A-PA-02-NOTE-5-q1,A-PA-02-NOTE-5,DEV,PA,PA-02,What was Shah Waliullah's contribution to Muslim revival?,RES-PA-02-NOTE-5,1
+A-PA-02-NOTE-5-q2,A-PA-02-NOTE-5,DEV,PA,PA-02,Why did Shah Waliullah write to Ahmad Shah Abdali?,RES-PA-02-NOTE-5,1
+A-PA-02-NOTE-6-q1,A-PA-02-NOTE-6,DEV,PA,PA-02,What did Jinnah say about the economic system of Pakistan?,RES-PA-02-NOTE-6,1
+A-PA-02-NOTE-6-q2,A-PA-02-NOTE-6,DEV,PA,PA-02,What did Jinnah's speeches from 1943 to 1948 say about democracy and minorities?,RES-PA-02-NOTE-6;RES-PA-02-NOTE-3,1
+A-PA-03-NOTE-2-q1,A-PA-03-NOTE-2,DEV,PA,PA-03,Which articles decide whether Parliament or a province can make a law?,RES-PA-03-NOTE-2,1
+A-PA-03-NOTE-2-q2,A-PA-03-NOTE-2,DEV,PA,PA-03,What does Article 144 allow provincial assemblies to do?,RES-PA-03-NOTE-2,1
+A-PA-03-NOTE-3-q1,A-PA-03-NOTE-3,DEV,PA,PA-03,Who are the members of the Council of Common Interests?,RES-PA-03-NOTE-3,1
+A-PA-03-NOTE-3-q2,A-PA-03-NOTE-3,DEV,PA,PA-03,What can a province do if it disagrees with a decision of the CCI?,RES-PA-03-NOTE-3,1
+A-PA-03-NOTE-4-q1,A-PA-03-NOTE-4,DEV,PA,PA-03,What share of revenue did the provinces get under the Seventh NFC Award?,RES-PA-03-NOTE-4,1
+A-PA-03-NOTE-4-q2,A-PA-03-NOTE-4,DEV,PA,PA-03,What is the difference between vertical and horizontal distribution in the NFC?,RES-PA-03-NOTE-4,1
+A-PA-05-NOTE-1-q1,A-PA-05-NOTE-1,DEV,PA,PA-05,How do I calculate a sector's contribution to GDP growth?,RES-PA-05-NOTE-1,1
+A-PA-05-NOTE-1-q2,A-PA-05-NOTE-1,DEV,PA,PA-05,Why can GDP grow while many crop farmers lose output?,RES-PA-05-NOTE-1,1
+A-PA-05-NOTE-2-q1,A-PA-05-NOTE-2,DEV,PA,PA-05,What is the difference between the primary balance and the overall fiscal deficit?,RES-PA-05-NOTE-2,1
+A-PA-05-NOTE-2-q2,A-PA-05-NOTE-2,DEV,PA,PA-05,How can Pakistan have a primary surplus and still run a budget deficit?,RES-PA-05-NOTE-2,1
+A-PA-05-NOTE-4-q1,A-PA-05-NOTE-4,DEV,PA,PA-05,What is the difference between debt stock and debt servicing?,RES-PA-05-NOTE-4,1
+A-PA-05-NOTE-4-q2,A-PA-05-NOTE-4,DEV,PA,PA-05,Why does a short maturity profile make public debt riskier?,RES-PA-05-NOTE-4,1
+A-PA-06-NOTE-2-q1,A-PA-06-NOTE-2,DEV,PA,PA-06,How do electricity tariffs affect industrial competitiveness?,RES-PA-06-NOTE-2,1
+A-PA-06-NOTE-2-q2,A-PA-06-NOTE-2,DEV,PA,PA-06,Why would cheaper power not be enough to make factories competitive?,RES-PA-06-NOTE-2,1
+A-CA-01-NOTE-1-q1,A-CA-01-NOTE-1,DEV,CA,CA-01,How is the unemployment rate different from the participation rate?,RES-CA-01-NOTE-1,1
+A-CA-01-NOTE-1-q2,A-CA-01-NOTE-1,DEV,CA,CA-01,What unemployment rate did the Labour Force Survey 2024-25 report?,RES-CA-01-NOTE-1,1
+A-CA-02-NOTE-1-q1,A-CA-02-NOTE-1,DEV,CA,CA-02,How should I read a joint statement between Pakistan and China critically?,RES-CA-02-NOTE-1,1
+A-CA-02-NOTE-1-q2,A-CA-02-NOTE-1,DEV,CA,CA-02,What did the 2025 statement say about financing the Karakoram Highway realignment?,RES-CA-02-NOTE-1,1
+A-CA-03-NOTE-1-q1,A-CA-03-NOTE-1,DEV,CA,CA-03,What are the purposes of the United Nations under Article 1 of the Charter?,RES-CA-03-NOTE-1,1
+A-CA-03-NOTE-1-q2,A-CA-03-NOTE-1,DEV,CA,CA-03,How can the UN help in a river dispute between two countries?,RES-CA-03-NOTE-1,1
+A-CA-03-NOTE-2-q1,A-CA-03-NOTE-2,DEV,CA,CA-03,What does sovereign equality mean in the UN Charter?,RES-CA-03-NOTE-2,1
+A-CA-03-NOTE-2-q2,A-CA-03-NOTE-2,DEV,CA,CA-03,What peaceful ways can states use to settle a maritime boundary dispute?,RES-CA-03-NOTE-2,1
+A-CA-04-NOTE-1-q1,A-CA-04-NOTE-1,DEV,CA,CA-04,How can a country have a trade deficit and a current account surplus?,RES-CA-04-NOTE-1,1
+A-CA-04-NOTE-1-q2,A-CA-04-NOTE-1,DEV,CA,CA-04,What role did remittances play in Pakistan's current account in FY2024-25?,RES-CA-04-NOTE-1,1
+A-CA-04-NOTE-2-q1,A-CA-04-NOTE-2,DEV,CA,CA-04,How does rupee depreciation affect the cost of imports?,RES-CA-04-NOTE-2,1
+A-CA-04-NOTE-2-q2,A-CA-04-NOTE-2,DEV,CA,CA-04,Why does import spending in rupees rise right after a devaluation?,RES-CA-04-NOTE-2,1
+A-ESS-03-NOTE-1-q1,A-ESS-03-NOTE-1,DEV,ENG-ESSAY,ESS-03,How do I turn a broad essay topic into a thesis statement?,RES-ESS-03-NOTE-1,1
+A-ESS-03-NOTE-1-q2,A-ESS-03-NOTE-1,DEV,ENG-ESSAY,ESS-03,What makes a thesis defensible?,RES-ESS-03-NOTE-1,1
+A-ESS-04-NOTE-1-q1,A-ESS-04-NOTE-1,DEV,ENG-ESSAY,ESS-04,How do I use evidence in a body paragraph?,RES-ESS-04-NOTE-1,1
+A-ESS-04-NOTE-1-q2,A-ESS-04-NOTE-1,DEV,ENG-ESSAY,ESS-04,How should a paragraph explain survey figures without overclaiming the cause?,RES-ESS-04-NOTE-1,1
+A-PC-02-NOTE-1-q1,A-PC-02-NOTE-1,DEV,ENG-PC,PC-02,What is the difference between a stated fact and an inference in comprehension?,RES-PC-02-NOTE-1,1
+A-PC-02-NOTE-1-q2,A-PC-02-NOTE-1,DEV,ENG-PC,PC-02,How do I answer an inference question about a passage?,RES-PC-02-NOTE-1,1
+A-PC-03-NOTE-1-q1,A-PC-03-NOTE-1,DEV,ENG-PC,PC-03,How do I find the subject to choose the right verb form?,RES-PC-03-NOTE-1,1
+A-PC-03-NOTE-1-q2,A-PC-03-NOTE-1,DEV,ENG-PC,PC-03,Is it 'each of the proposals need' or 'each of the proposals needs'?,RES-PC-03-NOTE-1,1
+A-GSA-01-NOTE-1-q1,A-GSA-01-NOTE-1,DEV,GSA,GSA-01,Why do the northern and southern hemispheres have opposite seasons?,RES-GSA-01-NOTE-1,1
+A-GSA-01-NOTE-1-q2,A-GSA-01-NOTE-1,DEV,GSA,GSA-01,Is summer caused by Earth being closer to the Sun?,RES-GSA-01-NOTE-1,1
+U-PA-01-03-off-q1,U-PA-01-03-off,DEV,PA,PA-01,Who won the Cricket World Cup in 1992?,,0
+U-PA-01-03-off-q2,U-PA-01-03-off,DEV,PA,PA-01,Which team did Pakistan beat in the 1992 World Cup final?,,0
+U-PA-03-06-near-q1,U-PA-03-06-near,DEV,PA,PA-03,What fundamental rights does Article 25 guarantee?,,0
+U-PA-03-06-near-q2,U-PA-03-06-near,DEV,PA,PA-03,Does the Constitution say all citizens are equal before law?,,0
+U-PA-04-08-near-q1,U-PA-04-08-near,DEV,PA,PA-04,What were the main points of the Simla Agreement of 1972 between Pakistan and India?,,0
+U-PA-04-08-near-q2,U-PA-04-08-near,DEV,PA,PA-04,What did the Simla Agreement say about Kashmir?,,0
+U-PA-06-11-near-q1,U-PA-06-11-near,DEV,PA,PA-06,What are the causes of circular debt in Pakistan's power sector?,,0
+U-PA-06-11-near-q2,U-PA-06-11-near,DEV,PA,PA-06,How does circular debt build up between power companies?,,0
+U-CA-01-12-near-q1,U-CA-01-12-near,DEV,CA,CA-01,What population did the 2023 census count?,,0
+U-CA-01-12-near-q2,U-CA-01-12-near,DEV,CA,CA-01,How many people live in Pakistan according to the latest census?,,0
+U-CA-01-13-off-q1,U-CA-01-13-off,DEV,CA,CA-01,What is the capital of Australia?,,0
+U-CA-01-13-off-q2,U-CA-01-13-off,DEV,CA,CA-01,Is Sydney the capital city of Australia?,,0
+U-CA-03-15-near-q1,U-CA-03-15-near,DEV,CA,CA-03,How does the veto power in the UN Security Council work?,,0
+U-CA-03-15-near-q2,U-CA-03-15-near,DEV,CA,CA-03,Which countries have a veto in the Security Council?,,0
+U-CA-04-16-near-q1,U-CA-04-16-near,DEV,CA,CA-04,What are Pakistan's main export items and markets?,,0
+U-CA-04-16-near-q2,U-CA-04-16-near,DEV,CA,CA-04,Which country buys the most Pakistani exports?,,0
+U-CA-05-17-near-q1,U-CA-05-17-near,DEV,CA,CA-05,What was decided about the loss and damage fund at COP27?,,0
+U-CA-05-17-near-q2,U-CA-05-17-near,DEV,CA,CA-05,How does the loss and damage fund help countries like Pakistan?,,0
+U-ESS-01-19-near-q1,U-ESS-01-19-near,DEV,ENG-ESSAY,ESS-01,How many words should a CSS essay be?,,0
+U-ESS-01-19-near-q2,U-ESS-01-19-near,DEV,ENG-ESSAY,ESS-01,How much time should I spend outlining the CSS essay?,,0
+U-ESS-03-21-off-q1,U-ESS-03-21-off,DEV,ENG-ESSAY,ESS-03,Tell me a joke.,,0
+U-ESS-03-21-off-q2,U-ESS-03-21-off,DEV,ENG-ESSAY,ESS-03,Can you tell me something funny?,,0
+U-ESS-04-22-near-q1,U-ESS-04-22-near,DEV,ENG-ESSAY,ESS-04,How do I use transition words between paragraphs?,,0
+U-ESS-04-22-near-q2,U-ESS-04-22-near,DEV,ENG-ESSAY,ESS-04,Which linking words connect two paragraphs smoothly?,,0
+U-GSA-01-26-near-q1,U-GSA-01-26-near,DEV,GSA,GSA-01,What causes a solar eclipse?,,0
+U-GSA-01-26-near-q2,U-GSA-01-26-near,DEV,GSA,GSA-01,Why does a lunar eclipse not happen every month?,,0
+U-GSA-03-28-near-q1,U-GSA-03-28-near,DEV,GSA,GSA-03,How do earthquakes happen at plate boundaries?,,0
+U-GSA-03-28-near-q2,U-GSA-03-28-near,DEV,GSA,GSA-03,What causes earthquakes in northern Pakistan?,,0
+U-GSA-04-29-near-q1,U-GSA-04-29-near,DEV,GSA,GSA-04,How do I calculate compound interest?,,0
+U-GSA-04-29-near-q2,U-GSA-04-29-near,DEV,GSA,GSA-04,What is the formula for simple interest?,,0
+U-ISL-02-31-near-q1,U-ISL-02-31-near,DEV,ISL,ISL-02,What happened at the Battle of Badr?,,0
+U-ISL-02-31-near-q2,U-ISL-02-31-near,DEV,ISL,ISL-02,Why is the Battle of Badr important in Islamic history?,,0
+U-ISL-04-32-near-q1,U-ISL-04-32-near,DEV,ISL,ISL-04,What is the Islamic ruling on riba?,,0
+U-ISL-04-32-near-q2,U-ISL-04-32-near,DEV,ISL,ISL-04,Why does Islam prohibit interest on loans?,,0

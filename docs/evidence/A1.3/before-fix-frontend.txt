@@ -1,0 +1,7 @@
+     × promises deletion within seven days and says what is deleted 108ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/auth/DeleteAccountPage.test.tsx > DeleteAccountPage > promises deletion within seven days and says what is deleted
+AssertionError: expected 'Delete your accountYou will be signed…' to contain 'within 7 days'
+Expected: "within 7 days"
+Received: "Delete your accountYou will be signed out everywhere straight away and will not be able to sign in again. Your consents are withdrawn, and the account is due to be deleted within 30 days.You cannot cancel this in the app. For your security, you must have signed in during the last 15 minutes.PasswordType DELETE to confirmDelete my accountCancel"
+      Tests  1 failed | 4 passed (5)

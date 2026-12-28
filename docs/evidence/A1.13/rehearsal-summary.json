@@ -1,0 +1,163 @@
+{
+  "small_backup": {
+    "label": "demo-size",
+    "create_wall_seconds": 1.35,
+    "backup_mb": 0.03,
+    "documents": 132,
+    "files": {
+      "bytes": 0,
+      "count": 0
+    },
+    "create_timings": {
+      "database": 0.24,
+      "files": 0.0,
+      "ledger": 0.0,
+      "total": 0.246
+    },
+    "restores": {
+      "A": {
+        "description": "backup taken BEFORE the deletion, with the newest ledger copy merged in",
+        "exit_code": 0,
+        "wall_seconds": 3.35,
+        "timings_seconds": {
+          "database": 1.971,
+          "deletion_replay": 0.001,
+          "files": 0.004,
+          "indexes": 0.089,
+          "ledger": 0.001,
+          "total": 2.071,
+          "verify": 0.001
+        },
+        "within_4_hour_limit": true,
+        "deletion_replay": {
+          "ledger_rows_restored": 0,
+          "records_removed": {},
+          "requests": 0
+        },
+        "student1_after_restore": {
+          "account": true,
+          "bookmarks": 1,
+          "attempts": 1
+        },
+        "sessions_after_restore": 0,
+        "documents_after_replay": 132,
+        "files_restored": 0
+      }
+    },
+    "rotated_aged_backup": true
+  },
+  "volume": {
+    "users": 3000,
+    "attempts": 60000,
+    "evaluations": 60000,
+    "activity_events": 150000,
+    "bookmarks": 30000,
+    "pdf_files": 200
+  },
+  "volume_backup": {
+    "label": "volume",
+    "create_wall_seconds": 3.39,
+    "backup_mb": 65.76,
+    "documents": 303132,
+    "files": {
+      "bytes": 60003800,
+      "count": 200
+    },
+    "create_timings": {
+      "database": 1.852,
+      "files": 0.159,
+      "ledger": 0.0,
+      "total": 2.034
+    },
+    "source_after_deletion": {
+      "account": false
+    },
+    "restores": {
+      "A": {
+        "description": "backup taken BEFORE the deletion, with the newest ledger copy merged in",
+        "exit_code": 0,
+        "wall_seconds": 10.5,
+        "timings_seconds": {
+          "database": 8.773,
+          "deletion_replay": 0.049,
+          "files": 0.211,
+          "indexes": 0.094,
+          "ledger": 0.001,
+          "total": 9.171,
+          "verify": 0.038
+        },
+        "within_4_hour_limit": true,
+        "deletion_replay": {
+          "ledger_rows_restored": 1,
+          "records_removed": {
+            "attempts": 1,
+            "bookmarks": 1,
+            "users": 1
+          },
+          "requests": 1
+        },
+        "student1_after_restore": {
+          "account": false
+        },
+        "sessions_after_restore": 0,
+        "documents_after_replay": 303131,
+        "files_restored": 200
+      },
+      "B": {
+        "description": "same backup, but the newest ledger copy is lost (limit)",
+        "exit_code": 0,
+        "wall_seconds": 10.13,
+        "timings_seconds": {
+          "database": 8.321,
+          "deletion_replay": 0.0,
+          "files": 0.163,
+          "indexes": 0.107,
+          "ledger": 0.0,
+          "total": 8.653,
+          "verify": 0.039
+        },
+        "within_4_hour_limit": true,
+        "deletion_replay": {
+          "ledger_rows_restored": 0,
+          "records_removed": {},
+          "requests": 0
+        },
+        "student1_after_restore": {
+          "account": true,
+          "bookmarks": 1,
+          "attempts": 1
+        },
+        "sessions_after_restore": 0,
+        "documents_after_replay": 303132,
+        "files_restored": 200
+      },
+      "C": {
+        "description": "backup taken AFTER the deletion, no other ledger needed",
+        "exit_code": 0,
+        "wall_seconds": 11.14,
+        "timings_seconds": {
+          "database": 9.565,
+          "deletion_replay": 0.032,
+          "files": 0.275,
+          "indexes": 0.095,
+          "ledger": 0.001,
+          "total": 10.029,
+          "verify": 0.049
+        },
+        "within_4_hour_limit": true,
+        "deletion_replay": {
+          "ledger_rows_restored": 0,
+          "records_removed": {},
+          "requests": 1
+        },
+        "student1_after_restore": {
+          "account": false
+        },
+        "sessions_after_restore": 0,
+        "documents_after_replay": 303133,
+        "files_restored": 200
+      }
+    },
+    "rotated_aged_backup": true
+  }
+}

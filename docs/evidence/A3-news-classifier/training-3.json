@@ -1,0 +1,228 @@
+{
+  "chosen": {
+    "weight": 1,
+    "c": 3.0,
+    "macro_f1": 0.717,
+    "limit": 0.5
+  },
+  "limits": {
+    "0.2": [
+      548,
+      762
+    ],
+    "0.25": [
+      548,
+      762
+    ],
+    "0.3": [
+      545,
+      751
+    ],
+    "0.35": [
+      537,
+      726
+    ],
+    "0.4": [
+      525,
+      694
+    ],
+    "0.45": [
+      499,
+      639
+    ],
+    "0.5": [
+      475,
+      585
+    ],
+    "0.55": [
+      447,
+      533
+    ],
+    "0.6": [
+      405,
+      473
+    ],
+    "0.65": [
+      374,
+      426
+    ],
+    "0.7": [
+      332,
+      372
+    ],
+    "0.75": [
+      283,
+      314
+    ],
+    "0.8": [
+      236,
+      250
+    ],
+    "0.85": [
+      183,
+      190
+    ],
+    "0.9": [
+      125,
+      129
+    ]
+  },
+  "scored_items": 1050,
+  "per_label": {
+    "ECONOMY": {
+      "labelled": 154,
+      "given": 147,
+      "right": 130
+    },
+    "ENVIRONMENT": {
+      "labelled": 22,
+      "given": 16,
+      "right": 11
+    },
+    "GOVERNANCE": {
+      "labelled": 199,
+      "given": 177,
+      "right": 141
+    },
+    "INTERNATIONAL": {
+      "labelled": 167,
+      "given": 126,
+      "right": 104
+    },
+    "NOT_RELEVANT": {
+      "labelled": 305,
+      "given": 245,
+      "right": 220
+    },
+    "PAKISTAN": {
+      "labelled": 164,
+      "given": 85,
+      "right": 65
+    },
+    "SCIENCE_TECH": {
+      "labelled": 39,
+      "given": 34,
+      "right": 24
+    }
+  },
+  "labelled": {
+    "random400": {
+      "pakistan": {
+        "ECONOMY": 60,
+        "ENVIRONMENT": 9,
+        "GOVERNANCE": 55,
+        "INTERNATIONAL": 67,
+        "NOT_RELEVANT": 129,
+        "PAKISTAN": 70,
+        "SCIENCE_TECH": 10
+      }
+    },
+    "random500": {
+      "pakistan": {
+        "ECONOMY": 71,
+        "ENVIRONMENT": 11,
+        "GOVERNANCE": 103,
+        "INTERNATIONAL": 81,
+        "NOT_RELEVANT": 142,
+        "PAKISTAN": 71,
+        "SCIENCE_TECH": 21
+      }
+    },
+    "ahmed150": {
+      "pakistan": {
+        "ECONOMY": 23,
+        "ENVIRONMENT": 2,
+        "GOVERNANCE": 41,
+        "INTERNATIONAL": 19,
+        "NOT_RELEVANT": 34,
+        "PAKISTAN": 23,
+        "SCIENCE_TECH": 8
+      }
+    },
+    "rare200": {
+      "pakistan": {
+        "ECONOMY": 55,
+        "ENVIRONMENT": 23,
+        "GOVERNANCE": 15,
+        "INTERNATIONAL": 5,
+        "NOT_RELEVANT": 49,
+        "PAKISTAN": 23,
+        "SCIENCE_TECH": 30
+      }
+    },
+    "more700": {
+      "pakistan": {
+        "ECONOMY": 54,
+        "ENVIRONMENT": 93,
+        "GOVERNANCE": 35,
+        "INTERNATIONAL": 35,
+        "NOT_RELEVANT": 123,
+        "PAKISTAN": 248,
+        "SCIENCE_TECH": 112
+      }
+    }
+  },
+  "options": [
+    {
+      "weight": 1,
+      "c": 0.3,
+      "macro_f1": 0.6682
+    },
+    {
+      "weight": 1,
+      "c": 1.0,
+      "macro_f1": 0.7048
+    },
+    {
+      "weight": 1,
+      "c": 3.0,
+      "macro_f1": 0.717
+    },
+    {
+      "weight": 1,
+      "c": 10.0,
+      "macro_f1": 0.707
+    },
+    {
+      "weight": 3,
+      "c": 0.3,
+      "macro_f1": 0.6743
+    },
+    {
+      "weight": 3,
+      "c": 1.0,
+      "macro_f1": 0.7088
+    },
+    {
+      "weight": 3,
+      "c": 3.0,
+      "macro_f1": 0.7148
+    },
+    {
+      "weight": 3,
+      "c": 10.0,
+      "macro_f1": 0.6951
+    },
+    {
+      "weight": 5,
+      "c": 0.3,
+      "macro_f1": 0.6741
+    },
+    {
+      "weight": 5,
+      "c": 1.0,
+      "macro_f1": 0.7082
+    },
+    {
+      "weight": 5,
+      "c": 3.0,
+      "macro_f1": 0.713
+    },
+    {
+      "weight": 5,
+      "c": 10.0,
+      "macro_f1": 0.6969
+    }
+  ],
+  "sha256": "410ff5f34a3587b84d42192946984ba8ff59258ed0d3429d521bd4f8186ff5db"
+}

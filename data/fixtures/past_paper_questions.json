@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "Placeholder past-paper-style questions. Titles and years only, no copied paper text. 'past_paper' holds year and question number; 'rubric' reuses a rubric key from questions_descriptive.json."
+  },
+  "questions": [
+    {
+      "key": "PP-2021-PA-1",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "PAPER-2021",
+      "type": "SHORT",
+      "prompt": "In which year did the Muslim League pass the Lahore Resolution?",
+      "accepted_answers": [
+        "1940"
+      ],
+      "max_mark": 2,
+      "past_paper": {
+        "year": 2021,
+        "question_no": 1
+      }
+    },
+    {
+      "key": "PP-2021-PA-2",
+      "subject": "PA",
+      "topics": [
+        "PA-03"
+      ],
+      "source": "PAPER-2021",
+      "type": "SHORT",
+      "prompt": "Name the first Governor-General of Pakistan.",
+      "accepted_answers": [
+        "Muhammad Ali Jinnah",
+        "Quaid-e-Azam"
+      ],
+      "max_mark": 2,
+      "past_paper": {
+        "year": 2021,
+        "question_no": 2
+      }
+    },
+    {
+      "key": "PP-2022-PA-1",
+      "subject": "PA",
+      "topics": [
+        "PA-04"
+      ],
+      "source": "PAPER-2022",
+      "type": "SHORT",
+      "prompt": "Name one regional organisation Pakistan belongs to.",
+      "accepted_answers": [
+        "ECO",
+        "SAARC",
+        "SCO"
+      ],
+      "max_mark": 2,
+      "past_paper": {
+        "year": 2022,
+        "question_no": 1
+      }
+    },
+    {
+      "key": "PP-2022-CA-1",
+      "subject": "CA",
+      "topics": [
+        "CA-03"
+      ],
+      "source": "PAPER-2022",
+      "type": "SHORT",
+      "prompt": "Name the city that hosts the headquarters of the United Nations.",
+      "accepted_answers": [
+        "New York"
+      ],
+      "max_mark": 2,
+      "past_paper": {
+        "year": 2022,
+        "question_no": 3
+      }
+    },
+    {
+      "key": "PP-2023-ISL-1",
+      "subject": "ISL",
+      "topics": [
+        "ISL-01"
+      ],
+      "source": "PAPER-2023",
+      "type": "SHORT",
+      "prompt": "How many pillars of Islam are there?",
+      "accepted_answers": [
+        "Five",
+        "5"
+      ],
+      "max_mark": 2,
+      "past_paper": {
+        "year": 2023,
+        "question_no": 2
+      }
+    },
+    {
+      "key": "PP-2023-GSA-1",
+      "subject": "GSA",
+      "topics": [
+        "GSA-01"
+      ],
+      "source": "PAPER-2023",
+      "type": "SHORT",
+      "prompt": "What is the SI unit of force?",
+      "accepted_answers": [
+        "Newton",
+        "N"
+      ],
+      "max_mark": 2,
+      "past_paper": {
+        "year": 2023,
+        "question_no": 4
+      }
+    },
+    {
+      "key": "PP-2023-PA-2",
+      "subject": "PA",
+      "topics": [
+        "PA-03"
+      ],
+      "source": "PAPER-2023",
+      "type": "DESCRIPTIVE",
+      "prompt": "[Placeholder] Discuss the main features of Pakistan's constitutional framework.",
+      "rubric": "PA-DESC-2",
+      "max_mark": 20,
+      "word_limit": 400,
+      "past_paper": {
+        "year": 2023,
+        "question_no": 5
+      }
+    },
+    {
+      "key": "PP-2022-CA-2",
+      "subject": "CA",
+      "topics": [
+        "CA-05"
+      ],
+      "source": "PAPER-2022",
+      "type": "DESCRIPTIVE",
+      "prompt": "[Placeholder] Assess the challenges of climate change for Pakistan.",
+      "rubric": "CA-DESC-3",
+      "max_mark": 20,
+      "word_limit": 400,
+      "past_paper": {
+        "year": 2022,
+        "question_no": 6
+      }
+    }
+  ]
+}

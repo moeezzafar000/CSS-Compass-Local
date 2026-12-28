@@ -1,0 +1,207 @@
+{
+  "banner": "AGREEMENT WITH AI LABELS, NOT ACCURACY. The labels were made by an AI, not by a person. The texts are short descriptions written for the study, not real headlines.",
+  "dictionary_version": "2026-12-a",
+  "items": 100,
+  "flags": {
+    "WEAK": 99,
+    "SUGGESTED": 1
+  },
+  "no_word_matched": 60,
+  "highest_score": 0.5,
+  "main_view": {
+    "relevance": {
+      "items": 100,
+      "both_relevant": 1,
+      "both_not": 21,
+      "label_only": 78,
+      "app_only": 0,
+      "agreement": 0.22,
+      "kappa": 0.00535577658760525
+    },
+    "category": {
+      "relevant_items": 79,
+      "app_named_a_category": 1,
+      "same_category": 1,
+      "per_category": {
+        "PAKISTAN": {
+          "labelled": 11,
+          "same": 0
+        },
+        "INTERNATIONAL": {
+          "labelled": 36,
+          "same": 0
+        },
+        "ECONOMY": {
+          "labelled": 6,
+          "same": 0
+        },
+        "ENVIRONMENT": {
+          "labelled": 4,
+          "same": 0
+        },
+        "SCIENCE_TECH": {
+          "labelled": 5,
+          "same": 1
+        },
+        "GOVERNANCE": {
+          "labelled": 17,
+          "same": 0
+        }
+      },
+      "table": {
+        "PAKISTAN": {
+          "PAKISTAN": 0,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "HELD": 11
+        },
+        "INTERNATIONAL": {
+          "PAKISTAN": 0,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "HELD": 36
+        },
+        "ECONOMY": {
+          "PAKISTAN": 0,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "HELD": 6
+        },
+        "ENVIRONMENT": {
+          "PAKISTAN": 0,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "HELD": 4
+        },
+        "SCIENCE_TECH": {
+          "PAKISTAN": 0,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 1,
+          "GOVERNANCE": 0,
+          "HELD": 4
+        },
+        "GOVERNANCE": {
+          "PAKISTAN": 0,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "HELD": 17
+        }
+      }
+    }
+  },
+  "loose_view": {
+    "relevance": {
+      "items": 100,
+      "both_relevant": 32,
+      "both_not": 13,
+      "label_only": 47,
+      "app_only": 8,
+      "agreement": 0.45,
+      "kappa": 0.01433691756272393
+    },
+    "category": {
+      "relevant_items": 79,
+      "app_named_a_category": 29,
+      "same_category": 18,
+      "per_category": {
+        "PAKISTAN": {
+          "labelled": 11,
+          "same": 3
+        },
+        "INTERNATIONAL": {
+          "labelled": 36,
+          "same": 5
+        },
+        "ECONOMY": {
+          "labelled": 6,
+          "same": 1
+        },
+        "ENVIRONMENT": {
+          "labelled": 4,
+          "same": 1
+        },
+        "SCIENCE_TECH": {
+          "labelled": 5,
+          "same": 2
+        },
+        "GOVERNANCE": {
+          "labelled": 17,
+          "same": 6
+        }
+      },
+      "table": {
+        "PAKISTAN": {
+          "PAKISTAN": 3,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "NONE": 8
+        },
+        "INTERNATIONAL": {
+          "PAKISTAN": 1,
+          "INTERNATIONAL": 5,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 1,
+          "NONE": 29
+        },
+        "ECONOMY": {
+          "PAKISTAN": 1,
+          "INTERNATIONAL": 2,
+          "ECONOMY": 1,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "NONE": 2
+        },
+        "ENVIRONMENT": {
+          "PAKISTAN": 2,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 1,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 0,
+          "NONE": 1
+        },
+        "SCIENCE_TECH": {
+          "PAKISTAN": 1,
+          "INTERNATIONAL": 0,
+          "ECONOMY": 1,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 2,
+          "GOVERNANCE": 0,
+          "NONE": 1
+        },
+        "GOVERNANCE": {
+          "PAKISTAN": 1,
+          "INTERNATIONAL": 1,
+          "ECONOMY": 0,
+          "ENVIRONMENT": 0,
+          "SCIENCE_TECH": 0,
+          "GOVERNANCE": 6,
+          "NONE": 9
+        }
+      }
+    }
+  }
+}

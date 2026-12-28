@@ -1,0 +1,660 @@
+{
+  "notice": "Public science and computer science answers. Not CSS answers, not CSS accuracy. One label or mark per answer, so each reference answer is treated as one key point.",
+  "phase": "development",
+  "dataset": "scientsbank",
+  "settings": {
+    "main_grid": {
+      "tfidf": {
+        "low": 0.5,
+        "high": 0.55,
+        "qualified": true
+      },
+      "minilm": {
+        "low": 0.55,
+        "high": 0.6,
+        "qualified": false
+      }
+    },
+    "equal_grid": {
+      "tfidf": {
+        "low": 0.5,
+        "high": 0.55,
+        "qualified": true
+      },
+      "minilm": {
+        "low": 0.8,
+        "high": 0.85,
+        "qualified": true
+      }
+    },
+    "best_f1": {
+      "tfidf": {
+        "low": 0.05,
+        "high": 0.1
+      },
+      "minilm": {
+        "low": 0.3,
+        "high": 0.35
+      }
+    }
+  },
+  "results": {
+    "dev": {
+      "answers": 4969,
+      "questions": 135,
+      "values": {
+        "2": 2008,
+        "1": 1324,
+        "0": 1637
+      },
+      "main_grid": {
+        "tfidf": {
+          "tp": 40,
+          "fp": 5,
+          "fn": 1968,
+          "tn": 2956,
+          "precision": 0.8888888888888888,
+          "recall": 0.0199203187250996,
+          "f1": 0.03896736483195324,
+          "quadratic_kappa": 0.018953730629330257,
+          "matrix": [
+            [
+              1632,
+              1,
+              4
+            ],
+            [
+              1308,
+              15,
+              1
+            ],
+            [
+              1941,
+              27,
+              40
+            ]
+          ]
+        },
+        "minilm": {
+          "tp": 865,
+          "fp": 674,
+          "fn": 1143,
+          "tn": 2287,
+          "precision": 0.562053281351527,
+          "recall": 0.4307768924302789,
+          "f1": 0.4877361150267832,
+          "quadratic_kappa": 0.28061183571276105,
+          "matrix": [
+            [
+              1247,
+              142,
+              248
+            ],
+            [
+              723,
+              175,
+              426
+            ],
+            [
+              813,
+              330,
+              865
+            ]
+          ]
+        }
+      },
+      "always_detected": {
+        "precision": 0.4041054538136446,
+        "recall": 1.0,
+        "f1": 0.5756055611294253
+      },
+      "minilm_app_setting": {
+        "tp": 865,
+        "fp": 674,
+        "fn": 1143,
+        "tn": 2287,
+        "precision": 0.562053281351527,
+        "recall": 0.4307768924302789,
+        "f1": 0.4877361150267832,
+        "quadratic_kappa": 0.33684007787087067,
+        "matrix": [
+          [
+            709,
+            680,
+            248
+          ],
+          [
+            276,
+            622,
+            426
+          ],
+          [
+            232,
+            911,
+            865
+          ]
+        ]
+      },
+      "intervals": {
+        "tfidf_precision": {
+          "value": 0.8889,
+          "bounds": [
+            0.7368,
+            0.9828
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_recall": {
+          "value": 0.0199,
+          "bounds": [
+            0.009,
+            0.0337
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_f1": {
+          "value": 0.039,
+          "bounds": [
+            0.0178,
+            0.0651
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_auc": {
+          "value": 0.6737,
+          "bounds": [
+            0.6458,
+            0.7009
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_precision": {
+          "value": 0.5621,
+          "bounds": [
+            0.5021,
+            0.6206
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_recall": {
+          "value": 0.4308,
+          "bounds": [
+            0.3791,
+            0.4819
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_f1": {
+          "value": 0.4877,
+          "bounds": [
+            0.4419,
+            0.5294
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_auc": {
+          "value": 0.684,
+          "bounds": [
+            0.6526,
+            0.7149
+          ],
+          "undefined_draws": 0
+        },
+        "difference_precision": {
+          "value": -0.3268,
+          "bounds": [
+            -0.4375,
+            -0.1758
+          ],
+          "undefined_draws": 0
+        },
+        "difference_recall": {
+          "value": 0.4109,
+          "bounds": [
+            0.3601,
+            0.461
+          ],
+          "undefined_draws": 0
+        },
+        "difference_f1": {
+          "value": 0.4487,
+          "bounds": [
+            0.4041,
+            0.4936
+          ],
+          "undefined_draws": 0
+        },
+        "difference_auc": {
+          "value": 0.0103,
+          "bounds": [
+            -0.0181,
+            0.04
+          ],
+          "undefined_draws": 0
+        }
+      },
+      "markers": null,
+      "equal_grid": {
+        "tfidf": {
+          "tp": 40,
+          "fp": 5,
+          "fn": 1968,
+          "tn": 2956,
+          "precision": 0.8888888888888888,
+          "recall": 0.0199203187250996,
+          "f1": 0.03896736483195324,
+          "quadratic_kappa": 0.018953730629330257,
+          "matrix": [
+            [
+              1632,
+              1,
+              4
+            ],
+            [
+              1308,
+              15,
+              1
+            ],
+            [
+              1941,
+              27,
+              40
+            ]
+          ]
+        },
+        "minilm": {
+          "tp": 130,
+          "fp": 30,
+          "fn": 1878,
+          "tn": 2931,
+          "precision": 0.8125,
+          "recall": 0.0647410358565737,
+          "f1": 0.11992619926199262,
+          "quadratic_kappa": 0.06878488442743302,
+          "matrix": [
+            [
+              1597,
+              31,
+              9
+            ],
+            [
+              1248,
+              55,
+              21
+            ],
+            [
+              1737,
+              141,
+              130
+            ]
+          ]
+        }
+      },
+      "equal_grid_intervals": {
+        "tfidf_precision": {
+          "value": 0.8889,
+          "bounds": [
+            0.7368,
+            0.9828
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_recall": {
+          "value": 0.0199,
+          "bounds": [
+            0.009,
+            0.0337
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_f1": {
+          "value": 0.039,
+          "bounds": [
+            0.0178,
+            0.0651
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_auc": {
+          "value": 0.6737,
+          "bounds": [
+            0.6458,
+            0.7009
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_precision": {
+          "value": 0.8125,
+          "bounds": [
+            0.717,
+            0.8852
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_recall": {
+          "value": 0.0647,
+          "bounds": [
+            0.0431,
+            0.0916
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_f1": {
+          "value": 0.1199,
+          "bounds": [
+            0.0817,
+            0.1654
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_auc": {
+          "value": 0.684,
+          "bounds": [
+            0.6526,
+            0.7149
+          ],
+          "undefined_draws": 0
+        },
+        "difference_precision": {
+          "value": -0.0764,
+          "bounds": [
+            -0.1852,
+            0.0535
+          ],
+          "undefined_draws": 0
+        },
+        "difference_recall": {
+          "value": 0.0448,
+          "bounds": [
+            0.0278,
+            0.0644
+          ],
+          "undefined_draws": 0
+        },
+        "difference_f1": {
+          "value": 0.0809,
+          "bounds": [
+            0.0508,
+            0.113
+          ],
+          "undefined_draws": 0
+        },
+        "difference_auc": {
+          "value": 0.0103,
+          "bounds": [
+            -0.0181,
+            0.04
+          ],
+          "undefined_draws": 0
+        }
+      },
+      "best_f1": {
+        "tfidf": {
+          "tp": 1041,
+          "fp": 968,
+          "fn": 967,
+          "tn": 1993,
+          "precision": 0.5181682429069189,
+          "recall": 0.5184262948207171,
+          "f1": 0.5182972367438387,
+          "quadratic_kappa": 0.3135787255912311,
+          "matrix": [
+            [
+              887,
+              367,
+              383
+            ],
+            [
+              344,
+              395,
+              585
+            ],
+            [
+              385,
+              582,
+              1041
+            ]
+          ]
+        },
+        "minilm": {
+          "tp": 1518,
+          "fp": 1691,
+          "fn": 490,
+          "tn": 1270,
+          "precision": 0.47304456216889995,
+          "recall": 0.7559760956175299,
+          "f1": 0.581943645773433,
+          "quadratic_kappa": 0.26645568322715507,
+          "matrix": [
+            [
+              577,
+              283,
+              777
+            ],
+            [
+              185,
+              225,
+              914
+            ],
+            [
+              157,
+              333,
+              1518
+            ]
+          ]
+        }
+      },
+      "best_f1_intervals": {
+        "tfidf_precision": {
+          "value": 0.5182,
+          "bounds": [
+            0.467,
+            0.5673
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_recall": {
+          "value": 0.5184,
+          "bounds": [
+            0.4652,
+            0.5714
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_f1": {
+          "value": 0.5183,
+          "bounds": [
+            0.4771,
+            0.5574
+          ],
+          "undefined_draws": 0
+        },
+        "tfidf_auc": {
+          "value": 0.6737,
+          "bounds": [
+            0.6458,
+            0.7009
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_precision": {
+          "value": 0.473,
+          "bounds": [
+            0.4225,
+            0.5198
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_recall": {
+          "value": 0.756,
+          "bounds": [
+            0.6955,
+            0.8083
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_f1": {
+          "value": 0.5819,
+          "bounds": [
+            0.535,
+            0.6236
+          ],
+          "undefined_draws": 0
+        },
+        "minilm_auc": {
+          "value": 0.684,
+          "bounds": [
+            0.6526,
+            0.7149
+          ],
+          "undefined_draws": 0
+        },
+        "difference_precision": {
+          "value": -0.0452,
+          "bounds": [
+            -0.0675,
+            -0.0206
+          ],
+          "undefined_draws": 0
+        },
+        "difference_recall": {
+          "value": 0.2376,
+          "bounds": [
+            0.1937,
+            0.2824
+          ],
+          "undefined_draws": 0
+        },
+        "difference_f1": {
+          "value": 0.0636,
+          "bounds": [
+            0.0326,
+            0.0968
+          ],
+          "undefined_draws": 0
+        },
+        "difference_auc": {
+          "value": 0.0103,
+          "bounds": [
+            -0.0181,
+            0.04
+          ],
+          "undefined_draws": 0
+        }
+      },
+      "input_checks_on": {
+        "refused": 276,
+        "tfidf": {
+          "tp": 38,
+          "fp": 4,
+          "fn": 1970,
+          "tn": 2957,
+          "precision": 0.9047619047619048,
+          "recall": 0.018924302788844622,
+          "f1": 0.037073170731707315,
+          "quadratic_kappa": 0.01778488892968344,
+          "matrix": [
+            [
+              1632,
+              1,
+              4
+            ],
+            [
+              1309,
+              15,
+              0
+            ],
+            [
+              1945,
+              25,
+              38
+            ]
+          ]
+        },
+        "minilm": {
+          "tp": 827,
+          "fp": 649,
+          "fn": 1181,
+          "tn": 2312,
+          "precision": 0.5602981029810298,
+          "recall": 0.4118525896414343,
+          "f1": 0.47474167623421354,
+          "quadratic_kappa": 0.26404300810314685,
+          "matrix": [
+            [
+              1256,
+              139,
+              242
+            ],
+            [
+              746,
+              171,
+              407
+            ],
+            [
+              863,
+              318,
+              827
+            ]
+          ]
+        }
+      },
+      "negation_guard_off": {
+        "tfidf": {
+          "tp": 50,
+          "fp": 6,
+          "fn": 1958,
+          "tn": 2955,
+          "precision": 0.8928571428571429,
+          "recall": 0.0249003984063745,
+          "f1": 0.04844961240310078,
+          "quadratic_kappa": 0.020908050837887493,
+          "matrix": [
+            [
+              1632,
+              1,
+              4
+            ],
+            [
+              1308,
+              14,
+              2
+            ],
+            [
+              1941,
+              17,
+              50
+            ]
+          ]
+        },
+        "minilm": {
+          "tp": 994,
+          "fp": 780,
+          "fn": 1014,
+          "tn": 2181,
+          "precision": 0.560315670800451,
+          "recall": 0.4950199203187251,
+          "f1": 0.5256478053939715,
+          "quadratic_kappa": 0.289807908633144,
+          "matrix": [
+            [
+              1247,
+              97,
+              293
+            ],
+            [
+              723,
+              114,
+              487
+            ],
+            [
+              813,
+              201,
+              994
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

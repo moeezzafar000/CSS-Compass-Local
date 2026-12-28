@@ -1,0 +1,15 @@
+# A1.2 after the fix, frontend (2026-12-26 14:33 PKT)
+$ npm run lint
+> css-compass-frontend@0.1.0 lint
+> eslint .
+
+$ npm run format:check
+Checking formatting...
+All matched files use Prettier code style!
+$ npm test
+ Test Files  31 passed (31)
+      Tests  219 passed (219)
+$ npm run build
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 289ms

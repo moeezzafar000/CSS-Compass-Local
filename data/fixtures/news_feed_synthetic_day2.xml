@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic RSS 2.0 fixture for M07 tests (A1.20), the next day's import. It repeats
+     day 1 items under tracking, case and fragment variants, and carries one headline that
+     another (invented) outlet used for a different link. Not real news. -->
+<rss version="2.0">
+  <channel>
+    <title>Synthetic Wire</title>
+    <link>https://wire.example.test/</link>
+    <description>Invented items for offline import tests.</description>
+    <item>
+      <title>Central bank holds the policy rate</title>
+      <link>https://WIRE.Example.TEST/economy/rate-hold?utm_campaign=morning&amp;fbclid=x1#top</link>
+      <description>Inflation eased and the budget deficit narrowed, the bank said.</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Floods hit the Indus basin</title>
+      <link>https://wire.example.test/climate/floods?ref=homepage</link>
+      <description>Monsoon flood warnings and glacier melt feature in the climate report.</description>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Senate passes the water accord</title>
+      <link>https://wire.example.test/story?refid=101</link>
+      <description>The parliament approved the provincial water accord after debate.</description>
+      <pubDate>Mon, 07 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>CENTRAL BANK HOLDS THE POLICY-RATE!</title>
+      <link>https://other-outlet.example.test/markets/rate-decision</link>
+      <description>Inflation eased and the budget deficit narrowed, analysts noted.</description>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Glacier survey finds faster melt</title>
+      <link>https://wire.example.test/climate/glacier-survey</link>
+      <description>A climate survey of glacier melt in the north was published.</description>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

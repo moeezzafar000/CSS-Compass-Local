@@ -1,0 +1,2 @@
+threshold,recall5,mrr5,rejection,false_refusal,n_answerable,n_unsupported,max_pool
+0.45,0.95,0.95,0.875,0.04,50,32,9

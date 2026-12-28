@@ -1,0 +1,147 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "12 placeholder study resources (note, paper, model answer, book, article). Files are never stored here; file_key stays null until storage is decided."
+  },
+  "resources": [
+    {
+      "key": "RES-ESS-NOTE",
+      "type": "NOTE",
+      "title": "[Placeholder] How to structure an argumentative essay",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-01",
+        "ESS-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] How to structure an argumentative essay\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-PC-NOTE",
+      "type": "NOTE",
+      "title": "[Placeholder] Precis writing: a step-by-step method",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Precis writing: a step-by-step method\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-GSA-NOTE",
+      "type": "NOTE",
+      "title": "[Placeholder] Units and measurements cheat sheet",
+      "subject": "GSA",
+      "topics": [
+        "GSA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Units and measurements cheat sheet\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-CA-NOTE",
+      "type": "NOTE",
+      "title": "[Placeholder] Reading international organisations",
+      "subject": "CA",
+      "topics": [
+        "CA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Reading international organisations\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-PA-NOTE",
+      "type": "NOTE",
+      "title": "[Placeholder] Timeline of the freedom movement",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Timeline of the freedom movement\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-ISL-NOTE",
+      "type": "NOTE",
+      "title": "[Placeholder] The five pillars of Islam: overview",
+      "subject": "ISL",
+      "topics": [
+        "ISL-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] The five pillars of Islam: overview\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-PA-PAPER-2022",
+      "type": "PAPER",
+      "title": "[Placeholder] Pakistan Affairs paper 2022 (title and year only)",
+      "subject": "PA",
+      "topics": [
+        "PA-01",
+        "PA-03"
+      ],
+      "source": "PAPER-2022",
+      "year": 2022,
+      "body_markdown": "# [Placeholder] Pakistan Affairs paper 2022 (title and year only)\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-CA-PAPER-2023",
+      "type": "PAPER",
+      "title": "[Placeholder] Current Affairs paper 2023 (title and year only)",
+      "subject": "CA",
+      "topics": [
+        "CA-03",
+        "CA-05"
+      ],
+      "source": "PAPER-2023",
+      "year": 2023,
+      "body_markdown": "# [Placeholder] Current Affairs paper 2023 (title and year only)\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-PA-MODEL",
+      "type": "MODEL_ANSWER",
+      "title": "[Placeholder] Model answer: the Lahore Resolution",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Model answer: the Lahore Resolution\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-CA-MODEL",
+      "type": "MODEL_ANSWER",
+      "title": "[Placeholder] Model answer: climate change and Pakistan",
+      "subject": "CA",
+      "topics": [
+        "CA-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Model answer: climate change and Pakistan\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-PA-BOOK",
+      "type": "BOOK",
+      "title": "[Placeholder] Pakistan Affairs reading list",
+      "subject": "PA",
+      "topics": [
+        "PA-02",
+        "PA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "body_markdown": "# [Placeholder] Pakistan Affairs reading list\n\nPlaceholder text for development. Replace with real, reviewed material."
+    },
+    {
+      "key": "RES-CA-ARTICLE",
+      "type": "ARTICLE",
+      "title": "[Placeholder] Explainer: trade and the exchange rate",
+      "subject": "CA",
+      "topics": [
+        "CA-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "canonical_url": "https://news.example.test/placeholder/trade-and-exchange-rate"
+    }
+  ]
+}

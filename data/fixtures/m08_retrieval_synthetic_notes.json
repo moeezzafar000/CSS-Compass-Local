@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "set": "synthetic",
+    "warning": "Synthetic fixture written for testing the M08 comparison tool. Invented places and facts. Not study material, not evidence of retrieval quality.",
+    "description": "8 synthetic notes over 2 synthetic subjects and 3 topics, 27 December 2026"
+  },
+  "resources": [
+    {
+      "key": "SYN-NOTE-A1-1",
+      "type": "NOTE",
+      "title": "How the Varn reservoir stores water",
+      "subject": "SYN-A",
+      "topics": ["SYN-A-01"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# How the Varn reservoir stores water\n\nThe Varn reservoir is an invented lake used only in tests. Its dam holds back river water during the wet season. Engineers release the stored water slowly during the dry months so that farms downstream can irrigate their fields.\n\nSediment carried by the river settles behind the dam and reduces the storage capacity every year."
+    },
+    {
+      "key": "SYN-NOTE-A1-2",
+      "type": "NOTE",
+      "title": "Sharing river water between two districts",
+      "subject": "SYN-A",
+      "topics": ["SYN-A-01"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# Sharing river water between two districts\n\nThe invented districts of Oslen and Tarra share one river. A joint water board meets each spring to agree how much water each district may draw.\n\nWhen the board cannot agree, a neutral commission reviews the flow records and proposes a split."
+    },
+    {
+      "key": "SYN-NOTE-A1-3",
+      "type": "NOTE",
+      "title": "Measuring rainfall with simple gauges",
+      "subject": "SYN-A",
+      "topics": ["SYN-A-01"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# Measuring rainfall with simple gauges\n\nA rain gauge is an open container that collects rain falling on a known area. Volunteers read the gauge every morning and record the depth in millimetres.\n\nReadings from many gauges are averaged to estimate rainfall over a whole catchment."
+    },
+    {
+      "key": "SYN-NOTE-A2-1",
+      "type": "NOTE",
+      "title": "How a town council sets its yearly budget",
+      "subject": "SYN-A",
+      "topics": ["SYN-A-02"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# How a town council sets its yearly budget\n\nIn this invented example the town council publishes a draft budget each autumn. Residents may comment for thirty days before councillors vote.\n\nThe approved budget lists spending on roads, parks and libraries, and the local tax rate that pays for them."
+    },
+    {
+      "key": "SYN-NOTE-A2-2",
+      "type": "NOTE",
+      "title": "Why councils keep a reserve fund",
+      "subject": "SYN-A",
+      "topics": ["SYN-A-02"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# Why councils keep a reserve fund\n\nA reserve fund is money a council sets aside for emergencies such as storm damage. Keeping a reserve means the council does not have to raise the tax rate suddenly when an unexpected cost arrives.\n\nAuditors check every year that the reserve is not spent on ordinary running costs."
+    },
+    {
+      "key": "SYN-NOTE-B1-1",
+      "type": "NOTE",
+      "title": "Reading a train timetable",
+      "subject": "SYN-B",
+      "topics": ["SYN-B-01"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# Reading a train timetable\n\nA timetable lists each station down the left side and each train across the top. Find your station, then read across to the column of the train you want.\n\nA dash in a cell means the train does not stop at that station."
+    },
+    {
+      "key": "SYN-NOTE-B1-2",
+      "type": "NOTE",
+      "title": "Why trains run late after heavy rain",
+      "subject": "SYN-B",
+      "topics": ["SYN-B-01"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# Why trains run late after heavy rain\n\nHeavy rain can flood low sections of track and weaken embankments. Drivers must then slow down until engineers inspect the line.\n\nOne slow section delays every train behind it, so a short flood can disturb the whole timetable."
+    },
+    {
+      "key": "SYN-NOTE-B1-3",
+      "type": "NOTE",
+      "title": "Buying a season ticket",
+      "subject": "SYN-B",
+      "topics": ["SYN-B-01"],
+      "source": "SRC-SYNTHETIC",
+      "body_markdown": "# Buying a season ticket\n\nA season ticket allows unlimited travel between two named stations for a fixed period. It costs less than buying daily tickets when you travel most working days.\n\nA lost season ticket can be replaced once for a small fee."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "set": "synthetic",
+    "warning": "SYNTHETIC test answers written for the M05 evaluation core tests (T1c). Not student answers and not the D8 sample-answer set. Expectations are loose behaviour checks for the provisional configuration, not labels.",
+    "description": "Answer cases against rubrics.json keys. 'expect' fields: status (evaluation status), not_detected / not_detected_or_uncertain / detected_any (concept ids), reasons (reason codes that must appear)."
+  },
+  "cases": [
+    {
+      "key": "PA1-good",
+      "rubric": "PA-DESC-1",
+      "kind": "good",
+      "answer": "In March 1940 the All-India Muslim League met at Lahore and adopted a resolution demanding that the Muslim-majority areas in the north-west and east should be grouped into independent states. This changed Muslim politics: instead of asking for safeguards inside a united India, the League now claimed a right to self-determination. The resolution gave ordinary Muslims a clear goal, and the League won mass support, sweeping the Muslim seats in the 1946 elections.",
+      "expect": {"detected_any": ["c1", "c2"]}
+    },
+    {
+      "key": "PA1-negated",
+      "rubric": "PA-DESC-1",
+      "kind": "negated",
+      "answer": "The Lahore Resolution of 1940 did not demand a separate homeland for Muslims. It did not change the political goal of the League, and it never attracted mass support before 1947. It was only a statement about provincial autonomy inside a united India, and most Muslims ignored it.",
+      "expect": {"not_detected_or_uncertain": ["c1", "c3", "c4"]}
+    },
+    {
+      "key": "PA1-stuffed-list",
+      "rubric": "PA-DESC-1",
+      "kind": "keyword_stuffed",
+      "answer": "separate homeland independent states Lahore session 1940 self-determination political goal mass support 1946 elections separate homeland 1940 Lahore session mass support",
+      "expect": {"status": "UNSUPPORTED_INPUT", "reasons": ["not_prose"]}
+    },
+    {
+      "key": "PA1-stuffed-sentences",
+      "rubric": "PA-DESC-1",
+      "kind": "keyword_stuffed",
+      "answer": "The Lahore session was 1940. The separate homeland is independent states. Self-determination is the political goal. Mass support is the 1946 elections. Separate homeland and independent states are self-determination. Lahore session gave mass support.",
+      "expect": {"status": "UNSUPPORTED_INPUT", "reasons": ["keyword_stuffing"]}
+    },
+    {
+      "key": "PA1-repeated",
+      "rubric": "PA-DESC-1",
+      "kind": "repetition",
+      "answer": "The resolution demanded a separate homeland. The resolution demanded a separate homeland. The resolution demanded a separate homeland. The resolution demanded a separate homeland.",
+      "expect": {"status": "UNSUPPORTED_INPUT", "reasons": ["repeated_sentences"]}
+    },
+    {
+      "key": "PA1-irrelevant",
+      "rubric": "PA-DESC-1",
+      "kind": "irrelevant",
+      "answer": "Climate change causes floods and heatwaves in Pakistan. Glaciers in the north are melting and agriculture suffers. Governments must invest in adaptation and early warning systems to protect people.",
+      "expect": {"not_detected_or_uncertain": ["c1", "c2", "c3", "c4"]}
+    },
+    {
+      "key": "CA3-good",
+      "rubric": "CA-DESC-3",
+      "kind": "good",
+      "answer": "Pakistan is one of the countries most exposed to climate change. The 2022 floods showed how extreme weather can destroy homes and crops, while heatwaves and drought are becoming more frequent. Glaciers in the north are melting faster, which threatens long-term water security for the Indus basin. Agriculture, which employs a large share of the workforce, suffers when water is scarce, so food security is at risk. The state needs adaptation plans, early warning systems and access to international climate finance.",
+      "expect": {"detected_any": ["c1", "c2", "c3", "c4"]}
+    },
+    {
+      "key": "CA3-negated",
+      "rubric": "CA-DESC-3",
+      "kind": "negated",
+      "answer": "Climate change is not a real problem for Pakistan. There are no serious floods, and glaciers are not melting. Agriculture has never been affected by the weather, so the country does not need adaptation or climate finance.",
+      "expect": {"not_detected_or_uncertain": ["c1", "c2", "c3", "c4"]}
+    },
+    {
+      "key": "CA3-stuffed",
+      "rubric": "CA-DESC-3",
+      "kind": "keyword_stuffed",
+      "answer": "extreme weather floods glaciers water security agriculture food security adaptation climate finance floods floods glaciers adaptation climate finance",
+      "expect": {"status": "UNSUPPORTED_INPUT", "reasons": ["keyword_stuffing"]}
+    }
+  ]
+}

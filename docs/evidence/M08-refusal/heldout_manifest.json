@@ -1,0 +1,42 @@
+{
+  "notice": "HELD-OUT CHECK, RUN ONCE. Approved notes; the queries and relevance labels were written by an AI (Claude), not by a person, and no person has reviewed them. Agreement with AI labels, not a human-judged result.",
+  "split": "TEST",
+  "created_at": "2026-12-27T19:39:56+00:00",
+  "inputs": {
+    "notes": {
+      "file": "notes.json",
+      "sha256": "c27ed67405653eae90342a19702096d78bc41f93cc7542606cc4fac3011687d3"
+    },
+    "queries": {
+      "file": "heldout_queries.csv",
+      "sha256": "add6df3973221edb7fafd3ed2c37c90d1405dec9cf9fcd2f9fbe0aa5b3226d74"
+    }
+  },
+  "counts": {
+    "notes": 51,
+    "chunks": 101,
+    "model_hash": "f3468982696f5a7b",
+    "queries": 82,
+    "answerable": 50,
+    "unsupported": 32,
+    "families": 41
+  },
+  "scope": "topic",
+  "current_threshold": 0.45,
+  "candidate_threshold": 0.45,
+  "adoption_rule": "Adopt the candidate only if it differs from the current threshold, its held-out balanced score (mean of Recall@5 and rejection) is at least 0.05 higher than the current threshold's, and its held-out false refusal rate is at most 0.25. Otherwise keep the current threshold.",
+  "verdict": {
+    "current_balanced": 0.9125,
+    "candidate_balanced": 0.9125,
+    "gain": 0.0,
+    "adopt": false
+  },
+  "paired": {
+    "only_current_right": 0,
+    "only_candidate_right": 0,
+    "both_right": 76,
+    "both_wrong": 6
+  },
+  "scripts_sha256": "ad199b76b9b9ea8e49170f4604dad7f6836b533718952bb9409da820c0e37dd7",
+  "encoder_model_id": "sentence-transformers/all-MiniLM-L6-v2"
+}

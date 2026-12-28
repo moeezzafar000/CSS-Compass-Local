@@ -1,0 +1,180 @@
+{
+  "database": "css_compass_nfr_scratch",
+  "hardware": {
+    "machine": "arm64",
+    "cpu": "Apple M1",
+    "cores": "8",
+    "memory_gb": "8.0",
+    "os": "Darwin 26.6.2",
+    "python": "3.12.16",
+    "load_average_at_start": "5.26 4.71 5.48",
+    "note": "API, worker, MongoDB and the load clients all ran on this one machine.",
+    "load_average_at_end": "4.81 4.65 5.43"
+  },
+  "data": {
+    "published_resources": 317,
+    "published_questions": 88,
+    "subjects": 6,
+    "users": 15,
+    "resource_chunks": 827,
+    "generated": {
+      "notes": 300,
+      "mcqs": 30,
+      "descriptive_word_limit": 600
+    }
+  },
+  "worker_models": "loaded",
+  "worker_poll_seconds": 2.0,
+  "nfr01_list_search": {
+    "requests": 500,
+    "clients": 10,
+    "mix": {
+      "list": 250,
+      "search": 250
+    },
+    "failures": [],
+    "all": {
+      "n": 500,
+      "min": 0.004,
+      "p50": 0.015,
+      "p90": 0.019,
+      "p95": 0.021,
+      "max": 0.093,
+      "mean": 0.017
+    },
+    "list": {
+      "n": 250,
+      "min": 0.009,
+      "p50": 0.015,
+      "p90": 0.018,
+      "p95": 0.02,
+      "max": 0.092,
+      "mean": 0.017
+    },
+    "search": {
+      "n": 250,
+      "min": 0.004,
+      "p50": 0.016,
+      "p90": 0.02,
+      "p95": 0.024,
+      "max": 0.093,
+      "mean": 0.018
+    },
+    "target_p95_seconds": 2.0
+  },
+  "nfr02_mcq": {
+    "submissions": 50,
+    "questions_per_attempt": 30,
+    "clients": 10,
+    "submit_ack": {
+      "n": 50,
+      "min": 0.004,
+      "p50": 0.011,
+      "p90": 0.059,
+      "p95": 0.062,
+      "max": 0.063,
+      "mean": 0.017
+    },
+    "submit_to_completed_result": {
+      "n": 50,
+      "min": 0.817,
+      "p50": 1.522,
+      "p90": 1.628,
+      "p95": 1.717,
+      "max": 1.729,
+      "mean": 1.422
+    },
+    "target_p95_seconds": 3.0,
+    "server": {
+      "attempt_status": {
+        "COMPLETED": 50
+      },
+      "item_status": {
+        "MARKED": 1500
+      },
+      "queue_wait": {
+        "n": 50,
+        "min": 0.768,
+        "p50": 1.432,
+        "p90": 1.515,
+        "p95": 1.624,
+        "max": 1.631,
+        "mean": 1.317
+      },
+      "compute": {
+        "n": 50,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.001,
+        "p95": 0.001,
+        "max": 0.001,
+        "mean": 0.0
+      }
+    }
+  },
+  "nfr03_writing": {
+    "submissions": 50,
+    "clients": 10,
+    "answer_words": {
+      "n": 50,
+      "min": 154.0,
+      "p50": 381.0,
+      "p90": 551.0,
+      "p95": 570.0,
+      "max": 590.0,
+      "mean": 380.84
+    },
+    "submit_ack": {
+      "n": 50,
+      "min": 0.003,
+      "p50": 0.01,
+      "p90": 0.013,
+      "p95": 0.013,
+      "max": 0.014,
+      "mean": 0.01
+    },
+    "target_ack_p95_seconds": 2.0,
+    "target_compute_p90_seconds": 30.0,
+    "server": {
+      "attempt_status": {
+        "COMPLETED_PARTIAL": 50
+      },
+      "item_status": {
+        "FEEDBACK_READY": 50
+      },
+      "queue_wait": {
+        "n": 50,
+        "min": 1.934,
+        "p50": 10.441,
+        "p90": 17.774,
+        "p95": 18.492,
+        "max": 19.001,
+        "mean": 10.108
+      },
+      "compute": {
+        "n": 50,
+        "min": 0.13,
+        "p50": 0.287,
+        "p90": 0.31,
+        "p95": 0.318,
+        "max": 0.352,
+        "mean": 0.268
+      }
+    }
+  },
+  "nfr14_logs": {
+    "logs": {
+      "api.log": 2884,
+      "worker.log": 18
+    },
+    "seeded_values": {
+      "answer text": 2,
+      "csrf token": 10,
+      "email": 10,
+      "password": 12,
+      "session token": 11
+    },
+    "findings": [],
+    "not_scanned": "seed.log: the seed command prints the demo password by design"
+  }
+}

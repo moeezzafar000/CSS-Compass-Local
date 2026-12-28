@@ -1,0 +1,7 @@
+rule M06-R2 papers [2021, 2022, 2023] enough False
+weights [(2021, 0.3333), (2022, 0.5), (2023, 1.0)]
+1 Constitutional development years [2021, 2023] F 0.6667 R 0.7273 H 0.6848
+2 Foreign policy years [2022] F 0.3333 R 0.2727 H 0.3152
+3 Freedom movement years [2021] F 0.3333 R 0.1818 H 0.2879
+Small inventory: only 3 papers are recorded (fewer than 5). The ranking below is shown but is weak evidence.
+['Fewer than 5 papers are recorded (3), so this ranking rests on little data.']

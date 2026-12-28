@@ -1,0 +1,881 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "30 placeholder MCQs, 5 per compulsory subject. 'correct' is the key (server-side only)."
+  },
+  "questions": [
+    {
+      "key": "MCQ-01",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "What is the role of a thesis statement in an essay?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It states the central claim the essay argues"
+        },
+        {
+          "id": "B",
+          "text": "It lists every source used"
+        },
+        {
+          "id": "C",
+          "text": "It summarises the conclusion only"
+        },
+        {
+          "id": "D",
+          "text": "It sets the word limit"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1,
+      "explanation": "[Placeholder] The thesis statement is the central claim; every paragraph then supports or tests it."
+    },
+    {
+      "key": "MCQ-02",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Words such as 'however' and 'moreover' mainly help an essay's:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Spelling"
+        },
+        {
+          "id": "B",
+          "text": "Coherence"
+        },
+        {
+          "id": "C",
+          "text": "Length"
+        },
+        {
+          "id": "D",
+          "text": "Title"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1,
+      "explanation": "[Placeholder] Linking words such as \"however\" and \"moreover\" connect sentences and paragraphs, which is coherence."
+    },
+    {
+      "key": "MCQ-03",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "A counter-argument paragraph is used to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Repeat the thesis"
+        },
+        {
+          "id": "B",
+          "text": "Acknowledge an opposing view and respond to it"
+        },
+        {
+          "id": "C",
+          "text": "Introduce a new topic"
+        },
+        {
+          "id": "D",
+          "text": "Replace the conclusion"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-04",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "An essay outline is best prepared:",
+      "options": [
+        {
+          "id": "A",
+          "text": "After the final draft"
+        },
+        {
+          "id": "B",
+          "text": "Before drafting"
+        },
+        {
+          "id": "C",
+          "text": "Only for short essays"
+        },
+        {
+          "id": "D",
+          "text": "Never"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-05",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Which paragraph normally introduces the main argument of an essay?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Introduction"
+        },
+        {
+          "id": "B",
+          "text": "Last body paragraph"
+        },
+        {
+          "id": "C",
+          "text": "Bibliography"
+        },
+        {
+          "id": "D",
+          "text": "Appendix"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-06",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "A precis is usually about what fraction of the original passage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One half"
+        },
+        {
+          "id": "B",
+          "text": "One third"
+        },
+        {
+          "id": "C",
+          "text": "Two thirds"
+        },
+        {
+          "id": "D",
+          "text": "The same length"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-07",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "A precis should be written in:",
+      "options": [
+        {
+          "id": "A",
+          "text": "The writer's own words, in the third person"
+        },
+        {
+          "id": "B",
+          "text": "Direct speech"
+        },
+        {
+          "id": "C",
+          "text": "The first person"
+        },
+        {
+          "id": "D",
+          "text": "Verse"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-08",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Choose the correct word: 'The new law will ___ many students.'",
+      "options": [
+        {
+          "id": "A",
+          "text": "affect"
+        },
+        {
+          "id": "B",
+          "text": "effect"
+        },
+        {
+          "id": "C",
+          "text": "afect"
+        },
+        {
+          "id": "D",
+          "text": "effects"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-09",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "The word 'ephemeral' is closest in meaning to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Short-lived"
+        },
+        {
+          "id": "B",
+          "text": "Ancient"
+        },
+        {
+          "id": "C",
+          "text": "Enormous"
+        },
+        {
+          "id": "D",
+          "text": "Hidden"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-10",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "The idiom 'to burn the midnight oil' means:",
+      "options": [
+        {
+          "id": "A",
+          "text": "To waste fuel"
+        },
+        {
+          "id": "B",
+          "text": "To work late into the night"
+        },
+        {
+          "id": "C",
+          "text": "To start a fire"
+        },
+        {
+          "id": "D",
+          "text": "To sleep early"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-11",
+      "subject": "GSA",
+      "topics": [
+        "GSA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "What is the SI unit of force?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Joule"
+        },
+        {
+          "id": "B",
+          "text": "Newton"
+        },
+        {
+          "id": "C",
+          "text": "Watt"
+        },
+        {
+          "id": "D",
+          "text": "Pascal"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-12",
+      "subject": "GSA",
+      "topics": [
+        "GSA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "What is the chemical symbol of sodium?",
+      "options": [
+        {
+          "id": "A",
+          "text": "So"
+        },
+        {
+          "id": "B",
+          "text": "Sd"
+        },
+        {
+          "id": "C",
+          "text": "Na"
+        },
+        {
+          "id": "D",
+          "text": "S"
+        }
+      ],
+      "correct": "C",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-13",
+      "subject": "GSA",
+      "topics": [
+        "GSA-02"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Which organelle is known as the powerhouse of the cell?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nucleus"
+        },
+        {
+          "id": "B",
+          "text": "Ribosome"
+        },
+        {
+          "id": "C",
+          "text": "Mitochondrion"
+        },
+        {
+          "id": "D",
+          "text": "Golgi body"
+        }
+      ],
+      "correct": "C",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-14",
+      "subject": "GSA",
+      "topics": [
+        "GSA-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "What comes next in the series 2, 4, 8, 16, ...?",
+      "options": [
+        {
+          "id": "A",
+          "text": "24"
+        },
+        {
+          "id": "B",
+          "text": "30"
+        },
+        {
+          "id": "C",
+          "text": "32"
+        },
+        {
+          "id": "D",
+          "text": "64"
+        }
+      ],
+      "correct": "C",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-15",
+      "subject": "GSA",
+      "topics": [
+        "GSA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Which gas is the most abundant in Earth's atmosphere?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Oxygen"
+        },
+        {
+          "id": "B",
+          "text": "Nitrogen"
+        },
+        {
+          "id": "C",
+          "text": "Carbon dioxide"
+        },
+        {
+          "id": "D",
+          "text": "Argon"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-16",
+      "subject": "CA",
+      "topics": [
+        "CA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Where is the headquarters of the United Nations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Geneva"
+        },
+        {
+          "id": "B",
+          "text": "New York"
+        },
+        {
+          "id": "C",
+          "text": "Paris"
+        },
+        {
+          "id": "D",
+          "text": "Vienna"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-17",
+      "subject": "CA",
+      "topics": [
+        "CA-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Where is the headquarters of the International Monetary Fund?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Washington, D.C."
+        },
+        {
+          "id": "B",
+          "text": "London"
+        },
+        {
+          "id": "C",
+          "text": "Rome"
+        },
+        {
+          "id": "D",
+          "text": "Tokyo"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-18",
+      "subject": "CA",
+      "topics": [
+        "CA-02"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "What does ECO stand for?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Economic Cooperation Organization"
+        },
+        {
+          "id": "B",
+          "text": "European Commerce Office"
+        },
+        {
+          "id": "C",
+          "text": "Eastern Coastal Organization"
+        },
+        {
+          "id": "D",
+          "text": "Energy and Climate Office"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-19",
+      "subject": "CA",
+      "topics": [
+        "CA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "How many permanent members does the UN Security Council have?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Three"
+        },
+        {
+          "id": "B",
+          "text": "Five"
+        },
+        {
+          "id": "C",
+          "text": "Seven"
+        },
+        {
+          "id": "D",
+          "text": "Ten"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-20",
+      "subject": "CA",
+      "topics": [
+        "CA-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "The World Trade Organization mainly deals with:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rules of trade between nations"
+        },
+        {
+          "id": "B",
+          "text": "Military alliances"
+        },
+        {
+          "id": "C",
+          "text": "Space research"
+        },
+        {
+          "id": "D",
+          "text": "Refugee camps"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-21",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "In which year was the Lahore Resolution passed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1930"
+        },
+        {
+          "id": "B",
+          "text": "1940"
+        },
+        {
+          "id": "C",
+          "text": "1947"
+        },
+        {
+          "id": "D",
+          "text": "1956"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-22",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Who was the first Governor-General of Pakistan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Liaquat Ali Khan"
+        },
+        {
+          "id": "B",
+          "text": "Muhammad Ali Jinnah"
+        },
+        {
+          "id": "C",
+          "text": "Khawaja Nazimuddin"
+        },
+        {
+          "id": "D",
+          "text": "Iskander Mirza"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-23",
+      "subject": "PA",
+      "topics": [
+        "PA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "In which year was Pakistan's first constitution adopted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1949"
+        },
+        {
+          "id": "B",
+          "text": "1956"
+        },
+        {
+          "id": "C",
+          "text": "1962"
+        },
+        {
+          "id": "D",
+          "text": "1973"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-24",
+      "subject": "PA",
+      "topics": [
+        "PA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "In which year was the Objectives Resolution passed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1947"
+        },
+        {
+          "id": "B",
+          "text": "1949"
+        },
+        {
+          "id": "C",
+          "text": "1953"
+        },
+        {
+          "id": "D",
+          "text": "1956"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-25",
+      "subject": "PA",
+      "topics": [
+        "PA-06"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Which is the longest river in Pakistan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Jhelum"
+        },
+        {
+          "id": "B",
+          "text": "Ravi"
+        },
+        {
+          "id": "C",
+          "text": "Indus"
+        },
+        {
+          "id": "D",
+          "text": "Sutlej"
+        }
+      ],
+      "correct": "C",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-26",
+      "subject": "ISL",
+      "topics": [
+        "ISL-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "How many pillars of Islam are there?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Four"
+        },
+        {
+          "id": "B",
+          "text": "Five"
+        },
+        {
+          "id": "C",
+          "text": "Six"
+        },
+        {
+          "id": "D",
+          "text": "Seven"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-27",
+      "subject": "ISL",
+      "topics": [
+        "ISL-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "The first revealed verses of the Quran are from which surah?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Al-Fatihah"
+        },
+        {
+          "id": "B",
+          "text": "Al-Baqarah"
+        },
+        {
+          "id": "C",
+          "text": "Al-Alaq"
+        },
+        {
+          "id": "D",
+          "text": "Al-Ikhlas"
+        }
+      ],
+      "correct": "C",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-28",
+      "subject": "ISL",
+      "topics": [
+        "ISL-02"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "In which year (CE) did the Hijrah to Madinah take place?",
+      "options": [
+        {
+          "id": "A",
+          "text": "570"
+        },
+        {
+          "id": "B",
+          "text": "610"
+        },
+        {
+          "id": "C",
+          "text": "622"
+        },
+        {
+          "id": "D",
+          "text": "632"
+        }
+      ],
+      "correct": "C",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-29",
+      "subject": "ISL",
+      "topics": [
+        "ISL-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "What is the primary source of Islamic law?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Quran"
+        },
+        {
+          "id": "B",
+          "text": "Local custom"
+        },
+        {
+          "id": "C",
+          "text": "Royal decrees"
+        },
+        {
+          "id": "D",
+          "text": "Majority vote"
+        }
+      ],
+      "correct": "A",
+      "max_mark": 1
+    },
+    {
+      "key": "MCQ-30",
+      "subject": "ISL",
+      "topics": [
+        "ISL-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "prompt": "Zakat is best described as:",
+      "options": [
+        {
+          "id": "A",
+          "text": "An optional gift"
+        },
+        {
+          "id": "B",
+          "text": "An obligatory annual charity on eligible wealth"
+        },
+        {
+          "id": "C",
+          "text": "A travel tax"
+        },
+        {
+          "id": "D",
+          "text": "A trade licence"
+        }
+      ],
+      "correct": "B",
+      "max_mark": 1
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+query_id,family_id,split,subject,topic,query,relevant_resource_keys,answerable
+SQ-01,SF-WATER,DEV,SYN-A,SYN-A-01,Why does sediment reduce how much water the reservoir can store?,SYN-NOTE-A1-1,1
+SQ-02,SF-WATER,DEV,SYN-A,SYN-A-01,Who decides how much river water each district may draw?,SYN-NOTE-A1-2,1
+SQ-03,SF-RAIN,DEV,SYN-A,SYN-A-01,How do volunteers read a rain gauge and record the depth?,SYN-NOTE-A1-3,1
+SQ-04,SF-WATER,DEV,SYN-A,SYN-A-01,How are stored reservoir water and the shared river split between farms and districts?,SYN-NOTE-A1-1;SYN-NOTE-A1-2,1
+SQ-05,SF-BUDGET,DEV,SYN-A,SYN-A-02,How long may residents comment on the draft budget before the vote?,SYN-NOTE-A2-1,1
+SQ-06,SF-BUDGET,DEV,SYN-A,SYN-A-02,Why would a council keep a reserve instead of raising the tax rate?,SYN-NOTE-A2-2;SYN-NOTE-A2-1,1
+SQ-07,SF-TRAIN,DEV,SYN-B,SYN-B-01,What does a dash in a timetable cell mean?,SYN-NOTE-B1-1,1
+SQ-08,SF-TRAIN,DEV,SYN-B,SYN-B-01,Why do trains slow down after flooding on the track?,SYN-NOTE-B1-2,1
+SQ-09,SF-WATER,DEV,SYN-A,SYN-A-01,What was the exact water level of the reservoir on 3 March 2019?,,0
+SQ-10,SF-BUDGET,DEV,SYN-A,SYN-A-02,Which councillor proposed the library budget amendment last year?,,0
+SQ-11,SF-TRAIN,DEV,SYN-B,SYN-B-01,How many passengers used the night train in 2022?,,0

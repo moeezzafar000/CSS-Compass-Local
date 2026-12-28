@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "5 placeholder lecture links (stored as VIDEO resources). URLs point to example.test, which does not resolve."
+  },
+  "lectures": [
+    {
+      "key": "LEC-PA-1",
+      "title": "[Placeholder] Pakistan Movement in one hour",
+      "subject": "PA",
+      "topics": [
+        "PA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "video_url": "https://lectures.example.test/watch/lec-pa-1",
+      "channel": "Placeholder Channel",
+      "duration_min": 45
+    },
+    {
+      "key": "LEC-PA-2",
+      "title": "[Placeholder] Constitutional history of Pakistan",
+      "subject": "PA",
+      "topics": [
+        "PA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "video_url": "https://lectures.example.test/watch/lec-pa-2",
+      "channel": "Placeholder Channel",
+      "duration_min": 50
+    },
+    {
+      "key": "LEC-CA-1",
+      "title": "[Placeholder] Current affairs: international organisations",
+      "subject": "CA",
+      "topics": [
+        "CA-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "video_url": "https://lectures.example.test/watch/lec-ca-1",
+      "channel": "Placeholder Channel",
+      "duration_min": 30
+    },
+    {
+      "key": "LEC-ESS-1",
+      "title": "[Placeholder] Writing a strong essay introduction",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "video_url": "https://lectures.example.test/watch/lec-ess-1",
+      "channel": "Placeholder Channel",
+      "duration_min": 25
+    },
+    {
+      "key": "LEC-ISL-1",
+      "title": "[Placeholder] Introduction to Islamic law",
+      "subject": "ISL",
+      "topics": [
+        "ISL-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "video_url": "https://lectures.example.test/watch/lec-isl-1",
+      "channel": "Placeholder Channel",
+      "duration_min": 40
+    }
+  ]
+}

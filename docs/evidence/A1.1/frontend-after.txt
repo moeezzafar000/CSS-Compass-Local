@@ -1,0 +1,71 @@
+# A1.1 frontend checks AFTER the fix, branch fix/M03-unsaved-answers @ 6ab6781, 2026-12-26T08:54:10Z
+# Node v22.23.5
+
+$ cd frontend && npm run lint
+
+$ cd frontend && npm run format:check
+Checking formatting...
+All matched files use Prettier code style!
+
+$ cd frontend && npm test
+ RUN  v5.1.2 /Users/ahmedkiani/Code/FYP/CSS-Compass-AI/frontend
+ Test Files  31 passed (31)
+      Tests  218 passed (218)
+   Start at  13:54:19
+   Duration  12.97s (tests 41%, environment 26%, import 23%, setup 4%, transform 4%)
+
+$ cd frontend && npm run build
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 896 modules transformed.
+computing gzip size...
+dist/index.html                   1.15 kB │ gzip:   0.61 kB
+dist/assets/index-DC3nXmVm.css   30.15 kB │ gzip:   6.68 kB
+dist/assets/index-gXV3JwZJ.js   956.70 kB │ gzip: 273.55 kB
+[plugin builtin:vite-reporter] 
+✓ built in 316ms
+
+$ cd frontend && npx vitest run src/features/practice/unsavedAnswers.test.tsx src/features/practice/answerSaver.test.ts --reporter=verbose
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > keeps a failed answer, shows it as unsaved, and resends it with backoff 4ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > sends again at once when the browser comes back online 1ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > treats a lost reply as saved: the 409 is read, not shown, and nothing is overwritten 1ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > sends only the latest of rapid changes and ends on that value 1ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > still ends on the right value when the answer changes during a save 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > resolves an unknown outcome even when the student changes back 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > shows another tab's newer answer to a question the student has not touched 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > never overwrites a newer answer from another tab: the student chooses 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > can take the other tab's answer instead 1ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > keeps unsaved answers and stops sending once the server has closed the attempt 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > does not retry an answer the server refused for good, until it is edited 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > lets the student discard a refused answer and shows what the server holds 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > counts a request with no reply as lost after the timeout, then retries 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > sends written text exactly as typed after the typing pause, and a blank clears it 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > flush sends a waiting typed answer at once and resolves when the pass is over 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > sends a typed answer once more if the page is left before the typing pause ends 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > flush reports what is still unsaved when the network is down 0ms
+ ✓ src/features/practice/answerSaver.test.ts > AnswerSaver > runs an exclusive call after the saves and adopts the revision it returns 1ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > resends an answer whose save was dropped, so the submission holds all 3 203ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > recovers when a save reached the server but its reply was lost 111ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > refuses to submit while an answer cannot be saved, and says which one 95ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > regression: a failed save must not lose the answer (audit A0, FR-015) > lets the student move to the next question while a save is still waiting 40ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > saved, saving and unsaved are told apart > marks each question answered and saving, then saved 42ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > saved, saving and unsaved are told apart > shows an answer that failed to save as not saved, in the header, palette and question 31ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > sends the answer again by itself once the connection is back 280ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > sends at once when the browser reports it is back online 34ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > unblocks the review dialog when the connection returns and Retry is pressed 143ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > sends one submit when the button is clicked twice in a row 210ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > recovers when the submit reply is lost: the repeat freezes nothing twice 116ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > asks before leaving with unsaved answers and keeps them if the student stays 58ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > temporary network failure and reconnection > warns the browser before the tab is closed while answers are unsaved 37ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > rapid changes and moving between questions > ends on the last choice after rapid changes, with no conflict shown 59ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > rapid changes and moving between questions > saves a written answer when the student moves on before the typing pause ends 124ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > rapid changes and moving between questions > keeps answers given while an earlier save is still waiting, and sends them in order 65ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > answers changed in another tab or device > shows an untouched question's newer answer and says so 52ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > answers changed in another tab or device > does not overwrite a newer answer: the student keeps either one on purpose 53ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > answers changed in another tab or device > can take the saved answer instead 33ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > the server deadline and what was saved > tells the student which answers were saved and which were not when time runs out 3031ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > the server deadline and what was saved > says everything was saved when it was 3039ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > the server deadline and what was saved > explains an attempt closed elsewhere and shows the answer that could not be saved 39ms
+ ✓ src/features/practice/unsavedAnswers.test.tsx > mock paper hand-in > does not hand in Part I while its answers are unsaved 90ms
+ Test Files  2 passed (2)
+      Tests  41 passed (41)

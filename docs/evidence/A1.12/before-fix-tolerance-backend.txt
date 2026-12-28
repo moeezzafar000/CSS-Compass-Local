@@ -1,0 +1,22 @@
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted0-0.01-3.14]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted1-0.01-3.1316]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted2-0.01-3.1516]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted3-1-1948]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted4-0.1--0.45]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted5-5-1,004]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_within_the_declared_tolerance_gets_full_marks[accepted6-0.05-2.46]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_outside_the_declared_tolerance_is_zero[accepted0-0.01-3.1]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_outside_the_declared_tolerance_is_zero[accepted1-0.01-3.1517]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_outside_the_declared_tolerance_is_zero[accepted2-1-1949]
+FAILED tests/unit/test_assessment_rules.py::test_short_number_outside_the_declared_tolerance_is_zero[accepted3-0.1--0.5]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[0]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[-0.01]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[0.01]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[True]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[nan]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[inf]
+FAILED tests/unit/test_assessment_rules.py::test_an_invalid_stored_tolerance_is_an_item_error_not_a_mark[bad6]
+FAILED tests/test_admin_questions.py::test_short_key_stores_a_declared_tolerance_and_omits_an_undeclared_one
+FAILED tests/test_results.py::test_close_decimal_within_a_declared_tolerance_is_marked_end_to_end
+FAILED tests/test_seed_safety.py::test_a_short_key_can_declare_a_tolerance_and_a_bad_one_is_refused
+21 failed, 16 passed, 127 deselected in 19.73s

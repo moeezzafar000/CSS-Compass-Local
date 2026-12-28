@@ -1,0 +1,30 @@
+tests/test_trends.py:138: AttributeError
+_________ test_the_inventory_lists_every_paper_with_its_question_count _________
+
+client = <starlette.testclient.TestClient object at 0x1102c9910>
+signed_in = {'X-CSRF-Token': 'dY9h7cS64xiTC3p6sp7-MlSCdXTbMLcJIiDEXZvbZRs'}
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=True, connect=True, serverselectiontimeoutms=3000), 'css_compass_a16before_test')
+
+    def test_the_inventory_lists_every_paper_with_its_question_count(client, signed_in, db) -> None:
+        for number in (1, 2, 3):
+            add(db, 2021, number)
+        add(db, 2023, 1)
+        body = get(client)
+>       assert body["papers"] == [
+            {"year": 2021, "questions": 3, "weight": 0.3333},
+            {"year": 2023, "questions": 1, "weight": 1.0},
+        ]
+E       AssertionError: assert [{'year': 202...uestions': 1}] == [{'year': 202...weight': 1.0}]
+E         
+E         At index 0 diff: {'year': 2021, 'questions': 3} != {'year': 2021, 'questions': 3, 'weight': 0.3333}
+E         Use -v to get more diff
+
+tests/test_past_paper_inventory.py:74: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_trends.py::test_thin_data_is_ranked_with_a_warning - Assert...
+FAILED tests/test_trends.py::test_srs_worked_example_gives_0_6848 - KeyError:...
+FAILED tests/test_trends.py::test_ranks_by_frequency_and_recency - assert 0.4...
+FAILED tests/test_trends.py::test_recency_is_inverse_age_not_position - KeyEr...
+FAILED tests/test_trends.py::test_order_key_breaks_ties_by_score_then_count_then_code
+FAILED tests/test_past_paper_inventory.py::test_the_inventory_lists_every_paper_with_its_question_count
+6 failed, 22 passed in 30.97s

@@ -1,0 +1,203 @@
+{
+  "_meta": {
+    "set": "placeholder",
+    "warning": "PLACEHOLDER content written by the team for development. Replace with real, reviewed content before any pilot.",
+    "description": "T5 mock papers: written questions so every compulsory subject has a paper in the FPSC layout (essay topics, a précis, short items for English, GSA sections A and B, and Islamic Studies). Essays and précis are human-marked only (writing checks, no automatic grade)."
+  },
+  "questions": [
+    {
+      "key": "ESSAY-MOCK-1",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "ESSAY",
+      "prompt": "Democracy is the best form of government for developing countries.",
+      "max_mark": 100,
+      "word_limit": 3000,
+      "rubric": "ESSAY-HUMAN-1"
+    },
+    {
+      "key": "ESSAY-MOCK-2",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "ESSAY",
+      "prompt": "Climate change: a threat multiplier for Pakistan.",
+      "max_mark": 100,
+      "word_limit": 3000,
+      "rubric": "ESSAY-HUMAN-1"
+    },
+    {
+      "key": "ESSAY-MOCK-3",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-02"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "ESSAY",
+      "prompt": "The role of youth in nation building.",
+      "max_mark": 100,
+      "word_limit": 3000,
+      "rubric": "ESSAY-HUMAN-1"
+    },
+    {
+      "key": "ESSAY-MOCK-4",
+      "subject": "ENG-ESSAY",
+      "topics": [
+        "ESS-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "ESSAY",
+      "prompt": "Technology brings people closer yet keeps them apart.",
+      "max_mark": 100,
+      "word_limit": 3000,
+      "rubric": "ESSAY-HUMAN-1"
+    },
+    {
+      "key": "PRECIS-MOCK-1",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "PRECIS",
+      "prompt": "Write a précis of the passage below in about one third of its length and suggest a suitable title.\n\nCities grow because they offer work, schooling and services that villages cannot. Yet when a city grows faster than its roads, water supply and housing, the same crowd that brings energy also brings strain. Families spend hours travelling to work, informal settlements spread along drains and railway lines, and the air thickens with smoke from vehicles and small factories. Planners often respond by building wider roads, but new roads soon fill with more cars. A wiser course is to bring jobs closer to homes, to invest in buses and trains that many people can share, and to give smaller towns the colleges and hospitals that now draw everyone to the largest cities. Growth itself is not the problem; unplanned growth is.",
+      "max_mark": 20,
+      "word_limit": 200,
+      "rubric": "PRECIS-HUMAN-1"
+    },
+    {
+      "key": "PC-SHORT-1",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "Write the plural of 'criterion'.",
+      "accepted_answers": [
+        "criteria"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "PC-SHORT-2",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "Write the antonym of 'benevolent'.",
+      "accepted_answers": [
+        "malevolent"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "PC-SHORT-3",
+      "subject": "ENG-PC",
+      "topics": [
+        "PC-03"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "Fill in the missing preposition: She is fond ___ music.",
+      "accepted_answers": [
+        "of"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "GSA-SHORT-1",
+      "subject": "GSA",
+      "topics": [
+        "GSA-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "What is the chemical symbol of sodium?",
+      "accepted_answers": [
+        "Na"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "GSA-SHORT-2",
+      "subject": "GSA",
+      "topics": [
+        "GSA-02"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "Which gas do green plants take in for photosynthesis?",
+      "accepted_answers": [
+        "carbon dioxide",
+        "CO2"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "GSA-SHORT-3",
+      "subject": "GSA",
+      "topics": [
+        "GSA-05"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "What number comes next: 2, 6, 12, 20, 30, ?",
+      "accepted_answers": [
+        "42"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "GSA-SHORT-4",
+      "subject": "GSA",
+      "topics": [
+        "GSA-04"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "A train covers 180 km in 3 hours. What is its average speed in km per hour?",
+      "accepted_answers": [
+        "60",
+        "60 km/h"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "ISL-SHORT-1",
+      "subject": "ISL",
+      "topics": [
+        "ISL-01"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "How many surahs are there in the Holy Quran?",
+      "accepted_answers": [
+        "114"
+      ],
+      "max_mark": 5
+    },
+    {
+      "key": "ISL-SHORT-2",
+      "subject": "ISL",
+      "topics": [
+        "ISL-02"
+      ],
+      "source": "TEAM-PLACEHOLDER",
+      "type": "SHORT",
+      "prompt": "In which year of the Hijrah was the Battle of Badr fought?",
+      "accepted_answers": [
+        "2",
+        "2 AH"
+      ],
+      "max_mark": 5
+    }
+  ]
+}

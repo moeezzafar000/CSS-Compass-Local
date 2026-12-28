@@ -1,0 +1,15 @@
+        attempt = attempt_with(layout)
+        mock_papers.check_save(attempt, first, TEXT, part_one["closes_at"] - timedelta(milliseconds=1))
+        for late in (timedelta(0), timedelta(seconds=1), timedelta(seconds=10)):
+>           with pytest.raises(AppError) as error:
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE AppError
+
+tests/unit/test_mock_papers.py:173: Failed
+=========================== short test summary info ============================
+FAILED tests/test_attempts_answers.py::test_save_one_second_late_is_refused
+FAILED tests/test_attempts_answers.py::test_a_save_accepted_before_the_deadline_survives_a_refused_late_one
+FAILED tests/test_attempts_answers.py::test_the_conditional_save_refuses_at_the_deadline_itself
+FAILED tests/test_attempts_answers.py::test_sweep_closes_an_attempt_from_its_deadline_on
+FAILED tests/unit/test_mock_papers.py::test_part_one_is_collected_when_its_time_ends
+5 failed, 37 passed in 29.79s

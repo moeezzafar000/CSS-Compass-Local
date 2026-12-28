@@ -1,0 +1,21 @@
+$ npm run lint
+
+> css-compass-frontend@0.1.0 lint
+> eslint .
+
+
+$ npm run format:check
+
+Checking formatting...
+All matched files use Prettier code style!
+
+$ npx tsc -b
+(no output = no type errors)
+
+$ npm test
+ Test Files  33 passed (33)
+      Tests  287 passed (287)
+
+$ npm run build
+✓ 898 modules transformed.
+✓ built in 290ms
