@@ -57,6 +57,7 @@ Each row gives a candidate requirement, the main source and an observable accept
 | AST-01 | Explain a topic, structure an outline or give draft suggestions with traceable sources | api/assistant.py, schemas/assistant.py, services/retrieval.py, services/assistant.py | Check relevant lead, distinct outline points, supported draft suggestion and refusal with no evidence |
 | AST-02 | Allow the learner to select or clear a previous reading for follow-up questions | schemas/assistant.py, services/retrieval.py, frontend features/assistant | The same short question requests clarification without context and returns cited support with a matching reading. No cross-topic or withdrawn evidence. |
 | AST-03 | Open a cited passage in the reading and handle changed text | frontend features/assistant/GuidanceResult.tsx, features/materials/MaterialPage.tsx | Only show an exact quote if it occurs in the current body. Provide a warning if unavailable. |
+| AST-04 | List currently searchable readings per topic and resolve named catalogue articles through references in approved notes | api/assistant.py, repositories/resources.py, services/retrieval.py | Selecting a reading fills the question field. A dated query cites the matching event. A link alone may open a library record but cannot supply quoted evidence. |
 | ANA-01 | Report attempts, scored answers, methods, subject comparisons, time trends and evidence-backed topic indicators | api/analytics.py, services/analytics_metrics.py, frontend features/progress | Filter by time, subject and type. Separate missing, pending, zero and advisory scores |
 | ANA-02 | Display meaningful comparisons only and handle sparse histories | services/analytics_metrics.py, frontend features/progress/TrendLine.tsx | A single week has a summary. A gap has no fabricated value. The last two recorded weeks of the same method show a percentage-point change unless a rubric warning applies. |
 | REC-01 | Prioritize the next topic, explain evidence and offer a valid reading, practice or revision action | api/learning.py, services/recommendations.py, services/evidence.py | Correct topic opens, insufficient evidence is explicit and saved recommendation records remain accessible |
@@ -75,6 +76,8 @@ Each row gives a candidate requirement, the main source and an observable accept
 ### Assistant and retrieval
 
 `POST /api/v1/assistant/guidance` accepts topic_id, query, mode, optional context_resource_id and, for IMPROVE only, draft_text. EXPLAIN is the default. Limit queries to 1,000 characters and drafts to 600 words and 8,000 characters. The service enforces 20 requests per student per hour. Return 422 for invalid input, 429 when limited and 503 MODEL_UNAVAILABLE on model failure. Insufficient evidence returns NO_CONTEXT with no invented citations. A successful result can include a lead, support, cited excerpts, outline sections and draft suggestions.
+
+A catalogue record may list a speech under a different name from the approved note that quotes it. Resolve an exact title or an unambiguous set of title terms within the topic. A complete URL in the note’s closing reference list can establish the link. Require matching passage terms before using this route below the normal similarity threshold. When the learner supplies one full date in English, require the same date in the passage and prioritize the sentence that contains it. Prefer a directly named reading over another reading with similar wording. A catalogue link is presented separately from the cited answer.
 
 Search only readable chunks matching the current published revision and embedding configuration. Videos, papers and PDF-only records do not contribute automatic text. Restrict a contextual search to the selected reading within the topic. Resolve short references with the server-side title. No transcript is sent. Changing topic or clearing the selection removes that context.
 
@@ -118,6 +121,7 @@ All paths below follow /api/v1. Confirm any changes in the final integration bra
 | POST /attempts/{attempt_id}/submit | Queue evaluation, HTTP 202 |
 | GET /me/attempts and GET /me/analytics | Learner history and performance |
 | GET /me/recommendations, /me/recommendations/records and /me/next-action | Study plan, saved records and next step |
+| GET /assistant/readings?topic_id=… | Student access to titles and IDs with current, readable text. See AST-04 |
 | POST /assistant/guidance | Topic-scoped assistance with optional reading context. See AST-01 to AST-03 |
 | GET /topics/trends and GET /lectures | Historical topic analysis and lecture discovery |
 | GET /admin/analytics | Administrative reporting |

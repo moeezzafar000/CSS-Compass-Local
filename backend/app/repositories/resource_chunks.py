@@ -72,10 +72,13 @@ def delete_other_models(model_hash: str) -> int:
     return _chunks().delete_many({"model_hash": {"$ne": model_hash}}).deleted_count
 
 
-def find_for_resources(versions: dict[ObjectId, int], model_hash: str) -> list[dict[str, Any]]:
+def find_for_resources(
+    versions: dict[ObjectId, int], model_hash: str, *, metadata_only: bool = False
+) -> list[dict[str, Any]]:
     """Chunks of the given resources, only at the given revision and model, in order."""
     if not versions:
         return []
     query = {"resource_id": {"$in": list(versions)}, "model_hash": model_hash}
-    rows = _chunks().find(query).sort([("resource_id", ASCENDING), ("chunk_no", ASCENDING)])
+    fields = {"resource_id": 1, "revision": 1, "field": 1} if metadata_only else None
+    rows = _chunks().find(query, fields).sort([("resource_id", ASCENDING), ("chunk_no", ASCENDING)])
     return [row for row in rows if versions.get(row["resource_id"]) == row["revision"]]

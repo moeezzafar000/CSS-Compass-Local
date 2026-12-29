@@ -45,7 +45,9 @@ export function GuidanceResult({
       </div>
       {noContext ? (
         <Alert tone="warning">
-          <strong className="block">Insufficient evidence</strong>
+          <strong className="block">
+            {guidance.reading ? 'Source found in the library' : 'Insufficient evidence'}
+          </strong>
           {guidance.guidance}
           <Link
             className="block pt-2 font-medium underline"
@@ -60,6 +62,14 @@ export function GuidanceResult({
         <p className="text-[15px] text-ink">{guidance.guidance}</p>
       )}
 
+      {guidance.reading && (
+        <Link
+          className="block text-[15px] font-medium text-action underline underline-offset-2"
+          to={`/study/materials/${guidance.reading.resource_id}`}
+        >
+          Open library source: {guidance.reading.title}
+        </Link>
+      )}
       {guidance.lead && guidance.lead_citation && (
         <section className="panel space-y-3">
           <p className="eyebrow">Answer from the reading</p>

@@ -123,7 +123,13 @@ class RetrievalInfo(BaseModel):
     model_hash: str
 
 
+class CatalogueReading(BaseModel):
+    resource_id: str
+    title: str
+
+
 class GuidanceResponse(BaseModel):
+    reading: CatalogueReading | None = None
     status: GuidanceStatus
     mode: GuidanceMode
     output_label: Literal["Retrieved guidance"] = OUTPUT_LABEL

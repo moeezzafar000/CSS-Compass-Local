@@ -10,7 +10,8 @@
   with character offsets into the original `body_markdown`.
 - Search: filter by subject/topic first, then NumPy cosine similarity over the chunk vectors
   (vectors are L2-normalized, so a dot product). At most five distinct resources; below the
-  threshold only explicit title or paired provision lookups and verified title matches qualify.
+  threshold only explicit titles, paired provisions, verified title matches or published
+  catalogue lookups backed by a citation and matching passage terms qualify.
 
 No score is invented when the model is missing: `ModelUnavailableError` reaches the caller.
 """
@@ -84,6 +85,7 @@ class RetrievalResult:
     threshold: float
     model_hash: str
     best_score: float | None  # highest similarity seen, even when below the threshold
+    reading: tuple[str, str] | None = None  # optional catalogue ID and title, distinct from evidence
 
 
 @dataclass
@@ -247,6 +249,60 @@ def numbered_references(text: str) -> set[str]:
     return set(re.findall(r"\b(?:article|section|clause|rule)\s+\d+[a-z]?\b", normalized))
 
 
+_MONTH = r"(?:january|february|march|april|may|june|july|august|september|october|november|december)"
+_DATE = re.compile(
+    rf"\b(?:(\d{{1,2}}) ({_MONTH})|({_MONTH}) (\d{{1,2}})) ((?:1|2)\d{{3}})\b"
+)
+
+
+def full_dates(text: str) -> set[str]:
+    """Recognize either English date order, including day ordinals."""
+    key = re.sub(r"\b(\d{1,2})(?:st|nd|rd|th)\b", r"\1", title_key(text))
+    return {f"{int(day or alt_day)} {month or alt_month} {year}"
+            for day, month, alt_month, alt_day, year in _DATE.findall(key)}
+
+
+def _source_terms(text: str) -> set[str]:
+    key = re.sub(r"\b(?:first|1st)\b", "", title_key(text))
+    key = re.sub(
+        r"\b(?:speech|address|said|tell|told|give|gave|delivered|describe|summarize|summarise|"
+        r"main|points|summary)\b", "", key,
+    )
+    return focus_terms(key)
+
+
+def _catalogue_match(query: str, filters: dict[str, Any]) -> dict[str, Any] | None:
+    """Resolve a title or a distinctive subset, without guessing between multiple sources."""
+    terms = _source_terms(query)
+    key = title_key(query)
+    dates = full_dates(query)
+    matches = []
+    for row in resources.catalogue_articles(filters):
+        if key and title_key(row["title"]) == key:
+            return row
+        if dates and not dates <= full_dates(row["title"]):
+            continue
+        if len(terms) >= 2 and terms <= _source_terms(row["title"]):
+            matches.append(row)
+    return matches[0] if len(matches) == 1 else None
+
+
+def _citing_notes(article: dict[str, Any], versions: dict[ObjectId, int]) -> set[ObjectId]:
+    """Only use the complete URL from a published note's closing bibliography."""
+    url = article.get("canonical_url")
+    if not url:
+        return set()
+    linked = set()
+    for row in resources.find_searchable_bodies(versions):
+        if row["revision"] != versions[row["_id"]]:
+            continue
+        body = row.get("body_markdown") or ""
+        refs = _CLOSING_REFERENCES.search(body)
+        if refs and url in re.findall(r"\]\((https?://[^\s)]+)\)", body[refs.end():]):
+            linked.add(row["_id"])
+    return linked
+
+
 def _needs_antecedent(query: str) -> bool:
     """Expand short references only. A new question must match on its own."""
     words = set(title_key(query).split())
@@ -257,6 +313,18 @@ def _needs_antecedent(query: str) -> bool:
         "happen", "happened", "mean", "demand", "moved", "adopted", "passed", "proposed",
         "explain", "role", "consequences", "change", "achieve", "calculated",
     }
+
+
+def available_readings(topic_id: ObjectId, encoder: SentenceEncoder) -> list[dict[str, str]]:
+    """Offer only titles with a current, readable chunk, never a link-only placeholder."""
+    candidates = {r["_id"]: r for r in resources.find_searchable({"topic_ids": topic_id})}
+    versions = {rid: row["revision"] for rid, row in candidates.items()}
+    rows = resource_chunks.find_for_resources(versions, model_hash(encoder), metadata_only=True)
+    ids = {row["resource_id"] for row in _readable(rows, candidates)}
+    return sorted(
+        [{"resource_id": str(rid), "title": candidates[rid]["title"]} for rid in ids],
+        key=lambda item: item["title"].casefold(),
+    )
 
 
 def search(
@@ -290,6 +358,12 @@ def search(
     empty = RetrievalResult(
         RetrievalStatus.INSUFFICIENT_EVIDENCE, [], threshold, current_hash, None
     )
+    article = None
+    if topic_id is not None and context_resource_id is None and threshold == DEFAULT_THRESHOLD:
+        article = _catalogue_match(query, _filters(subject_id, topic_id))
+    if article:
+        empty = RetrievalResult(empty.status, [], threshold, current_hash, None,
+                                (str(article["_id"]), article["title"]))
     if not chunks:
         return empty
     matrix = np.asarray([c["vector"] for c in chunks], dtype=np.float32)
@@ -302,6 +376,8 @@ def search(
     words = set(key.split())
     terms = focus_terms(query)
     refs = numbered_references(query)
+    dates = full_dates(query)
+    linked = _citing_notes(article, versions) if article else set()
     best: dict[ObjectId, int] = {}
     weights: dict[ObjectId, float] = {}
     for i, chunk in enumerate(chunks):
@@ -311,7 +387,12 @@ def search(
         # semantically similar but different provision, even from the same note.
         if refs and not refs <= numbered_references(chunk["text"]):
             continue
-        exact = (key and title == key) or len(refs) >= 2
+        # A named source can use a different name for its subject than the note.
+        # Keep the source link out of the excerpts and require matching body evidence.
+        if len(dates) == 1 and not dates <= full_dates(chunk["text"]):
+            continue
+        cited = rid in linked and len(terms & focus_terms(chunk["text"])) >= 2
+        exact = (key and title == key) or len(refs) >= 2 or cited
         if scores[i] < threshold and not (threshold == DEFAULT_THRESHOLD and exact):
             continue
         coverage = len(terms & focus_terms(chunk["text"]))
@@ -321,7 +402,7 @@ def search(
 
     # A long worked example can dilute a short how-to question. Require both a
     # full lexical title match and a MiniLM title match before using the intro.
-    if not best and not refs and len(terms) >= 2 and threshold == DEFAULT_THRESHOLD:
+    if not best and not refs and not dates and len(terms) >= 2 and threshold == DEFAULT_THRESHOLD:
         for i, chunk in enumerate(chunks):
             rid = chunk["resource_id"]
             name = candidates[rid]["title"]
@@ -339,6 +420,12 @@ def search(
         overlap = len(words.intersection(title.split())) / max(1, len(words))
         return bool(key and title == key), float(scores[i]) + 0.04 * overlap
 
+    # Sentence ranking must not replace a specifically requested reading with
+    # a neighbouring note that happens to repeat the title more often.
+    named = {rid for rid in best if key and title_key(candidates[rid]["title"]) == key}
+    preferred = named or linked.intersection(best)
+    if preferred:
+        best = {rid: i for rid, i in best.items() if rid in preferred}
     ranked = sorted(best.values(), key=rank, reverse=True)
     top_score = round(float(scores.max()), 4)
     hits = [
@@ -346,8 +433,8 @@ def search(
         for i in ranked
     ]
     if not hits:
-        return RetrievalResult(empty.status, [], threshold, current_hash, top_score)
-    return RetrievalResult(RetrievalStatus.OK, hits[:limit], threshold, current_hash, top_score)
+        return RetrievalResult(empty.status, [], threshold, current_hash, top_score, empty.reading)
+    return RetrievalResult(RetrievalStatus.OK, hits[:limit], threshold, current_hash, top_score, empty.reading)
 
 
 def _readable(

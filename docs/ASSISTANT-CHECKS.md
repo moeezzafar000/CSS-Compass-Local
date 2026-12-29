@@ -267,3 +267,17 @@ Pakistan Affairs · Constitutional development · PA-03 · EXPLAIN
 Pakistan Affairs · Constitutional development · PA-03 · EXPLAIN
 
 **Current · NO_CONTEXT**  Not enough approved material in “Constitutional development” matches your question, so no passages are shown. Try other words, or open the topic's study material.
+
+## Follow-up verification • 29 December 2026
+
+A student copied the title “Address of Quaid-e-Azam to the 1st Constituent Assembly, 11 August 1947” into Explain under Pakistan Affairs, Ideology of Pakistan. The original build returned NO_CONTEXT. The published catalogue entry had a link and a short description. The approved reading used the name Jinnah instead of the name in the catalogue title.
+
+The Assistant now resolves a named article through complete URLs in the reference lists of eligible readings. It checks publication, topic, revision and body evidence. A dated search prioritizes the dated sentence. The catalogue source link and the passage citation have distinct labels. A new student endpoint lists the readings with current searchable text. Learning activity, saved submissions and marking rules are unaffected.
+
+| Check | Observed result |
+|---|---|
+| Browser reproduction | The exact title returned the 11 August 1947 passage and a supporting sentence on equal citizenship. The library entry and the supporting reading were both linked. |
+| API variations | Four paraphrases using different names, date orders and wording reached the same passage. Outline and Improve also returned evidence. A substituted 1957 date and an unrelated query returned no citations. The Allahabad address returned Iqbal’s 1930 statement. |
+| Title sweep | Initially two titles led with a different note. After prioritizing exact titles, all 51 title and topic pairs returned a lead excerpt from the named reading. This measures citation alignment, not general answer quality. |
+| Coverage | 23 of 32 topics had indexed text in the isolated preview. Nine had no searchable reading. Links alone cannot supply an answer. |
+| Regression | All 24 earlier live probes met their expected status and quotation checks. The targeted backend run passed 60 tests and the Assistant interface passed nine. TypeScript and targeted ESLint checks passed. |

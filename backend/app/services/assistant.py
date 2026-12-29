@@ -103,6 +103,14 @@ def _topic(topic_id: str) -> tuple[dict[str, Any], dict[str, Any] | None]:
     return topic, subjects.find_by_id(topic["subject_id"])
 
 
+def readings(topic_id: str) -> list[dict[str, str]]:
+    topic, _ = _topic(topic_id)
+    try:
+        return retrieval.available_readings(topic["_id"], get_encoder())
+    except ModelUnavailableError as exc:
+        raise _model_unavailable() from exc
+
+
 def guidance(request: GuidanceRequest, user_id: ObjectId) -> GuidanceResponse:
     topic, subject = _topic(request.topic_id)
     _check_rate(user_id)
@@ -113,7 +121,12 @@ def guidance(request: GuidanceRequest, user_id: ObjectId) -> GuidanceResponse:
             context_resource_id=ObjectId(request.context_resource_id) if request.context_resource_id else None,
         )
         response = _respond(request, topic, subject, result, encoder)
-        if not result.hits and request.context_resource_id:
+        if not result.hits and result.reading:
+            response.guidance = (
+                "The library lists this source, but I couldn't find a supporting passage "
+                "in the approved text for this topic. Open the library entry to read the source."
+            )
+        elif not result.hits and request.context_resource_id:
             response.guidance = "This reading does not have enough matching evidence. Clear context to search the whole topic."
         elif not result.hits and re.search(r"\b(it|this|that|they|these|he|she)\b", request.query, re.I):
             response.guidance = "Name the event, person or idea in your question, or select a previous reading for context."
@@ -156,6 +169,7 @@ def _respond(
         suggestions = suggestions[:3]
     ok = result.status is retrieval.RetrievalStatus.OK
     return GuidanceResponse(
+        reading={"resource_id": result.reading[0], "title": result.reading[1]} if result.reading else None,
         status=GuidanceStatus.OK if ok else GuidanceStatus.NO_CONTEXT,
         mode=request.mode,
         guidance=_summary(len(hits), topic["name"]),
@@ -238,6 +252,7 @@ def _key_points(
     # Sentence similarity alone misses pronouns in answers such as "It asked ...".
     # Use the passage score and nearest section heading for context, within eligible hits.
     words = set(retrieval.title_key(query).split())
+    dates = retrieval.full_dates(query)
     references = retrieval.numbered_references(query)
     focus = retrieval.focus_terms(query)
     wants_proposal = bool(words & {"demand", "demands", "demanded", "seek", "sought",
@@ -253,6 +268,8 @@ def _key_points(
         headings = re.findall(r"^#+\s+(.+)$", hit.excerpt[:start], re.M)
         heading = headings[-1].casefold() if headings else ""
         weight = float(scores[i]) + 0.4 * hit.score + 0.05 * len(terms & tokens)
+        if dates and dates & retrieval.full_dates(text):
+            weight += 1.0
         if references:
             weight += 0.9 * len(references & retrieval.numbered_references(text))
             if re.match(r"^(Article|Clause|Rule|Section) \d+ ", text):
@@ -320,6 +337,14 @@ def _key_points(
             continue
         adjacent = (n == lead[0] and 0 <= start - lead[2] < 5
                     and text.startswith(("It also ", "This ", "They also ", "As a result", "Therefore")))
+        if picks and len(dates) == 1 and dates <= retrieval.full_dates(lead[3]):
+            # Keep the next sentence of the same paragraph when it continues
+            # the dated statement, without pulling in a different event.
+            if n != lead[0] or start < lead[2] or "\n" in hits[n].excerpt[lead[2]:start]:
+                continue
+            if set(re.findall(r"\b[12]\d{3}\b", text)) - words:
+                continue
+            adjacent = start - lead[2] < 5
         if picks and references:
             if not ((retrieval.numbered_references(text) & references) - retrieval.numbered_references(lead[3])):
                 continue

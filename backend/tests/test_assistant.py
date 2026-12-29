@@ -275,3 +275,46 @@ def test_follow_up_scoped_to_current_published_source(client, signed_in, corpus,
     assert ask(client, signed_in, **dict(body, query="How do I bake a cake?")).json()["status"] == "NO_CONTEXT"
     db.resources.update_one({"_id": corpus["lahore"]}, {"$set": {"topic_ids": [OTHER_TOPIC]}})
     assert not ask(client, signed_in, **body).json()["citations"]
+
+
+def test_catalogue_title_resolves_to_the_dated_paragraph_only(
+    client, signed_in, corpus, db, encoder
+) -> None:
+    title = "Address of the Chancellor to the Council, 11 August 1947"
+    address = "https://example.org/records?id=74"
+    catalogue = resource(db, 4, "Primary source.", type="ARTICLE", title=title,
+                         canonical_url=address, catalogue_reference=True)
+    statement = "On 11 August 1947 Taylor spoke to the council about citizenship."
+    body = (statement + " He described how citizens could participate in government.\n\n"
+            "On 12 August 1948 the council discussed another policy.\n\n"
+            f"## References\n\n- [Transcript]({address})")
+    note = resource(db, 5, body, title="Citizenship and participation")
+    retrieval.sync(encoder)
+    for question in (title, "What did the Chancellor say on August 11, 1947?"):
+        data = ask(client, signed_in, query=question).json()
+        assert data["status"] == "OK" and data["lead"] == statement
+        assert data["reading"] == {"resource_id": str(catalogue), "title": title}
+        assert data["lead_citation"]["resource_id"] == str(note)
+        assert data["support"][0]["text"].startswith("He described")
+        assert "1948" not in str(data["support"])
+        assert "References" not in data["passages"][0]["excerpt"]
+    wrong = ask(client, signed_in, query=title.replace("1947", "1957")).json()
+    assert wrong["status"] == "NO_CONTEXT" and "reading" not in wrong
+    other = ask(client, signed_in, query=title, topic_id=str(OTHER_TOPIC)).json()
+    assert other["status"] == "NO_CONTEXT" and "reading" not in other
+    db.resources.update_one({"_id": note}, {"$inc": {"revision": 1}})
+    stale = ask(client, signed_in, query=title).json()
+    assert stale["status"] == "NO_CONTEXT" and stale["citations"] == []
+    assert stale["reading"]["resource_id"] == str(catalogue)
+    db.resources.update_one({"_id": catalogue}, {"$set": {"status": "WITHDRAWN"}})
+    assert "reading" not in ask(client, signed_in, query=title).json()
+
+
+def test_readings_list_uses_only_live_indexed_titles(client, signed_in, corpus, db):
+    url = f"/api/v1/assistant/readings?topic_id={TOPIC}"
+    resource(db, 7, "Link only", type="ARTICLE", catalogue_reference=True)
+    assert client.get(url, headers=signed_in).json() == [
+        {"resource_id": str(corpus["lahore"]), "title": "Lahore Resolution note"}
+    ]
+    db.resources.update_one({"_id": corpus["lahore"]}, {"$inc": {"revision": 1}})
+    assert client.get(url, headers=signed_in).json() == []

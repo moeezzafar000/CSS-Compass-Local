@@ -3,7 +3,8 @@
 from fastapi import APIRouter
 
 from app.api.deps import StudentUser
-from app.schemas.assistant import GuidanceRequest
+from app.schemas.assistant import CatalogueReading, GuidanceRequest
+from app.schemas.common import ObjectIdStr
 from app.services import assistant
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
@@ -13,10 +14,17 @@ def _citation(citation):
     return citation.model_dump(include={"title", "resource_id", "field"})
 
 
+@router.get("/readings", response_model=list[CatalogueReading])
+def available_readings(topic_id: ObjectIdStr, auth: StudentUser) -> list[dict[str, str]]:
+    return assistant.readings(topic_id)
+
+
 @router.post("/guidance")
 def ask_for_guidance(body: GuidanceRequest, auth: StudentUser) -> dict:
     result = assistant.guidance(body, auth.user_id)
     data = result.model_dump(include={"status", "mode", "topic", "output_label", "guidance"})
+    if result.reading:
+        data["reading"] = result.reading.model_dump()
     data["passages"] = [{**_citation(p), "excerpt": p.excerpt, "type": p.type}
                         for p in result.passages]
     data["citations"] = [_citation(c) for c in result.citations]

@@ -1,5 +1,5 @@
 /** M08 API-25. Types mirror backend/app/schemas/assistant.py. */
-import { apiRequest } from './client'
+import { apiGet, apiRequest } from './client'
 
 export type GuidanceMode = 'EXPLAIN' | 'OUTLINE' | 'IMPROVE'
 
@@ -52,6 +52,7 @@ export interface Suggestion {
 }
 
 export interface Guidance {
+  reading?: { resource_id: string; title: string }
   lead?: string
   lead_citation?: Citation
   support?: OutlinePoint[]
@@ -66,6 +67,13 @@ export interface Guidance {
   suggestions: Suggestion[]
   method?: string
   retrieval?: { threshold: number; best_score: number | null; model_hash: string }
+}
+
+export function getAssistantReadings(topic: string, signal?: AbortSignal) {
+  return apiGet<{ resource_id: string; title: string }[]>(
+    '/assistant/readings?topic_id=' + encodeURIComponent(topic),
+    { signal },
+  )
 }
 
 export function askForGuidance(body: GuidanceRequest) {

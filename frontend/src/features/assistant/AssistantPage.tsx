@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 
 import {
   askForGuidance,
+  getAssistantReadings,
   MAX_DRAFT_WORDS,
   MAX_QUERY_CHARS,
   type Citation,
@@ -64,6 +65,12 @@ export function AssistantPage() {
     queryKey: ['topics', subjectId],
     queryFn: ({ signal }) => getTopics(subjectId, signal),
     enabled: Boolean(subjectId),
+  })
+  const readings = useQuery({
+    queryKey: ['assistant-readings', topicId],
+    queryFn: ({ signal }) => getAssistantReadings(topicId, signal),
+    enabled: Boolean(topics.data?.some((topic) => topic.id === topicId)),
+    retry: false,
   })
   const ask = useMutation({ mutationFn: askForGuidance, gcTime: 0 })
 
@@ -167,6 +174,38 @@ export function AssistantPage() {
               ))}
             </div>
           </fieldset>
+          {!context && readings.data && (
+            readings.data.length ? (
+              <details key={topicId} className="rounded-lg border border-line p-3 text-sm">
+                <summary className="cursor-pointer font-medium text-action">
+                  Searchable readings ({readings.data.length})
+                </summary>
+                <p className="mt-2 text-muted">Choose a title to use as your question.</p>
+                <ul className="mt-2 space-y-2">
+                  {readings.data.map((item) => (
+                    <li key={item.resource_id}>
+                      <button
+                        type="button"
+                        className="text-left text-action underline underline-offset-2"
+                        onClick={() => {
+                          ask.reset()
+                          setQuery(item.title)
+                          document.getElementById('assistant-question')?.focus()
+                        }}
+                      >
+                        {item.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <Alert tone="warning">
+                No searchable passages are available for this topic yet. You can still look up a
+                library article by its title or choose another topic.
+              </Alert>
+            )
+          )}
           {context && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sage p-3 text-sm">
               <span>
@@ -194,13 +233,9 @@ export function AssistantPage() {
               setQuery(e.target.value)
             }}
             placeholder={
-              topics.data?.find((t) => t.id === topicId)?.name.includes('Freedom')
-                ? 'What did the Lahore Resolution of 1940 demand?'
-                : topicId
-                  ? 'Which evidence helps explain ' +
-                    topics.data?.find((t) => t.id === topicId)?.name +
-                    '?'
-                  : 'Select a subject and topic, then ask a specific question.'
+              context
+                ? 'Ask a follow-up about this reading.'
+                : readings.data?.[0]?.title ?? 'Ask a specific question or enter a library title.'
             }
             error={queryTooLong ? `Keep it to ${MAX_QUERY_CHARS} characters.` : undefined}
             hint={`${question.length} of ${MAX_QUERY_CHARS} characters`}

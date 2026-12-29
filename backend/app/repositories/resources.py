@@ -152,6 +152,13 @@ _SEARCH_FIELDS = {
 }
 
 
+def catalogue_articles(filters: dict[str, Any]) -> list[dict[str, Any]]:
+    """Published source links are discovery metadata, never evidence on their own."""
+    query = {**filters, "status": "PUBLISHED", "type": "ARTICLE",
+             "catalogue_reference": True, "expert_checked": {"$ne": False}}
+    return list(_resources().find(query, {"title": 1, "canonical_url": 1}))
+
+
 def find_searchable(filters: dict[str, Any]) -> list[dict[str, Any]]:
     """M08: searchable resources matching `filters` (subject_id / topic_ids), without bodies."""
     return list(_resources().find({**filters, **_SEARCHABLE}, _SEARCH_FIELDS))

@@ -69,6 +69,7 @@ const OK: Guidance = {
 
 const base = {
   'GET /me': () => json(ME),
+  'GET /assistant/readings?topic_id=t1': () => json([{ resource_id: 'r1', title: 'Council address' }]),
   'GET /subjects': () => json(SUBJECTS),
   'GET /topics?subject_id=s1': () => json(TOPICS),
   'GET /auth/csrf': () => json({ csrf_token: 'tok' }),
@@ -82,6 +83,17 @@ async function chooseTopic(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('AssistantPage', () => {
+  it('lets a student choose an indexed title before submitting a question', async () => {
+    mockApi(base)
+    const user = userEvent.setup()
+    renderApp('/assistant')
+    await chooseTopic(user)
+    await user.click(await screen.findByText('Searchable readings (1)'))
+    await user.click(screen.getByRole('button', { name: 'Council address' }))
+    expect(screen.getByLabelText('Your question')).toHaveValue('Council address')
+    expect(screen.getByLabelText('Your question')).toHaveFocus()
+  })
+
   it('sends the topic, question and mode, then shows labelled passages and the outline', async () => {
     const fetchMock = mockApi({ ...base, 'POST /assistant/guidance': () => json(OK) })
     const user = userEvent.setup()
@@ -144,6 +156,30 @@ describe('AssistantPage', () => {
     await user.type(screen.getByLabelText('Your question'), 'photosynthesis')
     await user.click(screen.getByRole('button', { name: 'Ask' }))
     expect(await screen.findByText('Insufficient evidence')).toBeInTheDocument()
+    expect(screen.queryByText('Passages from approved material')).not.toBeInTheDocument()
+  })
+
+  it('offers a catalogue link without quoting unindexed text', async () => {
+    const none: Guidance = {
+      ...OK,
+      status: 'NO_CONTEXT',
+      reading: { resource_id: 'ref1', title: 'Primary record' },
+      mode: 'EXPLAIN',
+      guidance: 'Not enough approved material matches your question.',
+      passages: [],
+      citations: [],
+      outline: null,
+    }
+    mockApi({ ...base, 'POST /assistant/guidance': () => json(none) })
+    const user = userEvent.setup()
+    renderApp('/assistant')
+    await chooseTopic(user)
+    await user.type(screen.getByLabelText('Your question'), 'photosynthesis')
+    await user.click(screen.getByRole('button', { name: 'Ask' }))
+    expect(await screen.findByRole('link', { name: /Open library source: Primary record/ })).toHaveAttribute(
+      'href',
+      '/study/materials/ref1',
+    )
     expect(screen.queryByText('Passages from approved material')).not.toBeInTheDocument()
   })
 

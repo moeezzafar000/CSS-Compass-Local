@@ -358,3 +358,31 @@ def test_worker_cycle_marks_before_it_indexes(chunks_db, worker, monkeypatch) ->
 
 class _Empty:
     swept = mirrored = marked = retried = failed = 0
+
+
+def test_catalogue_link_requires_exact_url_and_current_topic(chunks_db, encoder):
+    title = "Presidential address to the national council of scholars"
+    link = "https://example.org/records?id=74"
+    resource(chunks_db, 1, "Source link.", type="ARTICLE", title=title,
+             canonical_url=link, catalogue_reference=True)
+    text = "The council met scholars to discuss education and reform. " + "Details. " * 20
+    note = resource(chunks_db, 2, text + f"\n\n## References\n[Record]({link}0)")
+    retrieval.sync(encoder)
+    assert not retrieval.search(title, topic_id=TOPIC, encoder=encoder).hits
+    chunks_db.resources.update_one({"_id": note}, {
+        "$set": {"body_markdown": text + f"\n\n## References\n[Record]({link})"},
+        "$inc": {"revision": 1},
+    })
+    retrieval.sync(encoder)
+    result = retrieval.search(title, topic_id=TOPIC, encoder=encoder)
+    assert result.hits[0].resource_id == str(note)
+    assert not retrieval.search(title, topic_id=TOPIC, threshold=0.99, encoder=encoder).hits
+
+
+def test_exact_reading_title_takes_priority_over_a_similar_note(chunks_db, encoder):
+    title = "Who makes the rules?"
+    wanted = resource(chunks_db, 1, "The elected council decides by majority vote.", title=title)
+    resource(chunks_db, 2, "Who makes the rules in a sports competition?", title="Sport")
+    retrieval.sync(encoder)
+    hits = retrieval.search(title, topic_id=TOPIC, encoder=encoder).hits
+    assert [hit.resource_id for hit in hits] == [str(wanted)]
