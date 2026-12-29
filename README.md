@@ -1,6 +1,6 @@
 # The Aspirant
 
-A CSS preparation workspace for students, content administrators and authorized reviewers. Read the [Windows guide](PILOT.md), [work report](docs/WORK-SINCE-ASTRA.md), [SRS source](docs/SRS-SOURCE.md) and [handover](docs/NEXT-ACCOUNT.md).
+A CSS preparation workspace for students, content administrators and authorized reviewers. Read the [Windows guide](PILOT.md), [work report](docs/WORK-SINCE-ASTRA.md), [functional and nonfunctional requirements](docs/The_Aspirant_FR_NFR.md), [SRS source](docs/SRS-SOURCE.md) and [handover](docs/NEXT-ACCOUNT.md).
 
 For a separate Windows preview, run Start-Preview.cmd and open [The Aspirant](http://127.0.0.1:5196/login). The normal learner installation uses Start-Compass.cmd and port 5189. Never run release checks against learner storage. See [assessment rules](docs/AI-Assessment.md) for the distinction between practice estimates and examiner feedback.
 
